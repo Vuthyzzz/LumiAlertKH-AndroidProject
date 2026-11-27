@@ -1,0 +1,72 @@
+package com.example.lumialertkh
+
+import android.content.Context
+import android.content.res.Configuration
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.navigation.compose.rememberNavController
+import com.example.lumialertkh.data.auth.FirebaseAuthRepository
+import com.example.lumialertkh.data.remote.BackendHazardRepository
+import com.example.lumialertkh.presentation.components.BottomNavigationBar
+import com.example.lumialertkh.presentation.navigation.RoadPulseNavGraph
+import com.example.lumialertkh.ui.theme.RoadPulseKHTheme
+import com.google.firebase.analytics.FirebaseAnalytics
+import java.util.Locale
+
+class MainActivity : ComponentActivity() {
+    private lateinit var firebaseAnalytics: FirebaseAnalytics
+
+    // Force Khmer for the whole app, regardless of the phone's language.
+    override fun attachBaseContext(newBase: Context) {
+        val khmer = Locale.forLanguageTag("km-KH")
+        Locale.setDefault(khmer)
+
+        val configuration = Configuration(newBase.resources.configuration).apply {
+            setLocale(khmer)
+            setLayoutDirection(khmer)
+        }
+
+        super.attachBaseContext(newBase.createConfigurationContext(configuration))
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+
+        // Initialize Firebase Analytics
+        firebaseAnalytics = FirebaseAnalytics.getInstance(this)
+        val bundle = Bundle().apply {
+            putString("app_name", "LumiAlert KH")
+        }
+        firebaseAnalytics.logEvent(FirebaseAnalytics.Event.APP_OPEN, bundle)
+
+        setContent {
+            val authRepository = remember { FirebaseAuthRepository(applicationContext) }
+            val hazardRepository = remember { BackendHazardRepository() }
+            val navController = rememberNavController()
+
+            RoadPulseKHTheme {
+                Scaffold(
+                    modifier = Modifier.fillMaxSize(),
+                    bottomBar = {
+                        BottomNavigationBar(navController = navController)
+                    }
+                ) { innerPadding ->
+                    RoadPulseNavGraph(
+                        navController = navController,
+                        authRepository = authRepository,
+                        hazardRepository = hazardRepository,
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+            }
+        }
+    }
+}

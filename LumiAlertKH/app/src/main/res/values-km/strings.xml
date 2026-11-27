@@ -1,0 +1,179 @@
+<resources>
+    <string name="app_name">LumiAlert KH</string>
+    <string name="app_tagline">ដឹងពីស្ថានភាពផ្លូវ។ ចែករំលែកសុវត្ថិភាព។</string>
+    <string name="traveler">អ្នកធ្វើដំណើរ</string>
+    <string name="anonymous_reporter">អ្នករាយការណ៍មិនបានបញ្ជាក់ឈ្មោះ</string>
+    <string name="default_address">ទួលគោក, ភ្នំពេញ</string>
+
+    <!-- Validation messages -->
+    <string name="error_fill_fields">សូមបំពេញព័ត៌មានចាំបាច់ទាំងអស់</string>
+    <string name="error_password_mismatch">ពាក្យសម្ងាត់មិនត្រូវគ្នាទេ</string>
+    <string name="error_accept_terms">សូមយល់ព្រមលក្ខខណ្ឌសេវាកម្ម</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_home">ទំព័រដើម</string>
+    <string name="nav_map">ផែនទី</string>
+    <string name="nav_report">រាយការណ៍</string>
+    <string name="nav_activity">សកម្មភាព</string>
+    <string name="nav_profile">គណនី</string>
+
+    <!-- Categories -->
+    <string name="cat_flood">ផ្លូវលិចទឹក</string>
+    <string name="cat_pothole">រណ្តៅផ្លូវ / ផ្លូវខូច</string>
+    <string name="cat_obstacle">ដើមឈើដួល / ឧបសគ្គ</string>
+    <string name="cat_construction">ការដ្ឋានសាងសង់ផ្លូវ</string>
+    <string name="cat_accident">ឧបទ្ទវហេតុចរាចរណ៍</string>
+    <string name="cat_other">គ្រោះថ្នាក់ផ្សេងៗ</string>
+
+    <!-- Statuses -->
+    <string name="status_submitted">បានផ្ញើ</string>
+    <string name="status_under_review">កំពុងពិនិត្យ</string>
+    <string name="status_verified">បានផ្ទៀងផ្ទាត់</string>
+    <string name="status_resolved">បានដោះស្រាយ</string>
+    <string name="status_rejected">បានបដិសេធ</string>
+
+    <!-- Auth -->
+    <string name="login_title">សូមស្វាគមន៍មកកាន់ LumiAlert KH</string>
+    <string name="login_subtitle">ចូលដើម្បីរាយការណ៍ និងតាមដានគ្រោះថ្នាក់ចរាចរណ៍នៅកម្ពុជា</string>
+    <string name="email_hint">អ៊ីមែល</string>
+    <string name="password_hint">ពាក្យសម្ងាត់</string>
+    <string name="remember_me">ចងចាំខ្ញុំ</string>
+    <string name="forgot_password">ភ្លេចពាក្យសម្ងាត់?</string>
+    <string name="sign_in">ចូលគណនី</string>
+    <string name="no_account">មិនទាន់មានគណនីមែនទេ?\u0020</string>
+    <string name="register_now">ចុះឈ្មោះឥឡូវនេះ</string>
+    <string name="create_account">បង្កើតគណនី</string>
+    <string name="register_subtitle">ចូលរួមជាមួយសហគមន៍ LumiAlert KH ដើម្បីរក្សាសុវត្ថិភាពផ្លូវថ្នល់</string>
+    <string name="full_name">ឈ្មោះពេញ</string>
+    <string name="phone_number">លេខទូរស័ព្ទ (+855...)</string>
+    <string name="confirm_password">បញ្ជាក់ពាក្យសម្ងាត់</string>
+    <string name="terms_agreement">ខ្ញុំយល់ព្រមតាមលក្ខខណ្ឌសេវាកម្ម និងគោលការណ៍ឯកជនភាព</string>
+    <string name="already_account">មានគណនីរួចហើយមែនទេ? </string>
+    <string name="reset_password">កំណត់ពាក្យសម្ងាត់ឡើងវិញ</string>
+    <string name="reset_subtitle">បញ្ចូលអ៊ីមែលរបស់អ្នកដើម្បីទទួលបានតំណភ្ជាប់កំណត់ពាក្យសម្ងាត់ឡើងវិញ។</string>
+    <string name="send_reset_link">ផ្ញើតំណភ្ជាប់កំណត់ឡើងវិញ</string>
+    <string name="back_to_login">ត្រឡប់ទៅការចូល</string>
+    <string name="reset_sent">តំណភ្ជាប់កំណត់ពាក្យសម្ងាត់ត្រូវបានផ្ញើទៅអ៊ីមែលរបស់អ្នកហើយ!</string>
+
+    <!-- Home -->
+    <string name="hello_prefix">សួស្តី,\u0020</string>
+    <string name="search_hint">ស្វែងរកទីតាំង ឧ. ទួលគោក, សែនសុខ...</string>
+    <string name="active_hazards">គ្រោះថ្នាក់សកម្ម</string>
+    <string name="verified_safety">បានផ្ទៀងផ្ទាត់</string>
+    <string name="spot_hazard_title">ឃើញកន្លែងមានគ្រោះថ្នាក់នៅលើផ្លូវ?</string>
+    <string name="spot_hazard_desc">រាយការណ៍ពីជំនន់ទឹកភ្លៀង រណ្តៅ ឬឧបសគ្គ ដើម្បីសុវត្ថិភាពអ្នកបើកបរ។</string>
+    <string name="live_map_preview">មើលផែនទីផ្ទាល់</string>
+    <string name="open_map">បើកផែនទី &gt;</string>
+    <string name="pp_hazard_map">ផែនទីគ្រោះថ្នាក់ចរាចរណ៍ភ្នំពេញ</string>
+    <string name="hazards_reported_near">គ្រោះថ្នាក់ត្រូវបានរាយការណ៍នៅជិតអ្នក</string>
+    <string name="recent_road_hazards">គ្រោះថ្នាក់ផ្លូវថ្នល់ថ្មីៗ</string>
+    <string name="view_all">មើលទាំងអស់</string>
+    <string name="no_hazards_search">រកមិនឃើញគ្រោះថ្នាក់ដែលត្រូវនឹងការស្វែងរករបស់អ្នកទេ។</string>
+    <string name="confirmations_suffix">ការបញ្ជាក់</string>
+
+    <!-- Map Screen -->
+    <string name="pp_hazard_map_title">ផែនទីគ្រោះថ្នាក់ភ្នំពេញ</string>
+    <string name="all_hazards">គ្រោះថ្នាក់ទាំងអស់</string>
+    <string name="showing_pins">កំពុងបង្ហាញសញ្ញា</string>
+    <string name="view_hazard_details">មើលព័ត៌មានលម្អិត</string>
+
+    <!-- Report Screen -->
+    <string name="report_hazard_title">រាយការណ៍គ្រោះថ្នាក់ផ្លូវថ្នល់</string>
+    <string name="success_report_title">បានបញ្ជូនរបាយការណ៍ជោគជ័យ!</string>
+    <string name="success_report_desc">អរគុណសម្រាប់ការជួយរក្សាសុវត្ថិភាពអ្នកធ្វើដំណើរ។ របាយការណ៍របស់អ្នកកំពុងត្រូវបានពិនិត្យ។</string>
+    <string name="back_to_home">ត្រឡប់ទៅទំព័រដើម</string>
+    <string name="hazard_category">ប្រភេទគ្រោះថ្នាក់</string>
+    <string name="hazard_title_hint">ចំណងជើងគ្រោះថ្នាក់ (ឧ. រណ្តៅជ្រៅ)</string>
+    <string name="detailed_desc">ការពិពណ៌នាលម្អិត</string>
+    <string name="severity_level">កម្រិតគ្រោះថ្នាក់</string>
+    <string name="severity_low">ទាប</string>
+    <string name="severity_medium">មធ្យម</string>
+    <string name="severity_high">ខ្ពស់</string>
+    <string name="location_gps">ទីតាំង (GPS)</string>
+    <string name="address_landmark">អាសយដ្ឋាន</string>
+    <string name="attach_photo">ភ្ជាប់រូបភាពភស្តុតាង</string>
+    <string name="photo_selected">បានជ្រើសរើស ១ រូបភាព</string>
+    <string name="tap_select_photo">ចុចដើម្បីជ្រើសរើសរូបភាពពីវិចិត្រសាល / កាមេរ៉ា</string>
+    <string name="submit_report">បញ្ជូនរបាយការណ៍</string>
+
+    <!-- Activity Screen -->
+    <string name="my_activity_reports">សកម្មភាព និងរបាយការណ៍របស់ខ្ញុំ</string>
+    <string name="all_reports">របាយការណ៍ទាំងអស់</string>
+    <string name="no_reports_category">មិនមានរបាយការណ៍ក្នុងប្រភេទនេះទេ។</string>
+
+    <!-- Profile Screen -->
+    <string name="my_profile">គណនីរបស់ខ្ញុំ</string>
+    <string name="role_prefix">តួនាទី: </string>
+    <string name="demo_role_switcher">ប្តូរតួនាទីសាកល្បង</string>
+    <string name="switch_role_desc">ប្តូរតួនាទីដើម្បីសាកល្បងផ្ទាំងគ្រប់គ្រង:</string>
+    <string name="role_user">អ្នកប្រើប្រាស់</string>
+    <string name="role_mod">អ្នកសម្របសម្រួល</string>
+    <string name="role_admin">អភិបាល</string>
+    <string name="saved_locations">ទីតាំងដែលបានរក្សាទុក</string>
+    <string name="notifications_alerts">ការជូនដំណឹង</string>
+    <string name="moderator_dashboard">ផ្ទាំងគ្រប់គ្រងអ្នកសម្របសម្រួល</string>
+    <string name="admin_dashboard">ផ្ទាំងគ្រប់គ្រងអភិបាលប្រព័ន្ធ</string>
+    <string name="log_out">ចាកចេញពីគណនី</string>
+
+    <!-- Hazard Details & Verification -->
+    <string name="hazard_details">ព័ត៌មានលម្អិតគ្រោះថ្នាក់</string>
+    <string name="loading_details">កំពុងផ្ទុកព័ត៌មានលម្អិត...</string>
+    <string name="description">ការពិពណ៌នា</string>
+    <string name="reported_by">រាយការណ៍ដោយ:\u0020</string>
+    <string name="community_confirmations">ការបញ្ជាក់ពីសហគមន៍</string>
+    <string name="help_community_verify">ជួយសហគមន៍ដោយបញ្ជាក់ថាតើគ្រោះថ្នាក់នេះនៅមានឬអត់។</string>
+    <string name="verify_hazard_action">ផ្ទៀងផ្ទាត់ស្ថានភាពគ្រោះថ្នាក់</string>
+    <string name="community_verification">ការបញ្ជាក់ពីសហគមន៍</string>
+    <string name="is_hazard_present">តើគ្រោះថ្នាក់នេះនៅមាននៅទីតាំងនេះដែរឬទេ?</string>
+    <string name="yes_still_present">បាទ/ចាស នៅមាន</string>
+    <string name="no_cleared_gone">ទេ បានដោះស្រាយរួចរាល់</string>
+    <string name="optional_comments">មតិយោបល់បន្ថែម (ស្រេចចិត្ត)</string>
+    <string name="submit_verification">បញ្ជូនការបញ្ជាក់</string>
+    <string name="thanks_response">អរគុណសម្រាប់មតិយោបល់របស់អ្នក!</string>
+    <string name="verification_help_desc">ការបញ្ជាក់របស់អ្នកជួយអាប់ដេតស្ថានភាពគ្រោះថ្នាក់ជូនអ្នកបើកបរផ្សេងទៀត។</string>
+    <string name="done">រួចរាល់</string>
+
+    <!-- Notifications & Saved Locations -->
+    <string name="notifications">ការជូនដំណឹង</string>
+    <string name="add_location">បន្ថែមទីតាំង</string>
+
+    <!-- Moderator & Admin -->
+    <string name="mod_queue">បញ្ជីរង់ចាំការផ្ទៀងផ្ទាត់</string>
+    <string name="pending_approvals">កំពុងរង់ចាំការអនុម័ត</string>
+    <string name="all_reviewed">បានពិនិត្យរបាយការណ៍ទាំងអស់រួចរាល់!</string>
+    <string name="verify">ផ្ទៀងផ្ទាត់</string>
+    <string name="reject">បដិសេធ</string>
+    <string name="system_admin">ការគ្រប់គ្រងប្រព័ន្ធ</string>
+    <string name="system_stats">ស្ថិតិប្រព័ន្ធ</string>
+    <string name="total_reports">របាយការណ៍សរុប</string>
+    <string name="active_users">អ្នកប្រើប្រាស់សកម្ម</string>
+    <string name="user_accounts_mgmt">ការគ្រប់គ្រងគណនីអ្នកប្រើប្រាស់</string>
+    <string name="or_divider">ឬ</string>
+    <string name="continue_with_google">បន្តជាមួយ Google</string>
+    <string name="google_no_account">មិនមានគណនី Google នៅលើឧបករណ៍នេះទេ។ សូមបន្ថែមគណនីក្នុងការកំណត់។</string>
+    <string name="google_sign_in_failed">ការចូលដោយ Google បរាជ័យ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="location_name">ឈ្មោះទីតាំង</string>
+    <string name="save">រក្សាទុក</string>
+    <string name="cancel">បោះបង់</string>
+    <string name="no_saved_locations">មិនទាន់មានទីតាំងរក្សាទុកទេ។</string>
+    <string name="report_submit_failed">មិនអាចដាក់ស្នើរបាយការណ៍បានទេ។ សូមពិនិត្យថាម៉ាស៊ីនមេកំពុងដំណើរការ ហើយព្យាយាមម្តងទៀត។</string>
+    <string name="action_failed">សកម្មភាពបានបរាជ័យ។ សូមពិនិត្យការតភ្ជាប់ ហើយព្យាយាមម្តងទៀត។</string>
+
+    <!-- Server & session -->
+    <string name="retry">ព្យាយាមម្តងទៀត</string>
+    <string name="server_unreachable">មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេបានទេ។ សូមពិនិត្យថា Spring Boot កំពុងដំណើរការ ហើយព្យាយាមម្តងទៀត។</string>
+    <string name="load_failed">មិនអាចផ្ទុករបាយការណ៍នេះបានទេ។</string>
+    <string name="no_permission">គ្មានសិទ្ធិចូល</string>
+    <string name="no_permission_desc">គណនីរបស់អ្នកមិនមានសិទ្ធិសម្រាប់អេក្រង់នេះទេ។</string>
+    <string name="user_role">តួនាទី</string>
+    <string name="you">អ្នក</string>
+
+    <!-- Firebase sign-in errors -->
+    <string name="auth_invalid_credentials">អ៊ីមែល ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ។</string>
+    <string name="auth_email_in_use">អ៊ីមែលនេះបានចុះឈ្មោះរួចហើយ។ សូមចូលជំនួសវិញ។</string>
+    <string name="auth_weak_password">ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៦ តួអក្សរ។</string>
+    <string name="auth_provider_disabled">ការចូលដោយអ៊ីមែលមិនទាន់បើកនៅ Firebase Console ទេ (Authentication → Sign-in method → Email/Password)។</string>
+    <string name="auth_too_many_requests">ព្យាយាមច្រើនពេក។ សូមរង់ចាំមួយនាទី ហើយព្យាយាមម្តងទៀត។</string>
+    <string name="auth_failed">ការចូលបរាជ័យ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="password_too_short">ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៦ តួអក្សរ។</string>
+</resources>

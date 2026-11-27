@@ -1,0 +1,179 @@
+<resources>
+    <string name="app_name">LumiAlert KH</string>
+    <string name="app_tagline">Know the Road. Share the Safety.</string>
+    <string name="traveler">Traveler</string>
+    <string name="anonymous_reporter">Anonymous Reporter</string>
+    <string name="default_address">Toul Kork, Phnom Penh</string>
+
+    <!-- Validation messages -->
+    <string name="error_fill_fields">Please fill in all required fields</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="error_accept_terms">Please accept the Terms of Service</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_home">Home</string>
+    <string name="nav_map">Map</string>
+    <string name="nav_report">Report</string>
+    <string name="nav_activity">Activity</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Categories -->
+    <string name="cat_flood">Flooded Road</string>
+    <string name="cat_pothole">Pothole / Road Damage</string>
+    <string name="cat_obstacle">Fallen Tree / Obstacle</string>
+    <string name="cat_construction">Road Construction</string>
+    <string name="cat_accident">Accident Obstruction</string>
+    <string name="cat_other">Other Hazard</string>
+
+    <!-- Statuses -->
+    <string name="status_submitted">Submitted</string>
+    <string name="status_under_review">Under Review</string>
+    <string name="status_verified">Verified</string>
+    <string name="status_resolved">Resolved</string>
+    <string name="status_rejected">Rejected</string>
+
+    <!-- Auth -->
+    <string name="login_title">Welcome to LumiAlert KH</string>
+    <string name="login_subtitle">Sign in to report and track road hazards in Cambodia</string>
+    <string name="email_hint">Email Address</string>
+    <string name="password_hint">Password</string>
+    <string name="remember_me">Remember me</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="sign_in">Sign In</string>
+    <string name="no_account">Don\'t have an account?\u0020</string>
+    <string name="register_now">Register Now</string>
+    <string name="create_account">Create Account</string>
+    <string name="register_subtitle">Join LumiAlert KH community to keep roads safe</string>
+    <string name="full_name">Full Name</string>
+    <string name="phone_number">Phone Number (+855...)</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="terms_agreement">I agree to the Terms of Service &amp; Privacy Policy</string>
+    <string name="already_account">Already have an account? </string>
+    <string name="reset_password">Reset Password</string>
+    <string name="reset_subtitle">Enter your registered email address to receive password reset instructions.</string>
+    <string name="send_reset_link">Send Reset Link</string>
+    <string name="back_to_login">Back to Login</string>
+    <string name="reset_sent">A reset link has been sent to your email address!</string>
+
+    <!-- Home -->
+    <string name="hello_prefix">Hello,\u0020</string>
+    <string name="search_hint">Search location, e.g. Toul Kork, Sen Sok...</string>
+    <string name="active_hazards">Active Hazards</string>
+    <string name="verified_safety">Verified Safety</string>
+    <string name="spot_hazard_title">Spot a Road Hazard?</string>
+    <string name="spot_hazard_desc">Report flood, potholes, or obstructions to keep Cambodian drivers safe.</string>
+    <string name="live_map_preview">Live Map Preview</string>
+    <string name="open_map">Open Map &gt;</string>
+    <string name="pp_hazard_map">Phnom Penh Interactive Hazard Map</string>
+    <string name="hazards_reported_near">hazards reported near your location</string>
+    <string name="recent_road_hazards">Recent Road Hazards</string>
+    <string name="view_all">View All</string>
+    <string name="no_hazards_search">No hazards matching your search.</string>
+    <string name="confirmations_suffix">confirm(s)</string>
+
+    <!-- Map Screen -->
+    <string name="pp_hazard_map_title">Phnom Penh Hazard Map</string>
+    <string name="all_hazards">All Hazards</string>
+    <string name="showing_pins">Showing active pins</string>
+    <string name="view_hazard_details">View Hazard Details</string>
+
+    <!-- Report Screen -->
+    <string name="report_hazard_title">Report a Road Hazard</string>
+    <string name="success_report_title">Report Submitted Successfully!</string>
+    <string name="success_report_desc">Thank you for helping keep Cambodian commuters safe. Your report is now under review.</string>
+    <string name="back_to_home">Back to Home</string>
+    <string name="hazard_category">Hazard Category</string>
+    <string name="hazard_title_hint">Hazard Title (e.g. Deep Pothole)</string>
+    <string name="detailed_desc">Detailed Description</string>
+    <string name="severity_level">Severity Level</string>
+    <string name="severity_low">Low</string>
+    <string name="severity_medium">Medium</string>
+    <string name="severity_high">High</string>
+    <string name="location_gps">Location (GPS)</string>
+    <string name="address_landmark">Address / Landmark</string>
+    <string name="attach_photo">Attach Photo Evidence</string>
+    <string name="photo_selected">1 Photo Selected (Tap to change)</string>
+    <string name="tap_select_photo">Tap to select photo from gallery / camera</string>
+    <string name="submit_report">Submit Report</string>
+
+    <!-- Activity Screen -->
+    <string name="my_activity_reports">My Activity &amp; Reports</string>
+    <string name="all_reports">All Reports</string>
+    <string name="no_reports_category">No reports found in this category.</string>
+
+    <!-- Profile Screen -->
+    <string name="my_profile">My Profile</string>
+    <string name="role_prefix">Role: </string>
+    <string name="demo_role_switcher">Demo Role Switcher</string>
+    <string name="switch_role_desc">Switch role to test Moderator or Admin dashboards:</string>
+    <string name="role_user">User</string>
+    <string name="role_mod">Mod</string>
+    <string name="role_admin">Admin</string>
+    <string name="saved_locations">Saved Locations</string>
+    <string name="notifications_alerts">Notifications &amp; Alerts</string>
+    <string name="moderator_dashboard">Moderator Dashboard</string>
+    <string name="admin_dashboard">Administrator Dashboard</string>
+    <string name="log_out">Log Out</string>
+
+    <!-- Hazard Details & Verification -->
+    <string name="hazard_details">Hazard Details</string>
+    <string name="loading_details">Loading hazard report details...</string>
+    <string name="description">Description</string>
+    <string name="reported_by">Reported by:\u0020</string>
+    <string name="community_confirmations">Community Confirmations</string>
+    <string name="help_community_verify">Help the community by confirming if this hazard is still present.</string>
+    <string name="verify_hazard_action">Verify / Confirm Hazard Status</string>
+    <string name="community_verification">Community Verification</string>
+    <string name="is_hazard_present">Is this hazard still present at this location?</string>
+    <string name="yes_still_present">Yes, Still Present</string>
+    <string name="no_cleared_gone">No, Cleared / Gone</string>
+    <string name="optional_comments">Optional Comments / Notes</string>
+    <string name="submit_verification">Submit Verification</string>
+    <string name="thanks_response">Thank you for your response!</string>
+    <string name="verification_help_desc">Your verification feedback helps update hazard status for all drivers.</string>
+    <string name="done">Done</string>
+
+    <!-- Notifications & Saved Locations -->
+    <string name="notifications">Notifications</string>
+    <string name="add_location">Add Location</string>
+
+    <!-- Moderator & Admin -->
+    <string name="mod_queue">Moderator Verification Queue</string>
+    <string name="pending_approvals">Pending Approvals</string>
+    <string name="all_reviewed">All reports reviewed!</string>
+    <string name="verify">Verify</string>
+    <string name="reject">Reject</string>
+    <string name="system_admin">System Administration</string>
+    <string name="system_stats">System Statistics</string>
+    <string name="total_reports">Total Reports</string>
+    <string name="active_users">Active Users</string>
+    <string name="user_accounts_mgmt">User Accounts Management</string>
+    <string name="or_divider">or</string>
+    <string name="continue_with_google">Continue with Google</string>
+    <string name="google_no_account">No Google account on this device. Add one in Settings → Accounts.</string>
+    <string name="google_sign_in_failed">Google sign-in failed. Please try again.</string>
+    <string name="location_name">Location name</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="no_saved_locations">No saved locations yet.</string>
+    <string name="report_submit_failed">Could not submit the report. Check that the server is running and try again.</string>
+    <string name="action_failed">Action failed. Check your connection and try again.</string>
+
+    <!-- Server & session -->
+    <string name="retry">Retry</string>
+    <string name="server_unreachable">Cannot reach the server. Check that Spring Boot is running, then retry.</string>
+    <string name="load_failed">Could not load this report.</string>
+    <string name="no_permission">Access denied</string>
+    <string name="no_permission_desc">Your account does not have permission for this screen.</string>
+    <string name="user_role">Role</string>
+    <string name="you">you</string>
+
+    <!-- Firebase sign-in errors -->
+    <string name="auth_invalid_credentials">Incorrect email or password.</string>
+    <string name="auth_email_in_use">This email is already registered. Try signing in instead.</string>
+    <string name="auth_weak_password">Password must be at least 6 characters.</string>
+    <string name="auth_provider_disabled">Email sign-in is not enabled in Firebase Console yet (Authentication → Sign-in method → Email/Password).</string>
+    <string name="auth_too_many_requests">Too many attempts. Please wait a minute and try again.</string>
+    <string name="auth_failed">Sign-in failed. Please try again.</string>
+    <string name="password_too_short">Password must be at least 6 characters.</string>
+</resources>
