@@ -1,10 +1,8 @@
 package com.example.lumiBackendApi.config;
 
-import com.example.lumiBackendApi.entity.HazardCategory;
-import com.example.lumiBackendApi.entity.HazardReport;
-import com.example.lumiBackendApi.entity.ReportStatus;
-import com.example.lumiBackendApi.entity.Severity;
-import com.example.lumiBackendApi.repository.HazardReportRepository;
+import com.example.lumiBackendApi.entity.*;
+
+import com.example.lumiBackendApi.repository.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -18,6 +16,7 @@ import java.util.List;
  */
 @Component
 public class DataSeeder implements CommandLineRunner {
+
 
     private final HazardReportRepository hazardReportRepository;
 

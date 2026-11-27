@@ -1,5 +1,64 @@
-<<<<<<< HEAD
-# lumiAlertKh-AndroidApp
-=======
-# LumiAlertKH-AndroidProject
->>>>>>> origin/main
+# LumiAlert KH
+
+Road-hazard reporting app for Cambodia: citizens report floods, potholes and obstacles; the community confirms them; moderators and admins manage the reports. The UI is 100% Khmer.
+
+- **Android app** — Kotlin, Jetpack Compose, Firebase Authentication, Retrofit (`LumiAlertKH/`)
+- **Backend API** — Spring Boot 4, Java 21, PostgreSQL 16, Firebase ID-token verification (`LumiBackendAPI/`)
+- **Database** — PostgreSQL database `lumialert_db`, tables `users`, `hazard_reports`, `hazard_report_images`
+
+## Project layout
+
+```
+LumiAlertKH/                 Android project (build with ./gradlew)
+  app/src/main/java/...      Kotlin source: data, domain, presentation, ui
+LumiBackendAPI/              Spring Boot project (build with ./gradlew)
+  src/main/java/...          config, controller, dto, entity, repository, security, service
+  src/main/resources/        application-example.properties (copy to application.properties)
+```
+
+## Run the backend
+
+1. Create the database: `CREATE DATABASE lumialert_db;`
+2. Copy `LumiBackendAPI/src/main/resources/application-example.properties` to
+   `application.properties` in the same folder and set your local PostgreSQL password.
+   That file is git-ignored — never commit it.
+3. Start it:
+
+```bash
+cd LumiBackendAPI
+./gradlew bootRun
+```
+
+The API listens on `http://localhost:8080`. `GET /api/hazards` without a token returns 401 —
+that is the expected health check.
+
+## Run the Android app
+
+```bash
+cd LumiAlertKH
+./gradlew assembleDebug
+```
+
+APK: `LumiAlertKH/app/build/outputs/apk/debug/app-debug.apk`
+
+- Emulator: `API_BASE_URL` is `http://10.0.2.2:8080/` (already configured in `app/build.gradle.kts`).
+- Real phone: change `API_BASE_URL` to your PC's LAN IP (e.g. `http://192.168.1.10:8080/`),
+  keep the phone on the same Wi-Fi and allow port 8080 through Windows Firewall.
+
+## Authentication and roles
+
+Sign-in is done with Firebase (email/password or Google). The app sends the Firebase ID token to
+`POST /api/auth/login`; Spring verifies it and returns the profile. **Roles live only in
+PostgreSQL** (`USER`, `MODERATOR`, `ADMIN`); the first user to log in is bootstrapped as `ADMIN`.
+The server returns 401 for a missing/invalid token and 403 for an insufficient role.
+
+## Documentation
+
+- `LumiAlertKH/LumiAlertKH-Project-Docs-KH.md` — project documentation (Khmer) and its `.docx`
+- `LumiAlertKH/LumiAlertKH-Project-Review-KH.pptx` — review presentation (Khmer)
+- `LumiAlertKH/LumiAlertKH-Project-Review.pptx` — review presentation (English)
+
+## Known gaps
+
+- Notifications and saved locations still use local sample data (no backend endpoints yet).
+- Google sign-in requires the SHA-1 of the signing key registered in the Firebase console.

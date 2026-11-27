@@ -1,5 +1,7 @@
 package com.example.lumiBackendApi.entity;
 
+
+
 public enum HazardCategory {
     FLOOD,
     POTHOLE,
