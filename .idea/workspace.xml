@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="3a2c5c5e-a31c-4a74-a59f-89b973caedee" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/.gitattributes" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/build.gradle" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/gradle/wrapper/gradle-wrapper.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/gradle/wrapper/gradle-wrapper.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/gradlew" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/gradlew.bat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/settings.gradle" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/AndroidBackendApiApplication.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/config/DataSeeder.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/controller/AuthController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/controller/HazardController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/controller/UserController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/dto/AuthLoginRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/dto/AuthResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/dto/HazardRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/dto/HazardResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/dto/RoleUpdateRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/dto/StatusUpdateRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/dto/UserRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/dto/UserResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/dto/VerificationRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/entity/HazardCategory.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/entity/HazardReport.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/entity/ReportStatus.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/entity/Severity.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/entity/User.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/entity/UserRole.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/exception/ForbiddenException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/exception/GlobalExceptionHandler.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/exception/ResourceNotFoundException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/exception/UnauthorizedException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/repository/HazardReportRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/repository/UserRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/security/AuthUser.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/security/Authorization.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/security/FirebaseAuthFilter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/security/FirebaseTokenVerifier.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/security/VerifiedToken.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/service/AuthService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/service/HazardService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/service/UserService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/resources/application-example.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/test/java/com/example/lumiBackendApi/AndroidBackendApiApplicationTests.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MfcRGtrFhDbQQjbOzLxFKvpFOU" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/1. information 2026/NTTI/Summer 2/5. Mobile Application/1. Lumi Alert Project Android App&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;studio.ml.bot.history.legacyLocationsMigrated&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-a9fadf26ba24-intellij.indexing.shared.core-IU-262.12573.58" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.12573.58" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="3a2c5c5e-a31c-4a74-a59f-89b973caedee" name="Changes" comment="" />
+      <created>1795745053077</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1795745053077</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

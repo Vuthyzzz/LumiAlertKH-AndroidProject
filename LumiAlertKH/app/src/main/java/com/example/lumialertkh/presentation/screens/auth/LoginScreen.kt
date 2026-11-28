@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
@@ -71,6 +72,9 @@ import androidx.credentials.exceptions.GetCredentialException
 import androidx.credentials.exceptions.NoCredentialException
 import androidx.navigation.NavController
 import com.example.lumialertkh.R
+import com.example.lumialertkh.core.network.NetworkStatus
+import com.example.lumialertkh.core.network.UiError
+import com.example.lumialertkh.core.network.networkUiError
 import com.example.lumialertkh.data.auth.GoogleAuthConfig
 import com.example.lumialertkh.domain.repository.AuthRepository
 import com.example.lumialertkh.presentation.navigation.Screen
@@ -92,6 +96,8 @@ fun LoginScreen(
     var passwordVisible by remember { mutableStateOf(false) }
     var rememberMe by remember { mutableStateOf(true) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
+    var errorDialog by remember { mutableStateOf<UiError?>(null) }
+    var retryAction by remember { mutableStateOf<(() -> Unit)?>(null) }
     var googleLoading by remember { mutableStateOf(false) }
     var loading by remember { mutableStateOf(false) }
 
@@ -112,10 +118,9 @@ fun LoginScreen(
     val fillFieldsError = stringResource(R.string.error_fill_fields)
     val orText = stringResource(R.string.or_divider)
     val googleText = stringResource(R.string.continue_with_google)
-    val googleNoAccountText = stringResource(R.string.google_no_account)
-    val googleFailedText = stringResource(R.string.google_sign_in_failed)
 
-    val attemptLogin: () -> Unit = {
+    var attemptLogin: () -> Unit = {}
+    attemptLogin = {
         if (email.isBlank() || password.isBlank()) {
             errorMessage = fillFieldsError
         } else if (!loading) {
@@ -129,7 +134,10 @@ fun LoginScreen(
                             popUpTo(Screen.Login.route) { inclusive = true }
                         }
                     }
-                    .onFailure { errorMessage = appContext.getString(authErrorMessageRes(it)) }
+                    .onFailure { error ->
+                        errorDialog = authUiError(error, NetworkStatus.isOnline(appContext))
+                        retryAction = attemptLogin
+                    }
                 loading = false
             }
         }
@@ -379,18 +387,26 @@ fun LoginScreen(
                                     }
                                     .onFailure { throwable ->
                                         Log.e("GoogleSignIn", "Firebase sign-in failed", throwable)
-                                        errorMessage = appContext.getString(authErrorMessageRes(throwable))
+                                        retryAction = null
+                                        errorDialog = authUiError(throwable, NetworkStatus.isOnline(appContext))
                                     }
                             } else {
-                                errorMessage = googleFailedText
+                                retryAction = null
+                                errorDialog = UiError(R.string.auth_error_title, R.string.google_sign_in_failed)
                             }
                         } catch (_: GetCredentialCancellationException) {
                             // User closed the Google account sheet; nothing to do.
                         } catch (_: NoCredentialException) {
-                            errorMessage = googleNoAccountText
+                            retryAction = null
+                            errorDialog = UiError(R.string.auth_error_title, R.string.google_no_account)
                         } catch (exception: GetCredentialException) {
                             Log.e("GoogleSignIn", "Credential Manager failed", exception)
-                            errorMessage = googleFailedText
+                            retryAction = null
+                            errorDialog = if (NetworkStatus.isOnline(appContext)) {
+                                UiError(R.string.auth_error_title, R.string.google_sign_in_failed)
+                            } else {
+                                networkUiError(exception, online = false)
+                            }
                         } finally {
                             googleLoading = false
                         }
@@ -447,6 +463,41 @@ fun LoginScreen(
                     }
                 )
             }
+        }
+
+        // Network / server / sign-in error dialog
+        errorDialog?.let { error ->
+            AlertDialog(
+                onDismissRequest = { errorDialog = null },
+                title = { Text(stringResource(error.titleRes), fontWeight = FontWeight.Bold) },
+                text = { Text(stringResource(error.messageRes)) },
+                confirmButton = {
+                    TextButton(onClick = { errorDialog = null }) {
+                        Text(
+                            text = stringResource(R.string.dialog_close),
+                            color = PrimaryBlue,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                },
+                dismissButton = if (error.retryable && retryAction != null) {
+                    {
+                        TextButton(onClick = {
+                            val retry = retryAction
+                            errorDialog = null
+                            retry?.invoke()
+                        }) {
+                            Text(
+                                text = stringResource(R.string.retry),
+                                color = PrimaryBlue,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                } else {
+                    null
+                }
+            )
         }
     }
 }

@@ -161,7 +161,15 @@
 
     <!-- Server & session -->
     <string name="retry">ព្យាយាមម្តងទៀត</string>
-    <string name="server_unreachable">មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេបានទេ។ សូមពិនិត្យថា Spring Boot កំពុងដំណើរការ ហើយព្យាយាមម្តងទៀត។</string>
+    <string name="server_unreachable">មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេបានទេ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="error_no_internet_title">គ្មានការតភ្ជាប់អ៊ីនធឺណិត</string>
+    <string name="error_no_internet">អ្នកកំពុងគ្មានអ៊ីនធឺណិត។ សូមបើក Wi-Fi ឬទិន្នន័យទូរស័ព្ទ ហើយព្យាយាមម្តងទៀត។</string>
+    <string name="error_server_title">សេវាកម្មមិនអាចប្រើបាន</string>
+    <string name="error_server_down">មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេបានទេ។ សូមព្យាយាមម្តងទៀតបន្តិចទៀត។</string>
+    <string name="error_timeout">ម៉ាស៊ីនមេចំណាយពេលយូរពេក។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="error_server_error">មានបញ្ហានៅលើម៉ាស៊ីនមេ។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។</string>
+    <string name="auth_error_title">ការចូលបរាជ័យ</string>
+    <string name="dialog_close">បិទ</string>
     <string name="load_failed">មិនអាចផ្ទុករបាយការណ៍នេះបានទេ។</string>
     <string name="no_permission">គ្មានសិទ្ធិចូល</string>
     <string name="no_permission_desc">គណនីរបស់អ្នកមិនមានសិទ្ធិសម្រាប់អេក្រង់នេះទេ។</string>

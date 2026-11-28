@@ -48,6 +48,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -56,6 +57,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.lumialertkh.R
+import com.example.lumialertkh.core.network.NetworkStatus
+import com.example.lumialertkh.core.network.networkErrorMessageRes
 import com.example.lumialertkh.data.model.HazardCategoryEnum
 import com.example.lumialertkh.data.model.Severity
 import com.example.lumialertkh.domain.repository.AuthRepository
@@ -98,6 +101,7 @@ fun ReportScreen(
     }
 
     val scope = rememberCoroutineScope()
+    val appContext = LocalContext.current
 
     val reportHazardTitle = stringResource(R.string.report_hazard_title)
     val successReportTitle = stringResource(R.string.success_report_title)
@@ -365,7 +369,9 @@ fun ReportScreen(
                                     )
                                     successSubmitted = true
                                 } catch (e: Exception) {
-                                    errorMessage = submitFailedText
+                                    errorMessage = appContext.getString(
+                                        networkErrorMessageRes(e, NetworkStatus.isOnline(appContext))
+                                    )
                                 }
                             }
                         }

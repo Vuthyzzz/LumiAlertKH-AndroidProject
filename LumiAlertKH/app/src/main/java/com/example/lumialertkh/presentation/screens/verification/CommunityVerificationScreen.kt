@@ -40,6 +40,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -48,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.lumialertkh.R
+import com.example.lumialertkh.core.network.NetworkStatus
 import com.example.lumialertkh.domain.repository.AuthRepository
 import com.example.lumialertkh.domain.repository.HazardRepository
 import com.example.lumialertkh.ui.theme.DangerRed
@@ -73,7 +75,9 @@ fun CommunityVerificationScreen(
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
     val actionFailedText = stringResource(R.string.action_failed)
+    val noInternetText = stringResource(R.string.error_no_internet)
 
+    val appContext = LocalContext.current.applicationContext
     val scope = rememberCoroutineScope()
 
     Scaffold(
@@ -179,7 +183,11 @@ fun CommunityVerificationScreen(
                             if (ok) {
                                 submitted = true
                             } else {
-                                errorMessage = actionFailedText
+                                errorMessage = if (NetworkStatus.isOnline(appContext)) {
+                                    actionFailedText
+                                } else {
+                                    noInternetText
+                                }
                             }
                         }
                     },

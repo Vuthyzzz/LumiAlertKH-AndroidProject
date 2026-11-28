@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.lumialertkh.R
+import com.example.lumialertkh.core.network.NetworkStatus
 import com.example.lumialertkh.domain.repository.AuthRepository
 import com.example.lumialertkh.ui.theme.DarkBlue
 import com.example.lumialertkh.ui.theme.PrimaryBlue
@@ -59,7 +60,7 @@ fun ForgotPasswordScreen(
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
     val scope = rememberCoroutineScope()
-    val context = LocalContext.current.applicationContext
+    val context = LocalContext.current
 
     val resetPasswordText = stringResource(R.string.reset_password)
     val resetSubtitleText = stringResource(R.string.reset_subtitle)
@@ -144,7 +145,10 @@ fun ForgotPasswordScreen(
                                 errorMessage = null
                                 authRepository.resetPassword(email)
                                     .onSuccess { submitted = true }
-                                    .onFailure { errorMessage = context.getString(authErrorMessageRes(it)) }
+                                    .onFailure { error ->
+                                        val ui = authUiError(error, NetworkStatus.isOnline(context))
+                                        errorMessage = context.getString(ui.messageRes)
+                                    }
                                 loading = false
                             }
                         }

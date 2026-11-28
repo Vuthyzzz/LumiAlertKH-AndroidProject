@@ -2,19 +2,20 @@ package com.example.lumialertkh.presentation.screens.auth
 
 import androidx.annotation.StringRes
 import com.example.lumialertkh.R
+import com.example.lumialertkh.core.network.UiError
+import com.example.lumialertkh.core.network.networkUiError
 import com.google.firebase.auth.FirebaseAuthException
-import retrofit2.HttpException
-import java.io.IOException
 
 /**
- * Maps Firebase / network errors to a Khmer message the user can act on.
- * Returns a string resource so it can be used inside coroutines.
+ * Turns any network / backend / Firebase failure into a user-facing message.
+ * `online` comes from [com.example.lumialertkh.core.network.NetworkStatus]:
+ * when the phone itself is offline we always say "no internet",
+ * otherwise a failed connection means the backend is down.
  */
-@StringRes
-fun authErrorMessageRes(error: Throwable): Int {
-    val code = (error as? FirebaseAuthException)?.errorCode
+fun authUiError(error: Throwable, online: Boolean): UiError {
+    val firebaseCode = (error as? FirebaseAuthException)?.errorCode
 
-    return when (code) {
+    val messageRes: Int = when (firebaseCode) {
         "ERROR_INVALID_CREDENTIAL",
         "ERROR_INVALID_LOGIN_CREDENTIALS",
         "ERROR_WRONG_PASSWORD",
@@ -29,11 +30,20 @@ fun authErrorMessageRes(error: Throwable): Int {
 
         "ERROR_TOO_MANY_REQUESTS" -> R.string.auth_too_many_requests
 
-        "ERROR_NETWORK_REQUEST_FAILED" -> R.string.server_unreachable
+        "ERROR_NETWORK_REQUEST_FAILED" -> return networkUiError(error, online)
 
-        else -> when (error) {
-            is IOException, is HttpException -> R.string.server_unreachable
-            else -> R.string.auth_failed
-        }
+        // Not a Firebase credential problem: the Spring exchange failed.
+        null -> return networkUiError(error, online)
+
+        else -> R.string.auth_failed
     }
+
+    return UiError(R.string.auth_error_title, messageRes)
 }
+
+/**
+ * Kept for screens that only need the message text.
+ * Prefer [authUiError] when a dialog with a title is shown.
+ */
+@StringRes
+fun authErrorMessageRes(error: Throwable): Int = authUiError(error, online = true).messageRes

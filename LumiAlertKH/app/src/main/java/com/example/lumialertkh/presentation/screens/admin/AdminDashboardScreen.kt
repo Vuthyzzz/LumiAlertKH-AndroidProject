@@ -44,12 +44,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.lumialertkh.R
+import com.example.lumialertkh.core.network.NetworkStatus
 import com.example.lumialertkh.data.model.UserRole
 import com.example.lumialertkh.data.remote.AdminUserDto
 import com.example.lumialertkh.data.remote.ApiClient
@@ -77,6 +79,7 @@ fun AdminDashboardScreen(
     val hazards by hazardRepository.getHazards().collectAsState(initial = emptyList())
     val currentUser by authRepository.currentUser.collectAsState()
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current.applicationContext
 
     var users by remember { mutableStateOf<List<AdminUserDto>>(emptyList()) }
     var loadingUsers by remember { mutableStateOf(true) }
@@ -86,6 +89,7 @@ fun AdminDashboardScreen(
     var menuForUserId by remember { mutableStateOf<Long?>(null) }
 
     val unreachableText = stringResource(R.string.server_unreachable)
+    val noInternetText = stringResource(R.string.error_no_internet)
     val actionFailedText = stringResource(R.string.action_failed)
     val retryText = stringResource(R.string.retry)
     val roleLabelText = stringResource(R.string.user_role)
@@ -96,7 +100,7 @@ fun AdminDashboardScreen(
         usersError = null
         runCatching { ApiClient.userApi.getUsers() }
             .onSuccess { users = it }
-            .onFailure { usersError = unreachableText }
+            .onFailure { usersError = if (NetworkStatus.isOnline(context)) unreachableText else noInternetText }
         loadingUsers = false
     }
 

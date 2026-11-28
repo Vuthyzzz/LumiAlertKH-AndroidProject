@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.lumialertkh.R
+import com.example.lumialertkh.core.network.rememberIsOnline
 import com.example.lumialertkh.data.mock.MockAuthRepository
 import com.example.lumialertkh.data.mock.MockHazardRepository
 import com.example.lumialertkh.data.model.HazardCategoryEnum
@@ -117,10 +118,12 @@ fun HomeScreen(
     val currentUser by authRepository.currentUser.collectAsState()
     val hazards by hazardRepository.getHazards().collectAsState(initial = emptyList())
     val offline by hazardRepository.offline.collectAsState()
+    val isOnline = rememberIsOnline()
     var searchQuery by remember { mutableStateOf("") }
     val scope = rememberCoroutineScope()
 
     val serverUnreachableText = stringResource(R.string.server_unreachable)
+    val noInternetText = stringResource(R.string.error_no_internet)
     val retryText = stringResource(R.string.retry)
 
     val appName = stringResource(R.string.app_name)
@@ -235,7 +238,7 @@ fun HomeScreen(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = serverUnreachableText,
+                                text = if (isOnline) serverUnreachableText else noInternetText,
                                 color = WarningOrange,
                                 fontSize = 12.sp,
                                 modifier = Modifier.weight(1f)

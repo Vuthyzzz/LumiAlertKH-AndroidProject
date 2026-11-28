@@ -161,7 +161,15 @@
 
     <!-- Server & session -->
     <string name="retry">Retry</string>
-    <string name="server_unreachable">Cannot reach the server. Check that Spring Boot is running, then retry.</string>
+    <string name="server_unreachable">Cannot connect to the server. Please try again.</string>
+    <string name="error_no_internet_title">No internet connection</string>
+    <string name="error_no_internet">You are offline. Please turn on Wi-Fi or mobile data, then try again.</string>
+    <string name="error_server_title">Service unavailable</string>
+    <string name="error_server_down">Cannot connect to the server. Please try again in a moment.</string>
+    <string name="error_timeout">The server took too long to respond. Please try again.</string>
+    <string name="error_server_error">Something went wrong on the server. Please try again later.</string>
+    <string name="auth_error_title">Sign-in failed</string>
+    <string name="dialog_close">Close</string>
     <string name="load_failed">Could not load this report.</string>
     <string name="no_permission">Access denied</string>
     <string name="no_permission_desc">Your account does not have permission for this screen.</string>

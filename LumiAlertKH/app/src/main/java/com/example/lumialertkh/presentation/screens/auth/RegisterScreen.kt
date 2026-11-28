@@ -21,6 +21,7 @@ import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Phone
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
@@ -31,6 +32,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,6 +50,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.lumialertkh.R
+import com.example.lumialertkh.core.network.NetworkStatus
+import com.example.lumialertkh.core.network.UiError
 import com.example.lumialertkh.domain.repository.AuthRepository
 import com.example.lumialertkh.presentation.navigation.Screen
 import com.example.lumialertkh.ui.theme.DarkBlue
@@ -67,6 +71,7 @@ fun RegisterScreen(
     var confirmPassword by remember { mutableStateOf("") }
     var agreeTerms by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
+    var errorDialog by remember { mutableStateOf<UiError?>(null) }
     var loading by remember { mutableStateOf(false) }
 
     val scope = rememberCoroutineScope()
@@ -241,7 +246,9 @@ fun RegisterScreen(
                                         popUpTo(Screen.Splash.route) { inclusive = true }
                                     }
                                 }
-                                .onFailure { errorMessage = context.getString(authErrorMessageRes(it)) }
+                                .onFailure { error ->
+                                    errorDialog = authUiError(error, NetworkStatus.isOnline(context))
+                                }
                             loading = false
                         }
                     }
@@ -275,6 +282,24 @@ fun RegisterScreen(
                     modifier = Modifier.clickable { navController.navigate(Screen.Login.route) }
                 )
             }
+        }
+
+        // Network / server / sign-up error dialog
+        errorDialog?.let { error ->
+            AlertDialog(
+                onDismissRequest = { errorDialog = null },
+                title = { Text(stringResource(error.titleRes), fontWeight = FontWeight.Bold) },
+                text = { Text(stringResource(error.messageRes)) },
+                confirmButton = {
+                    TextButton(onClick = { errorDialog = null }) {
+                        Text(
+                            text = stringResource(R.string.dialog_close),
+                            color = PrimaryBlue,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                }
+            )
         }
     }
 }

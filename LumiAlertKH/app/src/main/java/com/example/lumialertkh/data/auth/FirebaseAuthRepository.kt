@@ -102,20 +102,26 @@ class FirebaseAuthRepository(context: Context) : AuthRepository {
         password: String,
         remember: Boolean
     ): Result<User> = withContext(Dispatchers.IO) {
-        try {
-            val result = Tasks.await(
-                auth.signInWithEmailAndPassword(email.trim(), password)
-            )
-            val firebaseUser = result.user
+        // Step 1: Firebase credentials. If these fail the sign-in really failed,
+        // so clear the half-open session.
+        val firebaseUser = try {
+            Tasks.await(auth.signInWithEmailAndPassword(email.trim(), password)).user
                 ?: error("Firebase returned no user")
+        } catch (exception: Exception) {
+            runCatching { auth.signOut() }
+            return@withContext Result.failure(exception)
+        }
 
+        // Step 2: exchange the token with Spring. A network / server error here
+        // is not a credential problem, so keep the Firebase session and let the
+        // user retry without signing in again.
+        try {
             val user = exchangeForProfile(firebaseUser)
 
             if (remember) saveUserToPrefs(user) else clearPrefs()
             _currentUser.value = user
             Result.success(user)
         } catch (exception: Exception) {
-            runCatching { auth.signOut() }
             Result.failure(exception)
         }
     }
@@ -154,19 +160,23 @@ class FirebaseAuthRepository(context: Context) : AuthRepository {
 
     override suspend fun signInWithGoogle(idToken: String): Result<User> =
         withContext(Dispatchers.IO) {
-            try {
+            val firebaseUser = try {
                 val credential = GoogleAuthProvider.getCredential(idToken, null)
-                val result = Tasks.await(auth.signInWithCredential(credential))
-                val firebaseUser = result.user
+                Tasks.await(auth.signInWithCredential(credential)).user
                     ?: error("Google sign-in returned no user")
+            } catch (exception: Exception) {
+                runCatching { auth.signOut() }
+                return@withContext Result.failure(exception)
+            }
 
+            try {
                 val user = exchangeForProfile(firebaseUser)
 
                 saveUserToPrefs(user)
                 _currentUser.value = user
                 Result.success(user)
             } catch (exception: Exception) {
-                runCatching { auth.signOut() }
+                // Backend unreachable: keep the Firebase session for a retry.
                 Result.failure(exception)
             }
         }

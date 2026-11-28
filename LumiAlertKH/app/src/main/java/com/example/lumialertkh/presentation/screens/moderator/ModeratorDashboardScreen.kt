@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.lumialertkh.R
+import com.example.lumialertkh.core.network.rememberIsOnline
 import com.example.lumialertkh.data.model.ReportStatus
 import com.example.lumialertkh.domain.repository.HazardRepository
 import com.example.lumialertkh.presentation.screens.home.getCategoryDisplayName
@@ -62,12 +63,14 @@ fun ModeratorDashboardScreen(
 ) {
     val hazards by hazardRepository.getHazards().collectAsState(initial = emptyList())
     val offline by hazardRepository.offline.collectAsState()
+    val isOnline = rememberIsOnline()
     val pendingReports = hazards.filter { it.status == ReportStatus.SUBMITTED || it.status == ReportStatus.UNDER_REVIEW }
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
 
     val actionFailedText = stringResource(R.string.action_failed)
     val serverUnreachableText = stringResource(R.string.server_unreachable)
+    val noInternetText = stringResource(R.string.error_no_internet)
 
     Scaffold(
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
@@ -102,7 +105,7 @@ fun ModeratorDashboardScreen(
             if (offline) {
                 item {
                     Text(
-                        text = serverUnreachableText,
+                        text = if (isOnline) serverUnreachableText else noInternetText,
                         color = DangerRed,
                         fontSize = 12.sp
                     )
