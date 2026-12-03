@@ -5,53 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3a2c5c5e-a31c-4a74-a59f-89b973caedee" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/.gitattributes" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/build.gradle" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/gradle/wrapper/gradle-wrapper.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/gradle/wrapper/gradle-wrapper.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/gradlew" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/gradlew.bat" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/settings.gradle" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/AndroidBackendApiApplication.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/config/DataSeeder.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/controller/AuthController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/controller/HazardController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/controller/UserController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/dto/AuthLoginRequest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/dto/AuthResponse.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/dto/HazardRequest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/dto/HazardResponse.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/dto/RoleUpdateRequest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/dto/StatusUpdateRequest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/dto/UserRequest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/dto/UserResponse.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/dto/VerificationRequest.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/entity/HazardCategory.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/entity/HazardReport.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/entity/ReportStatus.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/entity/Severity.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/entity/User.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/entity/UserRole.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/exception/ForbiddenException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/exception/GlobalExceptionHandler.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/exception/ResourceNotFoundException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/exception/UnauthorizedException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/repository/HazardReportRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/repository/UserRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/security/AuthUser.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/security/Authorization.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/security/FirebaseAuthFilter.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/security/FirebaseTokenVerifier.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/security/VerifiedToken.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/service/AuthService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/service/HazardService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/service/UserService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/main/resources/application-example.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/LumiBackendAPI/src/test/java/com/example/lumiBackendApi/AndroidBackendApiApplicationTests.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

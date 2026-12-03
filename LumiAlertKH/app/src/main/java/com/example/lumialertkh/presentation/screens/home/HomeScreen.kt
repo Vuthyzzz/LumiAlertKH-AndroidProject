@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -34,10 +35,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -149,26 +149,21 @@ fun HomeScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = {
-                    Column {
-                        Text(
-                            text = appName,
-                            fontSize = 20.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color.White
-                        )
-                        Text(
-                            text = "$helloPrefix${currentUser?.fullName ?: travelerText}",
-                            fontSize = 13.sp,
-                            color = Color(0xFFE2E8F0)
-                        )
-                    }
-                },
-                navigationIcon = {
+            Surface(
+                color = DarkBlue,
+                modifier = Modifier.fillMaxWidth()
+
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .statusBarsPadding()
+                        .padding(horizontal = 16.dp, vertical = 9.dp),
+
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     Box(
                         modifier = Modifier
-                            .padding(start = 12.dp, end = 8.dp)
                             .size(40.dp)
                             .clip(CircleShape)
                             .background(Color.White.copy(alpha = 0.2f)),
@@ -180,8 +175,25 @@ fun HomeScreen(
                             tint = Color.White
                         )
                     }
-                },
-                actions = {
+
+                    Spacer(modifier = Modifier.width(12.dp))
+
+                    Column(
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = appName,
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White
+                        )
+                        Text(
+                            text = "$helloPrefix${currentUser?.fullName ?: travelerText}",
+                            fontSize = 13.sp,
+                            color = Color(0xFFE2E8F0)
+                        )
+                    }
+
                     IconButton(onClick = { navController.navigate(Screen.Notifications.route) }) {
                         Icon(
                             imageVector = Icons.Default.Notifications,
@@ -189,9 +201,8 @@ fun HomeScreen(
                             tint = Color.White
                         )
                     }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = DarkBlue)
-            )
+                }
+            }
         }
     ) { innerPadding ->
         LazyColumn(

@@ -1,0 +1,68 @@
+// LumiAlert KH — Jenkins CI pipeline
+// Requirements on the Jenkins agent:
+//   - JDK 17+ on PATH (Gradle toolchains auto-install JDK 21 for the backend)
+//   - Android SDK with ANDROID_HOME set (for the Android stage)
+//   - Docker available (for the PostgreSQL 16 test container in the backend stage)
+
+pipeline {
+    agent any
+
+    options {
+        timestamps()
+        disableConcurrentBuilds()
+    }
+
+    stages {
+        stage('Android App') {
+            steps {
+                dir('LumiAlertKH') {
+                    sh './gradlew assembleDebug test --no-daemon'
+                }
+            }
+            post {
+                always {
+                    junit allowEmptyResults: true, testResults: 'LumiAlertKH/app/build/test-results/**/TEST-*.xml'
+                    archiveArtifacts artifacts: 'LumiAlertKH/app/build/outputs/apk/debug/*.apk', allowEmptyArchive: true
+                }
+            }
+        }
+
+        stage('Spring Boot API') {
+            steps {
+                script {
+                    docker.image('postgres:16').withRun(
+                        '-e POSTGRES_DB=lumidb -e POSTGRES_USER=ci_user -e POSTGRES_PASSWORD=ci_pass -p 55432:5432',
+                        '--health-cmd "pg_isready -U ci_user" --health-interval=5s --health-retries=10'
+                    ) { db ->
+                        sh "until docker inspect -f '{{.State.Health.Status}}' ${db.id} | grep -q healthy; do sleep 2; done"
+                        withEnv([
+                            'SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:55432/lumidb',
+                            'SPRING_DATASOURCE_USERNAME=ci_user',
+                            'SPRING_DATASOURCE_PASSWORD=ci_pass',
+                            'SPRING_JPA_HIBERNATE_DDL_AUTO=create-drop'
+                        ]) {
+                            dir('LumiBackendAPI') {
+                                sh './gradlew build --no-daemon'
+                            }
+                        }
+                    }
+                }
+            }
+            post {
+                always {
+                    junit allowEmptyResults: true, testResults: 'LumiBackendAPI/build/test-results/**/TEST-*.xml'
+                    archiveArtifacts artifacts: 'LumiBackendAPI/build/libs/*.jar', allowEmptyArchive: true
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'LumiAlert KH CI: SUCCESS (Android APK + Spring Boot jar built and tested)'
+        }
+        failure {
+            echo 'LumiAlert KH CI: FAILED — check the stage log above'
+        }
+    }
+}
