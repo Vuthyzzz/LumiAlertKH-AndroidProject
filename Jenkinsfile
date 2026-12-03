@@ -23,11 +23,18 @@ pipeline {
                     set -e
                     if [ ! -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
                         echo "==> Installing Android SDK command-line tools..."
-                        curl -fsSL -o /tmp/cmdline-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip
-                        mkdir -p "$ANDROID_HOME/cmdline-tools" /tmp/ctools
-                        unzip -q /tmp/cmdline-tools.zip -d /tmp/ctools
-                        mv /tmp/ctools/cmdline-tools "$ANDROID_HOME/cmdline-tools/latest"
-                        rm -rf /tmp/ctools /tmp/cmdline-tools.zip
+                        TMPD="$(mktemp -d)"
+                        curl -fsSL -o "$TMPD/cmdline-tools.zip" https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip
+                        mkdir -p "$TMPD/extract" "$ANDROID_HOME/cmdline-tools"
+                        if command -v unzip > /dev/null 2>&1; then
+                            unzip -q "$TMPD/cmdline-tools.zip" -d "$TMPD/extract"
+                        elif command -v python3 > /dev/null 2>&1; then
+                            python3 -m zipfile -e "$TMPD/cmdline-tools.zip" "$TMPD/extract"
+                        else
+                            ( cd "$TMPD/extract" && jar xf "$TMPD/cmdline-tools.zip" )
+                        fi
+                        mv "$TMPD/extract/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+                        rm -rf "$TMPD"
                     fi
                     SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
                     echo "==> Accepting Android SDK licenses..."
