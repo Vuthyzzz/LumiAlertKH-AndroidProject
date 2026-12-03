@@ -35,6 +35,7 @@ pipeline {
                         fi
                         mv "$TMPD/extract/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
                         rm -rf "$TMPD"
+                        chmod -R +x "$ANDROID_HOME/cmdline-tools/latest/bin"
                     fi
                     SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
                     echo "==> Accepting Android SDK licenses..."
