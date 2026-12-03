@@ -1,7 +1,7 @@
 // LumiAlert KH — Jenkins CI pipeline
 // Requirements on the Jenkins agent:
 //   - JDK 17+ on PATH (Gradle toolchains auto-install JDK 21 for the backend)
-//   - Android SDK with ANDROID_HOME set (for the Android stage)
+//   - unzip available (the pipeline auto-installs the Android SDK into the workspace)
 //   - Docker available (for the PostgreSQL 16 test container in the backend stage)
 
 pipeline {
@@ -12,9 +12,29 @@ pipeline {
         disableConcurrentBuilds()
     }
 
+    environment {
+        ANDROID_HOME = "${WORKSPACE}/android-sdk-home"
+    }
+
     stages {
         stage('Android App') {
             steps {
+                sh '''#!/bin/bash
+                    set -e
+                    if [ ! -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+                        echo "==> Installing Android SDK command-line tools..."
+                        curl -fsSL -o /tmp/cmdline-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip
+                        mkdir -p "$ANDROID_HOME/cmdline-tools" /tmp/ctools
+                        unzip -q /tmp/cmdline-tools.zip -d /tmp/ctools
+                        mv /tmp/ctools/cmdline-tools "$ANDROID_HOME/cmdline-tools/latest"
+                        rm -rf /tmp/ctools /tmp/cmdline-tools.zip
+                    fi
+                    SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+                    echo "==> Accepting Android SDK licenses..."
+                    yes | "$SDKM" --sdk_root="$ANDROID_HOME" --licenses > /dev/null 2>&1 || true
+                    echo "==> Installing SDK packages (platform 37)..."
+                    "$SDKM" --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-37" > /dev/null
+                '''
                 dir('LumiAlertKH') {
                     sh './gradlew assembleDebug test --no-daemon'
                 }
