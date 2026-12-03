@@ -57,22 +57,27 @@ pipeline {
 
         stage('Spring Boot API') {
             steps {
-                script {
-                    docker.image('postgres:16').withRun(
-                        '-e POSTGRES_DB=lumidb -e POSTGRES_USER=ci_user -e POSTGRES_PASSWORD=ci_pass -p 55432:5432',
-                        '--health-cmd "pg_isready -U ci_user" --health-interval=5s --health-retries=10'
-                    ) { db ->
-                        sh "until docker inspect -f '{{.State.Health.Status}}' ${db.id} | grep -q healthy; do sleep 2; done"
-                        withEnv([
-                            'SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:55432/lumidb',
-                            'SPRING_DATASOURCE_USERNAME=ci_user',
-                            'SPRING_DATASOURCE_PASSWORD=ci_pass',
-                            'SPRING_JPA_HIBERNATE_DDL_AUTO=create-drop'
-                        ]) {
-                            dir('LumiBackendAPI') {
-                                sh './gradlew build --no-daemon'
-                            }
-                        }
+                sh 'docker rm -f lumi-ci-pg 2>/dev/null || true'
+                sh 'docker run -d --name lumi-ci-pg -e POSTGRES_DB=lumidb -e POSTGRES_USER=ci_user -e POSTGRES_PASSWORD=ci_pass -p 55432:5432 postgres:16'
+                sh '''#!/bin/bash
+                    for i in $(seq 1 60); do
+                        if docker exec lumi-ci-pg pg_isready -U ci_user > /dev/null 2>&1; then
+                            echo "PostgreSQL is ready"
+                            exit 0
+                        fi
+                        sleep 2
+                    done
+                    echo "PostgreSQL did not become ready in time"
+                    exit 1
+                '''
+                withEnv([
+                    'SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:55432/lumidb',
+                    'SPRING_DATASOURCE_USERNAME=ci_user',
+                    'SPRING_DATASOURCE_PASSWORD=ci_pass',
+                    'SPRING_JPA_HIBERNATE_DDL_AUTO=create-drop'
+                ]) {
+                    dir('LumiBackendAPI') {
+                        sh './gradlew build --no-daemon'
                     }
                 }
             }
@@ -80,6 +85,7 @@ pipeline {
                 always {
                     junit allowEmptyResults: true, testResults: 'LumiBackendAPI/build/test-results/**/TEST-*.xml'
                     archiveArtifacts artifacts: 'LumiBackendAPI/build/libs/*.jar', allowEmptyArchive: true
+                    sh 'docker rm -f lumi-ci-pg 2>/dev/null || true'
                 }
             }
         }
