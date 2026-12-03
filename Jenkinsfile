@@ -57,27 +57,43 @@ pipeline {
 
         stage('Spring Boot API') {
             steps {
-                sh 'docker rm -f lumi-ci-pg 2>/dev/null || true'
-                sh 'docker run -d --name lumi-ci-pg -e POSTGRES_DB=lumidb -e POSTGRES_USER=ci_user -e POSTGRES_PASSWORD=ci_pass -p 55432:5432 postgres:16'
-                sh '''#!/bin/bash
-                    for i in $(seq 1 60); do
-                        if docker exec lumi-ci-pg pg_isready -U ci_user > /dev/null 2>&1; then
-                            echo "PostgreSQL is ready"
-                            exit 0
-                        fi
-                        sleep 2
-                    done
-                    echo "PostgreSQL did not become ready in time"
-                    exit 1
-                '''
-                withEnv([
-                    'SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:55432/lumidb',
-                    'SPRING_DATASOURCE_USERNAME=ci_user',
-                    'SPRING_DATASOURCE_PASSWORD=ci_pass',
-                    'SPRING_JPA_HIBERNATE_DDL_AUTO=create-drop'
-                ]) {
-                    dir('LumiBackendAPI') {
-                        sh './gradlew build --no-daemon'
+                script {
+                    // Use a real PostgreSQL container when Docker is available; otherwise
+                    // tests fall back to the H2 in-memory DB defined in src/test/resources.
+                    def hasDocker = sh(
+                        script: 'command -v docker > /dev/null 2>&1 && docker info > /dev/null 2>&1',
+                        returnStatus: true
+                    ) == 0
+                    if (hasDocker) {
+                        echo 'Docker detected -> testing against PostgreSQL 16 container'
+                        sh 'docker rm -f lumi-ci-pg 2>/dev/null || true'
+                        sh 'docker run -d --name lumi-ci-pg -e POSTGRES_DB=lumidb -e POSTGRES_USER=ci_user -e POSTGRES_PASSWORD=ci_pass -p 55432:5432 postgres:16'
+                        sh '''#!/bin/bash
+                            for i in $(seq 1 60); do
+                                if docker exec lumi-ci-pg pg_isready -U ci_user > /dev/null 2>&1; then
+                                    echo "PostgreSQL is ready"
+                                    exit 0
+                                fi
+                                sleep 2
+                            done
+                            echo "PostgreSQL did not become ready in time"
+                            exit 1
+                        '''
+                        withEnv([
+                            'SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:55432/lumidb',
+                            'SPRING_DATASOURCE_USERNAME=ci_user',
+                            'SPRING_DATASOURCE_PASSWORD=ci_pass',
+                            'SPRING_JPA_HIBERNATE_DDL_AUTO=create-drop'
+                        ]) {
+                            dir('LumiBackendAPI') {
+                                sh './gradlew build --no-daemon'
+                            }
+                        }
+                    } else {
+                        echo 'Docker NOT available -> tests will use the H2 in-memory database'
+                        dir('LumiBackendAPI') {
+                            sh './gradlew build --no-daemon'
+                        }
                     }
                 }
             }

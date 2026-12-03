@@ -1,5 +1,8 @@
 # LumiAlert KH
 
+[![CI Build](https://github.com/Vuthyzzz/LumiAlertKH-AndroidProject/actions/workflows/ci.yml/badge.svg)](https://github.com/Vuthyzzz/LumiAlertKH-AndroidProject/actions/workflows/ci.yml)
+[![Release](https://github.com/Vuthyzzz/LumiAlertKH-AndroidProject/actions/workflows/release.yml/badge.svg)](https://github.com/Vuthyzzz/LumiAlertKH-AndroidProject/actions/workflows/release.yml)
+
 Road-hazard reporting app for Cambodia: citizens report floods, potholes and obstacles; the community confirms them; moderators and admins manage the reports. The UI is 100% Khmer.
 
 - **Android app** — Kotlin, Jetpack Compose, Firebase Authentication, Retrofit (`LumiAlertKH/`)
