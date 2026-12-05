@@ -25,9 +25,12 @@ public class HazardService {
             DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm").withZone(ZoneId.systemDefault());
 
     private final HazardReportRepository hazardReportRepository;
+    private final NotificationService notificationService;
 
-    public HazardService(HazardReportRepository hazardReportRepository) {
+    public HazardService(HazardReportRepository hazardReportRepository,
+                         NotificationService notificationService) {
         this.hazardReportRepository = hazardReportRepository;
+        this.notificationService = notificationService;
     }
 
     @Transactional(readOnly = true)
@@ -68,11 +71,17 @@ public class HazardService {
         report.setConfirmationCount(0);
         report.setRejectionCount(0);
 
-        return convertToResponse(hazardReportRepository.save(report));
+        HazardReport saved = hazardReportRepository.save(report);
+
+        // Notify every moderator and admin that a new report awaits review.
+        notificationService.notifyStaffOfNewReport(saved);
+
+        return convertToResponse(saved);
     }
 
     public HazardResponse submitVerification(Long id, VerificationRequest request) {
         HazardReport report = findReport(id);
+        ReportStatus statusBefore = report.getStatus();
 
         if (Boolean.TRUE.equals(request.stillPresent())) {
             report.setConfirmationCount(report.getConfirmationCount() + 1);
@@ -89,13 +98,24 @@ public class HazardService {
         }
 
         report.setUpdatedAt(Instant.now());
+
+        // If community votes pushed the report to VERIFIED/RESOLVED, tell the reporter.
+        if (report.getStatus() != statusBefore) {
+            notificationService.notifyVerificationMilestone(report, report.getStatus());
+        }
+
         return convertToResponse(hazardReportRepository.save(report));
     }
 
     public HazardResponse updateStatus(Long id, StatusUpdateRequest request) {
         HazardReport report = findReport(id);
+        ReportStatus statusBefore = report.getStatus();
         report.setStatus(request.status());
         report.setUpdatedAt(Instant.now());
+
+        // Tell the reporter their report moved on (moderator approve/reject etc.).
+        notificationService.notifyReporterOfStatusChange(report, statusBefore, request.status());
+
         return convertToResponse(hazardReportRepository.save(report));
     }
 
