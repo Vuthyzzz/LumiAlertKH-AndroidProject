@@ -35,6 +35,28 @@ cd LumiBackendAPI
 The API listens on `http://localhost:8080`. `GET /api/hazards` without a token returns 401 —
 that is the expected health check.
 
+## Run with Docker Compose
+
+Install Docker Desktop, copy `.env.example` to `.env`, and set a strong `POSTGRES_PASSWORD`.
+Then start PostgreSQL and the backend from the repository root:
+
+```bash
+docker compose up --build
+```
+
+The API is available at `http://localhost:8080`; PostgreSQL data is kept in the
+`postgres_data` Docker volume. To change the published API port, set `API_PORT` in `.env`.
+The Compose setup does not publish the database port to the host.
+
+To enable FCM delivery, place the Firebase service-account JSON in
+`LumiBackendAPI/secrets/firebase-admin.json` and set
+`FIREBASE_SERVICE_ACCOUNT_PATH=/run/secrets/firebase-admin.json` in `.env`. The credential
+is mounted read-only and excluded from Git and the Docker build context. Without it, the backend
+still runs and stores in-app notifications, but does not send push notifications.
+
+Stop the services with `docker compose down`. To also delete the database volume, run
+`docker compose down --volumes` (this permanently removes local database data).
+
 ### Enable Android push notifications
 
 The Android app registers its Firebase Cloud Messaging token with the authenticated backend.
