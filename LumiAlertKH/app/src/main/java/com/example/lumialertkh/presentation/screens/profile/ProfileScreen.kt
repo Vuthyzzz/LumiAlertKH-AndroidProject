@@ -54,6 +54,8 @@ import com.example.lumialertkh.R
 import com.example.lumialertkh.data.model.UserRole
 import com.example.lumialertkh.domain.repository.AuthRepository
 import com.example.lumialertkh.presentation.navigation.Screen
+import com.example.lumialertkh.presentation.components.RedCountBadge
+import com.example.lumialertkh.presentation.components.rememberUnreadNotificationCount
 import com.example.lumialertkh.ui.theme.DangerRed
 import com.example.lumialertkh.ui.theme.DarkBlue
 import com.example.lumialertkh.ui.theme.PrimaryBlue
@@ -71,6 +73,9 @@ fun ProfileScreen(
 ) {
     val user by authRepository.currentUser.collectAsState()
     val scope = rememberCoroutineScope()
+    // Red badge count on the Notifications menu item; refreshes when this
+    // screen re-enters composition (e.g. after returning from Notifications).
+    val unreadNotifications = rememberUnreadNotificationCount()
 
     val myProfileText = stringResource(R.string.my_profile)
     val rolePrefix = stringResource(R.string.role_prefix)
@@ -215,6 +220,7 @@ fun ProfileScreen(
                     ProfileMenuItem(
                         icon = Icons.Default.Notifications,
                         title = notificationsAlertsText,
+                        badgeCount = unreadNotifications,
                         onClick = { navController.navigate(Screen.Notifications.route) }
                     )
 
@@ -260,6 +266,7 @@ fun ProfileMenuItem(
     icon: ImageVector,
     title: String,
     accentColor: Color = TextPrimary,
+    badgeCount: Int = 0,
     onClick: () -> Unit
 ) {
     Row(
@@ -275,6 +282,10 @@ fun ProfileMenuItem(
             Icon(imageVector = icon, contentDescription = null, tint = accentColor, modifier = Modifier.size(20.dp))
             Spacer(modifier = Modifier.width(12.dp))
             Text(text = title, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = accentColor)
+            if (badgeCount > 0) {
+                Spacer(modifier = Modifier.width(8.dp))
+                RedCountBadge(count = badgeCount)
+            }
         }
         Icon(imageVector = Icons.Default.ChevronRight, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(20.dp))
     }
