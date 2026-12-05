@@ -11,6 +11,7 @@ import com.example.lumiBackendApi.exception.ForbiddenException;
 import com.example.lumiBackendApi.exception.ResourceNotFoundException;
 import com.example.lumiBackendApi.repository.NotificationRepository;
 import com.example.lumiBackendApi.repository.UserRepository;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -33,11 +34,14 @@ public class NotificationService {
 
     private final NotificationRepository notificationRepository;
     private final UserRepository userRepository;
+    private final ApplicationEventPublisher eventPublisher;
 
     public NotificationService(NotificationRepository notificationRepository,
-                               UserRepository userRepository) {
+                               UserRepository userRepository,
+                               ApplicationEventPublisher eventPublisher) {
         this.notificationRepository = notificationRepository;
         this.userRepository = userRepository;
+        this.eventPublisher = eventPublisher;
     }
 
     // ------------------------------------------------------------ event hooks (called by HazardService)
@@ -163,7 +167,15 @@ public class NotificationService {
         notification.setReportTitle(report.getTitle());
         notification.setRead(false);
         notification.setCreatedAt(Instant.now());
-        notificationRepository.save(notification);
+        Notification saved = notificationRepository.save(notification);
+        eventPublisher.publishEvent(new NotificationCreatedEvent(
+                recipientId,
+                saved.getId(),
+                type.name(),
+                title,
+                message,
+                saved.getReportId()
+        ));
     }
 
     private String khmerStatus(ReportStatus status) {

@@ -49,6 +49,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
@@ -57,6 +58,7 @@ import com.example.lumialertkh.data.remote.ApiClient
 import com.example.lumialertkh.data.remote.NotificationDto
 import com.example.lumialertkh.ui.theme.DarkBlue
 import com.example.lumialertkh.ui.theme.PrimaryBlue
+import com.example.lumialertkh.ui.theme.RoadPulseKHTheme
 import com.example.lumialertkh.ui.theme.TextPrimary
 import com.example.lumialertkh.ui.theme.TextSecondary
 import kotlinx.coroutines.launch
@@ -257,3 +259,42 @@ private fun NotificationCard(notification: NotificationDto, onClick: () -> Unit)
         }
     }
 }
+
+@Preview(showBackground = true)
+@Composable
+fun NotificationCardPreview() {
+    RoadPulseKHTheme {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            NotificationCard(
+                notification = NotificationDto(
+                    id = 1L,
+                    type = "REPORT_SUBMITTED",
+                    title = "របាយការណ៍ថ្មី",
+                    message = "របាយការណ៍គ្រឿងចក្រខូចត្រូវបានបញ្ជូនដោយជោគជ័យ។",
+                    reportId = "101",
+                    reportTitle = "គ្រឿងចក្រខូច",
+                    read = false,
+                    createdAt = "10 នាទីមុន"
+                ),
+                onClick = {}
+            )
+            NotificationCard(
+                notification = NotificationDto(
+                    id = 2L,
+                    type = "VERIFICATION_MILESTONE",
+                    title = "ការផ្ទៀងផ្ទាត់ឡើងវិញ",
+                    message = "របាយការណ៍ផ្លូវខូចត្រូវបានផ្ទៀងផ្ទាត់ដោយអ្នកប្រើប្រាស់ 5 នាក់។",
+                    reportId = "102",
+                    reportTitle = "ផ្លូវខូច",
+                    read = true,
+                    createdAt = "1 ម៉ោងមុន"
+                ),
+                onClick = {}
+            )
+        }
+    }
+}
+

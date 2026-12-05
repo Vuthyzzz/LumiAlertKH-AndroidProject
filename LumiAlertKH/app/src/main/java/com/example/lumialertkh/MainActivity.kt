@@ -2,7 +2,12 @@ package com.example.lumialertkh
 
 import android.content.Context
 import android.content.res.Configuration
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -10,14 +15,19 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.rememberNavController
 import com.example.lumialertkh.data.auth.FirebaseAuthRepository
 import com.example.lumialertkh.data.remote.BackendHazardRepository
+import com.example.lumialertkh.notifications.LumiNotificationChannels
 import com.example.lumialertkh.presentation.components.BottomNavigationBar
 import com.example.lumialertkh.presentation.navigation.RoadPulseNavGraph
 import com.example.lumialertkh.ui.theme.RoadPulseKHTheme
 import com.google.firebase.analytics.FirebaseAnalytics
+import com.google.firebase.auth.FirebaseAuth
 import java.util.Locale
 
 class MainActivity : ComponentActivity() {
@@ -39,6 +49,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        LumiNotificationChannels.create(this)
 
         // Initialize Firebase Analytics
         firebaseAnalytics = FirebaseAnalytics.getInstance(this)
@@ -49,6 +60,20 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val authRepository = remember { FirebaseAuthRepository(applicationContext) }
+            val currentUser by authRepository.currentUser.collectAsState()
+            val notificationPermissionLauncher = rememberLauncherForActivityResult(
+                ActivityResultContracts.RequestPermission()
+            ) {}
+            LaunchedEffect(currentUser) {
+                if (
+                    currentUser != null &&
+                    FirebaseAuth.getInstance().currentUser != null &&
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                    checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                ) {
+                    notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }
+            }
             val hazardRepository = remember { BackendHazardRepository() }
             val navController = rememberNavController()
 

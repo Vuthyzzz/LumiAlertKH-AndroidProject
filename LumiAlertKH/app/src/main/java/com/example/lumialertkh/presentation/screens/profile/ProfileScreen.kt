@@ -54,7 +54,7 @@ import com.example.lumialertkh.R
 import com.example.lumialertkh.data.model.UserRole
 import com.example.lumialertkh.domain.repository.AuthRepository
 import com.example.lumialertkh.presentation.navigation.Screen
-import com.example.lumialertkh.presentation.components.RedCountBadge
+import com.example.lumialertkh.presentation.components.BadgedIcon
 import com.example.lumialertkh.presentation.components.rememberUnreadNotificationCount
 import com.example.lumialertkh.ui.theme.DangerRed
 import com.example.lumialertkh.ui.theme.DarkBlue
@@ -279,13 +279,14 @@ fun ProfileMenuItem(
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(imageVector = icon, contentDescription = null, tint = accentColor, modifier = Modifier.size(20.dp))
+            if (badgeCount > 0) {
+                // Bell icon with the red count bubble overlapping its corner.
+                BadgedIcon(icon = icon, count = badgeCount, tint = accentColor)
+            } else {
+                Icon(imageVector = icon, contentDescription = null, tint = accentColor, modifier = Modifier.size(20.dp))
+            }
             Spacer(modifier = Modifier.width(12.dp))
             Text(text = title, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = accentColor)
-            if (badgeCount > 0) {
-                Spacer(modifier = Modifier.width(8.dp))
-                RedCountBadge(count = badgeCount)
-            }
         }
         Icon(imageVector = Icons.Default.ChevronRight, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(20.dp))
     }

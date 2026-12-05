@@ -7,7 +7,7 @@ Road-hazard reporting app for Cambodia: citizens report floods, potholes and obs
 
 - **Android app** — Kotlin, Jetpack Compose, Firebase Authentication, Retrofit (`LumiAlertKH/`)
 - **Backend API** — Spring Boot 4, Java 21, PostgreSQL 16, Firebase ID-token verification (`LumiBackendAPI/`)
-- **Database** — PostgreSQL database `lumialert_db`, tables `users`, `hazard_reports`, `hazard_report_images`
+- **Database** — PostgreSQL database `lumialert_db`; Hibernate creates the users, hazard, notification and FCM device-token tables.
 
 ## Project layout
 
@@ -34,6 +34,14 @@ cd LumiBackendAPI
 
 The API listens on `http://localhost:8080`. `GET /api/hazards` without a token returns 401 —
 that is the expected health check.
+
+### Enable Android push notifications
+
+The Android app registers its Firebase Cloud Messaging token with the authenticated backend.
+To send push alerts, create a Firebase service-account key with Firebase Cloud Messaging access,
+store it outside the repository, and set `FIREBASE_SERVICE_ACCOUNT_PATH` to its absolute path
+before starting the backend. Without this credential, inbox notifications still work but push
+delivery is disabled. Never commit the service-account JSON key.
 
 ## Run the Android app
 
@@ -63,5 +71,5 @@ The server returns 401 for a missing/invalid token and 403 for an insufficient r
 
 ## Known gaps
 
-- Notifications and saved locations still use local sample data (no backend endpoints yet).
+- Saved locations still use local sample data (no backend endpoints yet).
 - Google sign-in requires the SHA-1 of the signing key registered in the Firebase console.

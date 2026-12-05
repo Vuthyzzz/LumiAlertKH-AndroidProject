@@ -67,6 +67,8 @@ import com.example.lumialertkh.data.model.UserRole
 import com.example.lumialertkh.domain.repository.AuthRepository
 import com.example.lumialertkh.domain.repository.HazardRepository
 import com.example.lumialertkh.presentation.navigation.Screen
+import com.example.lumialertkh.presentation.components.BadgedIcon
+import com.example.lumialertkh.presentation.components.rememberUnreadNotificationCount
 import com.example.lumialertkh.ui.theme.DarkBlue
 import com.example.lumialertkh.ui.theme.PrimaryBlue
 import com.example.lumialertkh.ui.theme.RoadPulseKHTheme
@@ -119,6 +121,9 @@ fun HomeScreen(
     val hazards by hazardRepository.getHazards().collectAsState(initial = emptyList())
     val offline by hazardRepository.offline.collectAsState()
     val isOnline = rememberIsOnline()
+    // Red unread badge on the header bell; re-fetched when the screen
+    // re-enters composition (e.g. after returning from Notifications).
+    val unreadNotifications = rememberUnreadNotificationCount()
     var searchQuery by remember { mutableStateOf("") }
     val scope = rememberCoroutineScope()
 
@@ -195,9 +200,9 @@ fun HomeScreen(
                     }
 
                     IconButton(onClick = { navController.navigate(Screen.Notifications.route) }) {
-                        Icon(
-                            imageVector = Icons.Default.Notifications,
-                            contentDescription = "Notifications",
+                        BadgedIcon(
+                            icon = Icons.Default.Notifications,
+                            count = unreadNotifications,
                             tint = Color.White
                         )
                     }
