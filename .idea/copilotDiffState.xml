@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="/application (snapshot).properties">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="/application (snapshot).properties" />
+              <option name="originalContent" value="spring.application.name=lumiBackendApi&#10;&#10;&#10;server.port=8080&#10;&#10;# configuration datasource&#10;&#10;spring.datasource.url=jdbc:postgresql://localhost:5432/lumialert_db&#10;spring.datasource.username=postgres&#10;spring.datasource.password=TTTqweasdzxc@098&#10;&#10;# configuration jpa&#10;spring.jpa.hibernate.ddl-auto=update&#10;spring.jpa.show-sql=true&#10;spring.jpa.open-in-view=false&#10;" />
+              <option name="updatedContent" value="spring.application.name=lumiBackendApi&#10;&#10;server.port=${SERVER_PORT:8080}&#10;&#10;# Database configuration&#10;spring.datasource.url=${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/lumialert_db}&#10;spring.datasource.username=${SPRING_DATASOURCE_USERNAME:postgres}&#10;spring.datasource.password=${SPRING_DATASOURCE_PASSWORD:}&#10;&#10;# JPA configuration&#10;spring.jpa.hibernate.ddl-auto=${SPRING_JPA_HIBERNATE_DDL_AUTO:update}&#10;spring.jpa.show-sql=${SPRING_JPA_SHOW_SQL:false}&#10;spring.jpa.open-in-view=${SPRING_JPA_OPEN_IN_VIEW:false}&#10;&#10;# Firebase project and optional FCM service account&#10;firebase.project-id=${FIREBASE_PROJECT_ID:androidappdb-fc655}&#10;firebase.admin.service-account=${FIREBASE_ADMIN_SERVICE_ACCOUNT:}" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

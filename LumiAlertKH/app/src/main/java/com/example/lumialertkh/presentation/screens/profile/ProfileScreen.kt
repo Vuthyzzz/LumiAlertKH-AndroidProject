@@ -33,6 +33,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -45,6 +46,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -55,7 +57,7 @@ import com.example.lumialertkh.data.model.UserRole
 import com.example.lumialertkh.domain.repository.AuthRepository
 import com.example.lumialertkh.presentation.navigation.Screen
 import com.example.lumialertkh.presentation.components.BadgedIcon
-import com.example.lumialertkh.presentation.components.rememberUnreadNotificationCount
+import com.example.lumialertkh.notifications.NotificationPreferences
 import com.example.lumialertkh.ui.theme.DangerRed
 import com.example.lumialertkh.ui.theme.DarkBlue
 import com.example.lumialertkh.ui.theme.PrimaryBlue
@@ -71,11 +73,10 @@ fun ProfileScreen(
     navController: NavController,
     authRepository: AuthRepository
 ) {
+    val context = LocalContext.current
     val user by authRepository.currentUser.collectAsState()
     val scope = rememberCoroutineScope()
-    // Red badge count on the Notifications menu item; refreshes when this
-    // screen re-enters composition (e.g. after returning from Notifications).
-    val unreadNotifications = rememberUnreadNotificationCount()
+    val notificationAlertsEnabled = NotificationPreferences.rememberAlertsEnabled()
 
     val myProfileText = stringResource(R.string.my_profile)
     val rolePrefix = stringResource(R.string.role_prefix)
@@ -83,7 +84,8 @@ fun ProfileScreen(
     val roleModText = stringResource(R.string.role_mod)
     val roleAdminText = stringResource(R.string.role_admin)
     val savedLocationsText = stringResource(R.string.saved_locations)
-    val notificationsAlertsText = stringResource(R.string.notifications_alerts)
+    val notificationsAlertsText = stringResource(R.string.notification_alerts_setting)
+    val notificationsAlertsDescription = stringResource(R.string.notification_alerts_setting_description)
     val moderatorDashboardText = stringResource(R.string.moderator_dashboard)
     val adminDashboardText = stringResource(R.string.admin_dashboard)
     val logOutText = stringResource(R.string.log_out)
@@ -217,11 +219,17 @@ fun ProfileScreen(
                         onClick = { navController.navigate(Screen.SavedLocations.route) }
                     )
 
-                    ProfileMenuItem(
+                    NotificationSettingItem(
                         icon = Icons.Default.Notifications,
                         title = notificationsAlertsText,
-                        badgeCount = unreadNotifications,
-                        onClick = { navController.navigate(Screen.Notifications.route) }
+                        description = notificationsAlertsDescription,
+                        enabled = notificationAlertsEnabled.value,
+                        onEnabledChange = { enabled ->
+                            NotificationPreferences.setAlertsEnabled(
+                                context,
+                                enabled
+                            )
+                        }
                     )
 
                     if (user?.role == UserRole.MODERATOR || user?.role == UserRole.ADMIN) {
@@ -258,6 +266,44 @@ fun ProfileScreen(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun NotificationSettingItem(
+    icon: ImageVector,
+    title: String,
+    description: String,
+    enabled: Boolean,
+    onEnabledChange: (Boolean) -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Row(
+            modifier = Modifier.weight(1f),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = TextPrimary,
+                modifier = Modifier.size(20.dp)
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Column {
+                Text(text = title, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = TextPrimary)
+                Text(text = description, fontSize = 12.sp, color = TextSecondary)
+            }
+        }
+        Switch(
+            checked = enabled,
+            onCheckedChange = onEnabledChange
+        )
     }
 }
 

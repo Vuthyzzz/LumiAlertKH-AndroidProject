@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -35,9 +34,10 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -69,6 +69,7 @@ import com.example.lumialertkh.domain.repository.HazardRepository
 import com.example.lumialertkh.presentation.navigation.Screen
 import com.example.lumialertkh.presentation.components.BadgedIcon
 import com.example.lumialertkh.presentation.components.rememberUnreadNotificationCount
+import com.example.lumialertkh.notifications.NotificationPreferences
 import com.example.lumialertkh.ui.theme.DarkBlue
 import com.example.lumialertkh.ui.theme.PrimaryBlue
 import com.example.lumialertkh.ui.theme.RoadPulseKHTheme
@@ -124,6 +125,7 @@ fun HomeScreen(
     // Red unread badge on the header bell; re-fetched when the screen
     // re-enters composition (e.g. after returning from Notifications).
     val unreadNotifications = rememberUnreadNotificationCount()
+    val notificationAlertsEnabled = NotificationPreferences.rememberAlertsEnabled()
     var searchQuery by remember { mutableStateOf("") }
     val scope = rememberCoroutineScope()
 
@@ -154,60 +156,55 @@ fun HomeScreen(
 
     Scaffold(
         topBar = {
-            Surface(
-                color = DarkBlue,
-                modifier = Modifier.fillMaxWidth()
-
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .statusBarsPadding()
-                        .padding(horizontal = 16.dp, vertical = 9.dp),
-
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(40.dp)
-                            .clip(CircleShape)
-                            .background(Color.White.copy(alpha = 0.2f)),
-                        contentAlignment = Alignment.Center
+            TopAppBar(
+                title = {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(
-                            imageVector = Icons.Default.Person,
-                            contentDescription = "User Avatar",
-                            tint = Color.White
-                        )
-                    }
+                        Box(
+                            modifier = Modifier
+                                .size(40.dp)
+                                .clip(CircleShape)
+                                .background(Color.White.copy(alpha = 0.2f)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Person,
+                                contentDescription = "User Avatar",
+                                tint = Color.White
+                            )
+                        }
 
-                    Spacer(modifier = Modifier.width(12.dp))
+                        Spacer(modifier = Modifier.width(12.dp))
 
-                    Column(
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text(
-                            text = appName,
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color.White
-                        )
-                        Text(
-                            text = "$helloPrefix${currentUser?.fullName ?: travelerText}",
-                            fontSize = 13.sp,
-                            color = Color(0xFFE2E8F0)
-                        )
+                        Column {
+                            Text(
+                                text = appName,
+                                fontSize = 18.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White
+                            )
+                            Text(
+                                text = "$helloPrefix${currentUser?.fullName ?: travelerText}",
+                                fontSize = 13.sp,
+                                color = Color(0xFFE2E8F0)
+                            )
+                        }
                     }
-
-                    IconButton(onClick = { navController.navigate(Screen.Notifications.route) }) {
-                        BadgedIcon(
-                            icon = Icons.Default.Notifications,
-                            count = unreadNotifications,
-                            tint = Color.White
-                        )
+                },
+                actions = {
+                    if (notificationAlertsEnabled.value) {
+                        IconButton(onClick = { navController.navigate(Screen.Notifications.route) }) {
+                            BadgedIcon(
+                                icon = Icons.Default.Notifications,
+                                count = unreadNotifications,
+                                tint = Color.White
+                            )
+                        }
                     }
-                }
-            }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = DarkBlue)
+            )
         }
     ) { innerPadding ->
         LazyColumn(

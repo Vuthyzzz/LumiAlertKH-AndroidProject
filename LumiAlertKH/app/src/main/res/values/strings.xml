@@ -31,6 +31,10 @@
     <string name="status_verified">Verified</string>
     <string name="status_resolved">Resolved</string>
     <string name="status_rejected">Rejected</string>
+    <string name="mark_resolved">Mark as Resolved</string>
+    <string name="view_report_details">View report details</string>
+    <string name="notification_alerts_setting">Notification alerts</string>
+    <string name="notification_alerts_setting_description">Show alerts on Home and this device</string>
 
     <!-- Auth -->
     <string name="login_title">Welcome to LumiAlert KH</string>

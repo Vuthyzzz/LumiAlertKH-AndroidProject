@@ -1,5 +1,6 @@
 package com.example.lumialertkh.presentation.components
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -11,11 +12,15 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -25,27 +30,44 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.lumialertkh.data.mock.MockData
 import com.example.lumialertkh.data.remote.ApiClient
 
-import androidx.compose.runtime.mutableIntStateOf
+import kotlinx.coroutines.launch
 
 /**
  * Fetches the current unread-notification count from GET /api/notifications/unread-count.
- * Defaults to sample unread notifications when offline / not signed in so the red alert badge
- * displays properly. Re-fetched every time the calling screen enters composition.
+ * Refreshes the server count on screen entry and whenever the app returns to the foreground.
  */
 @Composable
 fun rememberUnreadNotificationCount(): Int {
-    val initialMockCount = remember { MockData.sampleNotifications.count { !it.isRead } }
-    var count by remember { mutableIntStateOf(initialMockCount) }
-    LaunchedEffect(Unit) {
-        count = try {
-            ApiClient.notificationApi.unreadCount().unread.toInt()
-        } catch (_: Exception) {
-            initialMockCount
+    var count by remember { mutableIntStateOf(0) }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val scope = rememberCoroutineScope()
+
+    DisposableEffect(lifecycleOwner) {
+        fun refreshCount() {
+            scope.launch {
+                try {
+                    count = ApiClient.notificationApi.unreadCount().unread.toInt()
+                } catch (exception: Exception) {
+                    Log.w(TAG, "Could not refresh unread notification count", exception)
+                }
+            }
+        }
+
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                refreshCount()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        refreshCount()
+
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
         }
     }
+
     return count
 }
 
@@ -73,6 +95,7 @@ fun RedCountBadge(count: Int, modifier: Modifier = Modifier) {
     }
 }
 
+private const val TAG = "NotificationBadge"
 private val BadgeRed = Color(0xFFE53935)
 
 /**

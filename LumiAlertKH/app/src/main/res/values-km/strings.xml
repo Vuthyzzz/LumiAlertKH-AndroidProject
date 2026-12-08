@@ -31,6 +31,10 @@
     <string name="status_verified">បានផ្ទៀងផ្ទាត់</string>
     <string name="status_resolved">បានដោះស្រាយ</string>
     <string name="status_rejected">បានបដិសេធ</string>
+    <string name="mark_resolved">សម្គាល់ថាបានដោះស្រាយ</string>
+    <string name="view_report_details">មើលព័ត៌មានរបាយការណ៍</string>
+    <string name="notification_alerts_setting">ការជូនដំណឹង</string>
+    <string name="notification_alerts_setting_description">បង្ហាញការជូនដំណឹងនៅទំព័រដើម និងលើឧបករណ៍នេះ</string>
 
     <!-- Auth -->
     <string name="login_title">សូមស្វាគមន៍មកកាន់ LumiAlert KH</string>

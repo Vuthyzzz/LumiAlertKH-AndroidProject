@@ -99,7 +99,12 @@ fun RoadPulseNavGraph(
             arguments = listOf(navArgument("reportId") { type = NavType.StringType })
         ) { backStackEntry ->
             val reportId = backStackEntry.arguments?.getString("reportId") ?: ""
-            HazardDetailsScreen(reportId = reportId, navController = navController, hazardRepository = hazardRepository)
+            HazardDetailsScreen(
+                reportId = reportId,
+                navController = navController,
+                authRepository = authRepository,
+                hazardRepository = hazardRepository
+            )
         }
 
         composable(

@@ -78,13 +78,13 @@ class MockHazardRepository : HazardRepository {
             val updatedReport = if (stillPresent) {
                 oldReport.copy(
                     confirmationCount = oldReport.confirmationCount + 1,
-                    status = if (oldReport.status == ReportStatus.SUBMITTED && oldReport.confirmationCount >= 3)
+                    status = if (oldReport.status == ReportStatus.SUBMITTED && oldReport.confirmationCount + 1 >= 3)
                         ReportStatus.VERIFIED else oldReport.status
                 )
             } else {
                 oldReport.copy(
                     rejectionCount = oldReport.rejectionCount + 1,
-                    status = if (oldReport.rejectionCount >= 3) ReportStatus.RESOLVED else oldReport.status
+                    status = if (oldReport.rejectionCount + 1 >= 3) ReportStatus.RESOLVED else oldReport.status
                 )
             }
             currentList[index] = updatedReport

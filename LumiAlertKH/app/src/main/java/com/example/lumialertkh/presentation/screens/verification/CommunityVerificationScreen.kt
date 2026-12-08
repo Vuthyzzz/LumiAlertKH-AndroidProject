@@ -69,7 +69,7 @@ fun CommunityVerificationScreen(
     hazardRepository: HazardRepository
 ) {
     val currentUser by authRepository.currentUser.collectAsState()
-    var stillPresent by remember { mutableStateOf<Boolean?>(true) }
+    var stillPresent by remember { mutableStateOf<Boolean?>(null) }
     var comment by remember { mutableStateOf("") }
     var submitted by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
@@ -172,25 +172,27 @@ fun CommunityVerificationScreen(
 
                 Button(
                     onClick = {
-                        val isPresent = stillPresent ?: true
-                        scope.launch {
-                            val ok = hazardRepository.submitVerification(
-                                reportId = reportId,
-                                userId = currentUser?.id ?: "user_01",
-                                stillPresent = isPresent,
-                                comment = comment
-                            )
-                            if (ok) {
-                                submitted = true
-                            } else {
-                                errorMessage = if (NetworkStatus.isOnline(appContext)) {
-                                    actionFailedText
+                        stillPresent?.let { isPresent ->
+                            scope.launch {
+                                val ok = hazardRepository.submitVerification(
+                                    reportId = reportId,
+                                    userId = currentUser?.id ?: "user_01",
+                                    stillPresent = isPresent,
+                                    comment = comment
+                                )
+                                if (ok) {
+                                    submitted = true
                                 } else {
-                                    noInternetText
+                                    errorMessage = if (NetworkStatus.isOnline(appContext)) {
+                                        actionFailedText
+                                    } else {
+                                        noInternetText
+                                    }
                                 }
                             }
                         }
                     },
+                    enabled = stillPresent != null,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(52.dp),

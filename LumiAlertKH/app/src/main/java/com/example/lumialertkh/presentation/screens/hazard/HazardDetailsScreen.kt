@@ -31,15 +31,19 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,23 +56,33 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.lumialertkh.R
 import com.example.lumialertkh.data.model.HazardReport
+import com.example.lumialertkh.data.model.ReportStatus
+import com.example.lumialertkh.data.model.UserRole
+import com.example.lumialertkh.domain.repository.AuthRepository
 import com.example.lumialertkh.domain.repository.HazardRepository
 import com.example.lumialertkh.presentation.navigation.Screen
 import com.example.lumialertkh.presentation.screens.home.getCategoryDisplayName
 import com.example.lumialertkh.presentation.screens.home.getStatusDisplayName
 import com.example.lumialertkh.ui.theme.DarkBlue
+import com.example.lumialertkh.ui.theme.DangerRed
 import com.example.lumialertkh.ui.theme.PrimaryBlue
 import com.example.lumialertkh.ui.theme.SafetyGreen
 import com.example.lumialertkh.ui.theme.TextPrimary
 import com.example.lumialertkh.ui.theme.TextSecondary
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HazardDetailsScreen(
     reportId: String,
     navController: NavController,
+    authRepository: AuthRepository,
     hazardRepository: HazardRepository
 ) {
+    val currentUser by authRepository.currentUser.collectAsState()
+    val isStaff = currentUser?.role == UserRole.MODERATOR || currentUser?.role == UserRole.ADMIN
+    val scope = rememberCoroutineScope()
+    val snackbarHostState = remember { SnackbarHostState() }
     var report by remember { mutableStateOf<HazardReport?>(null) }
     var loading by remember { mutableStateOf(true) }
     var loadFailed by remember { mutableStateOf(false) }
@@ -93,8 +107,10 @@ fun HazardDetailsScreen(
     val helpVerifyText = stringResource(R.string.help_community_verify)
     val verifyActionText = stringResource(R.string.verify_hazard_action)
     val locationGpsText = stringResource(R.string.location_gps)
+    val actionFailedText = stringResource(R.string.action_failed)
 
     Scaffold(
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = { Text(hazardDetailsText, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp) },
@@ -272,16 +288,79 @@ fun HazardDetailsScreen(
 
                         Spacer(modifier = Modifier.height(12.dp))
 
-                        Button(
-                            onClick = {
-                                navController.navigate(Screen.CommunityVerification.createRoute(currentReport.id))
-                            },
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(10.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = SafetyGreen)
+                        if (!isStaff && currentReport.status != ReportStatus.RESOLVED &&
+                            currentReport.status != ReportStatus.REJECTED
                         ) {
-                            Text(verifyActionText, color = Color.White, fontWeight = FontWeight.Bold)
+                            Button(
+                                onClick = {
+                                    navController.navigate(Screen.CommunityVerification.createRoute(currentReport.id))
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(10.dp),
+                                colors = ButtonDefaults.buttonColors(containerColor = SafetyGreen)
+                            ) {
+                                Text(verifyActionText, color = Color.White, fontWeight = FontWeight.Bold)
+                            }
                         }
+                    }
+                }
+
+                if (isStaff) {
+                    when (currentReport.status) {
+                        ReportStatus.SUBMITTED, ReportStatus.UNDER_REVIEW -> {
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Button(
+                                    onClick = {
+                                        scope.launch {
+                                            if (hazardRepository.updateReportStatus(currentReport.id, ReportStatus.VERIFIED)) {
+                                                attempt++
+                                            } else {
+                                                snackbarHostState.showSnackbar(actionFailedText)
+                                            }
+                                        }
+                                    },
+                                    modifier = Modifier.weight(1f),
+                                    shape = RoundedCornerShape(10.dp),
+                                    colors = ButtonDefaults.buttonColors(containerColor = SafetyGreen)
+                                ) {
+                                    Text(stringResource(R.string.verify), color = Color.White, fontWeight = FontWeight.Bold)
+                                }
+                                androidx.compose.material3.OutlinedButton(
+                                    onClick = {
+                                        scope.launch {
+                                            if (hazardRepository.updateReportStatus(currentReport.id, ReportStatus.REJECTED)) {
+                                                attempt++
+                                            } else {
+                                                snackbarHostState.showSnackbar(actionFailedText)
+                                            }
+                                        }
+                                    },
+                                    modifier = Modifier.weight(1f),
+                                    shape = RoundedCornerShape(10.dp)
+                                ) {
+                                    Text(stringResource(R.string.reject), color = DangerRed, fontWeight = FontWeight.Bold)
+                                }
+                            }
+                        }
+                        ReportStatus.VERIFIED -> {
+                            Button(
+                                onClick = {
+                                    scope.launch {
+                                        if (hazardRepository.updateReportStatus(currentReport.id, ReportStatus.RESOLVED)) {
+                                            attempt++
+                                        } else {
+                                            snackbarHostState.showSnackbar(actionFailedText)
+                                        }
+                                    }
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(10.dp),
+                                colors = ButtonDefaults.buttonColors(containerColor = DarkBlue)
+                            ) {
+                                Text(stringResource(R.string.mark_resolved), color = Color.White, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                        else -> Unit
                     }
                 }
             }

@@ -56,6 +56,7 @@ import androidx.navigation.NavController
 import com.example.lumialertkh.R
 import com.example.lumialertkh.data.remote.ApiClient
 import com.example.lumialertkh.data.remote.NotificationDto
+import com.example.lumialertkh.presentation.navigation.Screen
 import com.example.lumialertkh.ui.theme.DarkBlue
 import com.example.lumialertkh.ui.theme.PrimaryBlue
 import com.example.lumialertkh.ui.theme.RoadPulseKHTheme
@@ -156,39 +157,50 @@ fun NotificationsScreen(navController: NavController) {
             )
         }
     ) { innerPadding ->
-        Box(
+        Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            if (isLoading) {
-                CircularProgressIndicator(
-                    modifier = Modifier.align(Alignment.Center),
-                    color = PrimaryBlue
-                )
-            } else if (notifications.isEmpty()) {
-                Column(
-                    modifier = Modifier.align(Alignment.Center),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Icon(
-                        Icons.Default.Notifications,
-                        contentDescription = null,
-                        tint = TextSecondary,
-                        modifier = Modifier.size(48.dp)
+            Box(modifier = Modifier.weight(1f)) {
+                if (isLoading) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.align(Alignment.Center),
+                        color = PrimaryBlue
                     )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(text = "មិនមានការជូនដំណឹងទេ", fontSize = 14.sp, color = TextSecondary)
-                }
-            } else {
-                LazyColumn(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    items(notifications, key = { it.id }) { notif ->
-                        NotificationCard(notification = notif, onClick = { markRead(notif) })
+                } else if (notifications.isEmpty()) {
+                    Column(
+                        modifier = Modifier.align(Alignment.Center),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Icon(
+                            Icons.Default.Notifications,
+                            contentDescription = null,
+                            tint = TextSecondary,
+                            modifier = Modifier.size(48.dp)
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(text = "មិនមានការជូនដំណឹងទេ", fontSize = 14.sp, color = TextSecondary)
+                    }
+                } else {
+                    LazyColumn(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        items(notifications, key = { it.id }) { notif ->
+                            NotificationCard(notification = notif, onClick = {
+                                markRead(notif)
+                                notif.reportId
+                                    ?.takeIf(String::isNotBlank)
+                                    ?.let { reportId ->
+                                        navController.navigate(
+                                            Screen.HazardDetails.createRoute(reportId)
+                                        )
+                                    }
+                            })
+                        }
                     }
                 }
             }
@@ -245,6 +257,15 @@ private fun NotificationCard(notification: NotificationDto, onClick: () -> Unit)
                 }
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(text = notification.message, fontSize = 13.sp, color = TextSecondary)
+                if (!notification.reportId.isNullOrBlank()) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = stringResource(R.string.view_report_details),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = PrimaryBlue
+                    )
+                }
             }
 
             if (!notification.read) {
@@ -297,4 +318,3 @@ fun NotificationCardPreview() {
         }
     }
 }
-

@@ -39,6 +39,10 @@ class LumiFirebaseMessagingService : FirebaseMessagingService() {
             ?: message.data["body"]
             ?: return
 
+        if (!NotificationPreferences.areAlertsEnabled(this)) {
+            return
+        }
+
         LumiNotificationChannels.create(this)
         val contentIntent = PendingIntent.getActivity(
             this,
