@@ -6,7 +6,6 @@ import com.example.lumialertkh.data.model.User
 import com.example.lumialertkh.data.model.UserRole
 import com.example.lumialertkh.data.remote.ApiClient
 import com.example.lumialertkh.data.remote.AuthProfileDto
-import com.example.lumialertkh.data.remote.DeviceTokenRequest
 import com.example.lumialertkh.data.remote.LoginRequest
 import com.example.lumialertkh.domain.repository.AuthRepository
 import com.google.android.gms.tasks.Tasks
@@ -14,7 +13,6 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.UserProfileChangeRequest
-import com.google.firebase.messaging.FirebaseMessaging
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -81,7 +79,6 @@ class FirebaseAuthRepository(context: Context) : AuthRepository {
             _currentUser.value = null
             return@withContext false
         }
-        syncDeviceToken()
         prefs.getString("user_email", null) != null
     }
 
@@ -121,7 +118,6 @@ class FirebaseAuthRepository(context: Context) : AuthRepository {
         // user retry without signing in again.
         try {
             val user = exchangeForProfile(firebaseUser)
-            syncDeviceToken()
 
             if (remember) saveUserToPrefs(user) else clearPrefs()
             _currentUser.value = user
@@ -153,7 +149,6 @@ class FirebaseAuthRepository(context: Context) : AuthRepository {
             )
 
             val user = exchangeForProfile(firebaseUser, phoneOverride = phone)
-            syncDeviceToken()
 
             saveUserToPrefs(user)
             _currentUser.value = user
@@ -177,7 +172,6 @@ class FirebaseAuthRepository(context: Context) : AuthRepository {
 
             try {
                 val user = exchangeForProfile(firebaseUser)
-                syncDeviceToken()
 
                 saveUserToPrefs(user)
                 _currentUser.value = user
@@ -200,7 +194,6 @@ class FirebaseAuthRepository(context: Context) : AuthRepository {
 
     override suspend fun logout() {
         withContext(Dispatchers.IO) {
-            unregisterDeviceToken()
             runCatching { auth.signOut() }
             clearPrefs()
             _currentUser.value = null
@@ -226,24 +219,6 @@ class FirebaseAuthRepository(context: Context) : AuthRepository {
         return profile.toUser(firebaseUser)
     }
 
-    private suspend fun syncDeviceToken() {
-        try {
-            val token = Tasks.await(FirebaseMessaging.getInstance().token)
-            ApiClient.notificationApi.registerDeviceToken(DeviceTokenRequest(token))
-        } catch (exception: Exception) {
-            Log.w(TAG, "Could not register the FCM device token", exception)
-        }
-    }
-
-    private suspend fun unregisterDeviceToken() {
-        try {
-            val token = Tasks.await(FirebaseMessaging.getInstance().token)
-            ApiClient.notificationApi.unregisterDeviceToken(DeviceTokenRequest(token))
-        } catch (exception: Exception) {
-            Log.w(TAG, "Could not unregister the FCM device token", exception)
-        }
-    }
-
     private fun AuthProfileDto.toUser(firebaseUser: FirebaseUser): User {
         val fallbackEmail = firebaseUser.email
         val fallbackName = firebaseUser.displayName
@@ -260,9 +235,5 @@ class FirebaseAuthRepository(context: Context) : AuthRepository {
             profileImageUrl = photoUrl?.takeIf { it.isNotBlank() }
                 ?: firebaseUser.photoUrl?.toString()
         )
-    }
-
-    private companion object {
-        const val TAG = "FirebaseAuthRepository"
     }
 }

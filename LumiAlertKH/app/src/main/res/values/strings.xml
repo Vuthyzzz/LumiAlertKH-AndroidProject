@@ -152,6 +152,7 @@
     <string name="continue_with_google">Continue with Google</string>
     <string name="google_no_account">No Google account on this device. Add one in Settings → Accounts.</string>
     <string name="google_sign_in_failed">Google sign-in failed. Please try again.</string>
+    <string name="add_account">Add Account</string>
     <string name="location_name">Location name</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
