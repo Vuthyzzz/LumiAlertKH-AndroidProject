@@ -1,6 +1,10 @@
 package com.example.lumialertkh.presentation.screens.auth
 
+import android.content.Intent
+import android.provider.Settings
 import android.util.Log
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -82,6 +86,10 @@ import com.example.lumialertkh.ui.theme.DarkBlue
 import com.example.lumialertkh.ui.theme.PrimaryBlue
 import com.example.lumialertkh.ui.theme.TextPrimary
 import com.example.lumialertkh.ui.theme.TextSecondary
+import com.google.android.gms.auth.api.signin.GoogleSignIn
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions
+import com.google.android.gms.common.api.ApiException
+import com.google.android.gms.common.api.CommonStatusCodes
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import kotlinx.coroutines.launch
@@ -105,6 +113,55 @@ fun LoginScreen(
     val appContext = context.applicationContext
     val scope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
+
+    val googleSignInLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        val task = GoogleSignIn.getSignedInAccountFromIntent(result.data)
+        try {
+            val account = task.getResult(ApiException::class.java)
+            val idToken = account?.idToken
+            if (idToken != null) {
+                googleLoading = true
+                scope.launch {
+                    authRepository.signInWithGoogle(idToken)
+                        .onSuccess {
+                            navController.navigate(Screen.Home.route) {
+                                popUpTo(Screen.Login.route) { inclusive = true }
+                            }
+                        }
+                        .onFailure { throwable ->
+                            Log.e("GoogleSignIn", "Firebase sign-in failed", throwable)
+                            retryAction = null
+                            errorDialog = authUiError(throwable, NetworkStatus.isOnline(appContext))
+                        }
+                    googleLoading = false
+                }
+            } else {
+                googleLoading = false
+                Log.e("GoogleSignIn", "GoogleIdToken is null! Account: ${account?.email}")
+                errorDialog = UiError(R.string.auth_error_title, R.string.google_sign_in_failed)
+            }
+        } catch (e: ApiException) {
+            googleLoading = false
+            Log.e("GoogleSignIn", "GoogleSignInClient failed with statusCode: ${e.statusCode} (${e.message})", e)
+            if (e.statusCode != CommonStatusCodes.CANCELED) {
+                if (e.statusCode == 10) {
+                    errorMessage = "Developer Error (10): Missing SHA-1 fingerprint in Firebase Console."
+                }
+                errorDialog = UiError(R.string.auth_error_title, R.string.google_sign_in_failed)
+            }
+        }
+    }
+
+    val launchLegacyGoogleSignIn = {
+        val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+            .requestIdToken(GoogleAuthConfig.WEB_CLIENT_ID)
+            .requestEmail()
+            .build()
+        val googleSignInClient = GoogleSignIn.getClient(context, gso)
+        googleSignInLauncher.launch(googleSignInClient.signInIntent)
+    }
 
     val loginTitle = stringResource(R.string.login_title)
     val loginSubtitle = stringResource(R.string.login_subtitle)
@@ -160,19 +217,13 @@ fun LoginScreen(
             Spacer(modifier = Modifier.height(32.dp))
 
             // Logo & Header
-            Box(
-                modifier = Modifier
-                    .size(80.dp)
-                    .background(PrimaryBlue, shape = CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Warning,
-                    contentDescription = "Logo",
-                    tint = Color.White,
-                    modifier = Modifier.size(44.dp)
+
+                Image(
+                    painter = painterResource(R.drawable.logo),
+                    contentDescription = null,
+                    modifier = Modifier.size(85.dp)
                 )
-            }
+
 
             Spacer(modifier = Modifier.height(16.dp))
 
@@ -390,25 +441,19 @@ fun LoginScreen(
                                         retryAction = null
                                         errorDialog = authUiError(throwable, NetworkStatus.isOnline(appContext))
                                     }
+                                googleLoading = false
                             } else {
-                                retryAction = null
-                                errorDialog = UiError(R.string.auth_error_title, R.string.google_sign_in_failed)
+                                Log.w("GoogleSignIn", "Credential is not GoogleIdToken, using fallback")
+                                launchLegacyGoogleSignIn()
                             }
                         } catch (_: GetCredentialCancellationException) {
-                            // User closed the Google account sheet; nothing to do.
-                        } catch (_: NoCredentialException) {
-                            retryAction = null
-                            errorDialog = UiError(R.string.auth_error_title, R.string.google_no_account)
-                        } catch (exception: GetCredentialException) {
-                            Log.e("GoogleSignIn", "Credential Manager failed", exception)
-                            retryAction = null
-                            errorDialog = if (NetworkStatus.isOnline(appContext)) {
-                                UiError(R.string.auth_error_title, R.string.google_sign_in_failed)
-                            } else {
-                                networkUiError(exception, online = false)
-                            }
-                        } finally {
                             googleLoading = false
+                        } catch (e: NoCredentialException) {
+                            Log.w("GoogleSignIn", "CredentialManager returned NoCredentialException, launching legacy Google Sign-In intent...")
+                            launchLegacyGoogleSignIn()
+                        } catch (exception: GetCredentialException) {
+                            Log.w("GoogleSignIn", "CredentialManager failed: ${exception.type} - ${exception.message}, launching legacy Google Sign-In intent...")
+                            launchLegacyGoogleSignIn()
                         }
                     }
                 },
@@ -472,15 +517,46 @@ fun LoginScreen(
                 title = { Text(stringResource(error.titleRes), fontWeight = FontWeight.Bold) },
                 text = { Text(stringResource(error.messageRes)) },
                 confirmButton = {
-                    TextButton(onClick = { errorDialog = null }) {
+                    TextButton(
+                        onClick = {
+                            if (error.messageRes == R.string.google_no_account) {
+                                try {
+                                    val intent = Intent(Settings.ACTION_ADD_ACCOUNT).apply {
+                                        putExtra(Settings.EXTRA_ACCOUNT_TYPES, arrayOf("com.google"))
+                                    }
+                                    context.startActivity(intent)
+                                } catch (_: Exception) {
+                                    try {
+                                        val intent = Intent(Settings.ACTION_SETTINGS)
+                                        context.startActivity(intent)
+                                    } catch (_: Exception) {}
+                                }
+                            }
+                            errorDialog = null
+                        }
+                    ) {
                         Text(
-                            text = stringResource(R.string.dialog_close),
+                            text = if (error.messageRes == R.string.google_no_account) {
+                                stringResource(R.string.add_account)
+                            } else {
+                                stringResource(R.string.dialog_close)
+                            },
                             color = PrimaryBlue,
                             fontWeight = FontWeight.SemiBold
                         )
                     }
                 },
-                dismissButton = if (error.retryable && retryAction != null) {
+                dismissButton = if (error.messageRes == R.string.google_no_account) {
+                    {
+                        TextButton(onClick = { errorDialog = null }) {
+                            Text(
+                                text = stringResource(R.string.cancel),
+                                color = TextSecondary,
+                                fontWeight = FontWeight.Normal
+                            )
+                        }
+                    }
+                } else if (error.retryable && retryAction != null) {
                     {
                         TextButton(onClick = {
                             val retry = retryAction

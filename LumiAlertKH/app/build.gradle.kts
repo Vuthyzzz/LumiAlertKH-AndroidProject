@@ -60,10 +60,11 @@ dependencies {
     implementation(libs.firebase.analytics)
     implementation(libs.firebase.auth)
 
-    // Google Sign-In (Credential Manager)
+    // Google Sign-In (Credential Manager + Legacy Fallback)
     implementation(libs.androidx.credentials)
     implementation(libs.androidx.credentials.play.services.auth)
     implementation(libs.googleid)
+    implementation("com.google.android.gms:play-services-auth:21.3.0")
 
     // Networking (Spring Boot REST API)
     implementation(libs.retrofit)

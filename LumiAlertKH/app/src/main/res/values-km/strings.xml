@@ -152,6 +152,7 @@
     <string name="continue_with_google">បន្តជាមួយ Google</string>
     <string name="google_no_account">មិនមានគណនី Google នៅលើឧបករណ៍នេះទេ។ សូមបន្ថែមគណនីក្នុងការកំណត់។</string>
     <string name="google_sign_in_failed">ការចូលដោយ Google បរាជ័យ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="add_account">បន្ថែមគណនី</string>
     <string name="location_name">ឈ្មោះទីតាំង</string>
     <string name="save">រក្សាទុក</string>
     <string name="cancel">បោះបង់</string>

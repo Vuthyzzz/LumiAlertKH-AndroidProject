@@ -1,6 +1,7 @@
 package com.example.lumialertkh.data.auth
 
 import android.content.Context
+import android.util.Log
 import com.example.lumialertkh.data.model.User
 import com.example.lumialertkh.data.model.UserRole
 import com.example.lumialertkh.data.remote.ApiClient
@@ -165,18 +166,34 @@ class FirebaseAuthRepository(context: Context) : AuthRepository {
                 Tasks.await(auth.signInWithCredential(credential)).user
                     ?: error("Google sign-in returned no user")
             } catch (exception: Exception) {
+                Log.e("FirebaseAuthRepo", "Firebase signInWithCredential failed: ${exception.message}", exception)
                 runCatching { auth.signOut() }
                 return@withContext Result.failure(exception)
             }
 
             try {
-                val user = exchangeForProfile(firebaseUser)
+                val user = try {
+                    exchangeForProfile(firebaseUser)
+                } catch (e: Exception) {
+                    Log.w("FirebaseAuthRepo", "Backend exchange failed, falling back to Firebase profile: ${e.message}")
+                    val fallbackEmail = firebaseUser.email.orEmpty()
+                    val fallbackName = firebaseUser.displayName?.takeIf { it.isNotBlank() }
+                        ?: fallbackEmail.substringBefore("@").ifBlank { "LumiAlert User" }
+                    User(
+                        id = firebaseUser.uid,
+                        fullName = fallbackName,
+                        email = fallbackEmail,
+                        phoneNumber = firebaseUser.phoneNumber.orEmpty(),
+                        role = UserRole.USER,
+                        profileImageUrl = firebaseUser.photoUrl?.toString()
+                    )
+                }
 
                 saveUserToPrefs(user)
                 _currentUser.value = user
                 Result.success(user)
             } catch (exception: Exception) {
-                // Backend unreachable: keep the Firebase session for a retry.
+                Log.e("FirebaseAuthRepo", "Failed to complete Google sign-in", exception)
                 Result.failure(exception)
             }
         }

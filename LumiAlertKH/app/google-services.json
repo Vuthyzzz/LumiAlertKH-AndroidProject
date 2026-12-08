@@ -9,10 +9,18 @@
       "client_info": {
         "mobilesdk_app_id": "1:975691350486:android:703e2eb81549fe7d9fa477",
         "android_client_info": {
-          "package_name": "com.example.roadpulsekh"
+          "package_name": "androidAppProject.com.kh"
         }
       },
       "oauth_client": [
+        {
+          "client_id": "975691350486-ur4u2b312cs0o11h513o9769gh293vdo.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "androidAppProject.com.kh",
+            "certificate_hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+          }
+        },
         {
           "client_id": "975691350486-rte9fsj11r3mh91ke59s7i8428c3gdnt.apps.googleusercontent.com",
           "client_type": 3
@@ -39,6 +47,72 @@
         "mobilesdk_app_id": "1:975691350486:android:f9e0c8b7baaa3bbc9fa477",
         "android_client_info": {
           "package_name": "com.example.mobileappporject"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "975691350486-rte9fsj11r3mh91ke59s7i8428c3gdnt.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxPjw1uLph2hsI4NdnxyK5DetBCIktQtA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "975691350486-rte9fsj11r3mh91ke59s7i8428c3gdnt.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:975691350486:android:011d4fdc487a64fb9fa477",
+        "android_client_info": {
+          "package_name": "com.example.roadpulsekh"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "975691350486-t9s9gcrrffken3m14h9ornit3o8id99q.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.roadpulsekh",
+            "certificate_hash": "e7a631f1bcaed5a7aa2b52cd0866a01f73bc1fff"
+          }
+        },
+        {
+          "client_id": "975691350486-rte9fsj11r3mh91ke59s7i8428c3gdnt.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxPjw1uLph2hsI4NdnxyK5DetBCIktQtA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "975691350486-rte9fsj11r3mh91ke59s7i8428c3gdnt.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:975691350486:android:bb3c17701e2724ce9fa477",
+        "android_client_info": {
+          "package_name": "vuthyAndroid.com"
         }
       },
       "oauth_client": [
