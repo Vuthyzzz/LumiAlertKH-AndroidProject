@@ -1,7 +1,6 @@
 package com.example.lumialertkh
 
 import android.content.Context
-import android.content.res.Configuration
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
@@ -24,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.rememberNavController
 import com.example.lumialertkh.data.auth.FirebaseAuthRepository
 import com.example.lumialertkh.data.remote.BackendHazardRepository
+import com.example.lumialertkh.core.settings.AppLanguage
 import com.example.lumialertkh.notifications.LumiNotificationChannels
 import com.example.lumialertkh.presentation.components.BottomNavigationBar
 import com.example.lumialertkh.presentation.navigation.RoadPulseNavGraph
@@ -31,23 +31,13 @@ import com.example.lumialertkh.presentation.navigation.Screen
 import com.example.lumialertkh.ui.theme.RoadPulseKHTheme
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.auth.FirebaseAuth
-import java.util.Locale
 
 class MainActivity : ComponentActivity() {
     private lateinit var firebaseAnalytics: FirebaseAnalytics
     private val pendingNotificationReportId = mutableStateOf<String?>(null)
 
-    // Force Khmer for the whole app, regardless of the phone's language.
     override fun attachBaseContext(newBase: Context) {
-        val khmer = Locale.forLanguageTag("km-KH")
-        Locale.setDefault(khmer)
-
-        val configuration = Configuration(newBase.resources.configuration).apply {
-            setLocale(khmer)
-            setLayoutDirection(khmer)
-        }
-
-        super.attachBaseContext(newBase.createConfigurationContext(configuration))
+        super.attachBaseContext(AppLanguage.applyTo(newBase))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -96,7 +86,11 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     contentWindowInsets = WindowInsets(0, 0, 0, 0),
                     bottomBar = {
-                        BottomNavigationBar(navController = navController)
+                        BottomNavigationBar(
+                            navController = navController,
+                            authRepository = authRepository,
+                            hazardRepository = hazardRepository
+                        )
                     }
                 ) { innerPadding ->
                     RoadPulseNavGraph(

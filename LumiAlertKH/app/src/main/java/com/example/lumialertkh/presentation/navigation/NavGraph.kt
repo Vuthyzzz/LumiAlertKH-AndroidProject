@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -33,16 +32,20 @@ import com.example.lumialertkh.presentation.screens.admin.AdminDashboardScreen
 import com.example.lumialertkh.presentation.screens.auth.ForgotPasswordScreen
 import com.example.lumialertkh.presentation.screens.auth.LoginScreen
 import com.example.lumialertkh.presentation.screens.auth.RegisterScreen
+import com.example.lumialertkh.presentation.screens.chat.ChatScreen
 import com.example.lumialertkh.presentation.screens.hazard.HazardDetailsScreen
 import com.example.lumialertkh.presentation.screens.home.HomeScreen
+import com.example.lumialertkh.presentation.screens.hotlines.EmergencyHotlinesScreen
 import com.example.lumialertkh.presentation.screens.map.MapScreen
 import com.example.lumialertkh.presentation.screens.moderator.ModeratorDashboardScreen
 import com.example.lumialertkh.presentation.screens.notifications.NotificationsScreen
 import com.example.lumialertkh.presentation.screens.profile.ProfileScreen
+import com.example.lumialertkh.presentation.screens.profile.PublicProfileScreen
 import com.example.lumialertkh.presentation.screens.report.ReportScreen
 import com.example.lumialertkh.presentation.screens.savedlocations.SavedLocationsScreen
 import com.example.lumialertkh.presentation.screens.splash.SplashScreen
 import com.example.lumialertkh.presentation.screens.verification.CommunityVerificationScreen
+import com.example.lumialertkh.presentation.screens.welcome.WelcomeScreen
 import com.example.lumialertkh.ui.theme.DarkBlue
 import com.example.lumialertkh.ui.theme.PrimaryBlue
 import com.example.lumialertkh.ui.theme.TextSecondary
@@ -62,6 +65,9 @@ fun RoadPulseNavGraph(
         // Splash & Auth
         composable(Screen.Splash.route) {
             SplashScreen(navController = navController, authRepository = authRepository)
+        }
+        composable(Screen.Welcome.route) {
+            WelcomeScreen(navController = navController)
         }
         composable(Screen.Login.route) {
             LoginScreen(navController = navController, authRepository = authRepository)
@@ -87,10 +93,21 @@ fun RoadPulseNavGraph(
             ReportScreen(navController = navController, authRepository = authRepository, hazardRepository = hazardRepository)
         }
         composable(Screen.Activity.route) {
-            ActivityScreen(navController = navController, hazardRepository = hazardRepository)
+            ActivityScreen(
+                navController = navController,
+                authRepository = authRepository,
+                hazardRepository = hazardRepository
+            )
+        }
+        composable(Screen.Chat.route) {
+            ChatScreen(navController = navController)
         }
         composable(Screen.Profile.route) {
-            ProfileScreen(navController = navController, authRepository = authRepository)
+            ProfileScreen(
+                navController = navController,
+                authRepository = authRepository,
+                hazardRepository = hazardRepository
+            )
         }
 
         // Detail & Feature Sub-screens
@@ -103,6 +120,20 @@ fun RoadPulseNavGraph(
                 reportId = reportId,
                 navController = navController,
                 authRepository = authRepository,
+                hazardRepository = hazardRepository
+            )
+        }
+
+        composable(
+            route = Screen.PublicProfile.route,
+            arguments = listOf(navArgument("firebaseUid") { type = NavType.StringType })
+        ) { backStackEntry ->
+            val firebaseUid = backStackEntry.arguments?.getString("firebaseUid").orEmpty()
+            val currentUser by authRepository.currentUser.collectAsState()
+            PublicProfileScreen(
+                firebaseUid = firebaseUid,
+                currentUserId = currentUser?.id,
+                navController = navController,
                 hazardRepository = hazardRepository
             )
         }
@@ -121,7 +152,11 @@ fun RoadPulseNavGraph(
         }
 
         composable(Screen.SavedLocations.route) {
-            SavedLocationsScreen(navController = navController)
+            SavedLocationsScreen(navController = navController, authRepository = authRepository)
+        }
+
+        composable(Screen.EmergencyHotlines.route) {
+            EmergencyHotlinesScreen(navController = navController)
         }
 
         composable(Screen.Notifications.route) {

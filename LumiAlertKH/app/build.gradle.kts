@@ -4,6 +4,11 @@ plugins {
     id("com.google.gms.google-services")
 }
 
+val apiBaseUrl = providers.gradleProperty("API_BASE_URL")
+    .orElse(providers.environmentVariable("API_BASE_URL"))
+    .getOrElse("http://10.0.2.2:8080/")
+    .trimEnd('/') + "/"
+
 android {
     namespace = "com.example.lumialertkh"
     compileSdk = 37
@@ -17,9 +22,8 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // Android emulator reaches the host machine's Spring Boot server via 10.0.2.2.
-        // For a real phone on the same Wi-Fi, replace with your PC's LAN IP, e.g. http://192.168.1.10:8080/
-        buildConfigField("String", "API_BASE_URL", "\"http://10.0.2.2:8080/\"")
+        // Override with -PAPI_BASE_URL or the API_BASE_URL environment variable for a device/server URL.
+        buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
     }
 
     buildTypes {
@@ -49,6 +53,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material.icons.extended)
+    implementation(libs.coil.compose)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.core.ktx)

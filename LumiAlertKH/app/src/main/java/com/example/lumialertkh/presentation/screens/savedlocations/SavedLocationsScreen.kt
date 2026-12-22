@@ -31,6 +31,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -45,8 +46,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.lumialertkh.R
-import com.example.lumialertkh.data.mock.MockData
 import com.example.lumialertkh.data.model.SavedLocation
+import com.example.lumialertkh.domain.repository.AuthRepository
 import com.example.lumialertkh.ui.theme.DarkBlue
 import com.example.lumialertkh.ui.theme.PrimaryBlue
 import com.example.lumialertkh.ui.theme.TextPrimary
@@ -56,11 +57,26 @@ import org.json.JSONObject
 
 private const val PREFS_NAME = "saved_locations_prefs"
 private const val KEY_LOCATIONS = "locations_json"
+private fun locationsKey(userId: String) = "${KEY_LOCATIONS}_$userId"
 
-private fun loadSavedLocations(context: Context): List<SavedLocation> {
-    val raw = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        .getString(KEY_LOCATIONS, null)
-        ?: return MockData.sampleSavedLocations
+fun clearSavedLocationsForUser(context: Context, userId: String) {
+    context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        .edit()
+        .remove(locationsKey(userId))
+        .remove(KEY_LOCATIONS)
+        .apply()
+}
+
+private fun loadSavedLocations(context: Context, userId: String): List<SavedLocation> {
+    val preferences = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    var raw = preferences.getString(locationsKey(userId), null)
+    if (raw == null) {
+        raw = preferences.getString(KEY_LOCATIONS, null)
+        if (raw != null) {
+            preferences.edit().putString(locationsKey(userId), raw).remove(KEY_LOCATIONS).apply()
+        }
+    }
+    if (raw == null) return emptyList()
     return try {
         val arr = JSONArray(raw)
         buildList {
@@ -78,12 +94,12 @@ private fun loadSavedLocations(context: Context): List<SavedLocation> {
                 )
             }
         }
-    } catch (e: Exception) {
-        MockData.sampleSavedLocations
+    } catch (_: Exception) {
+        emptyList()
     }
 }
 
-private fun saveSavedLocations(context: Context, locations: List<SavedLocation>) {
+private fun saveSavedLocations(context: Context, userId: String, locations: List<SavedLocation>) {
     val arr = JSONArray()
     locations.forEach { loc ->
         arr.put(
@@ -99,15 +115,17 @@ private fun saveSavedLocations(context: Context, locations: List<SavedLocation>)
     }
     context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         .edit()
-        .putString(KEY_LOCATIONS, arr.toString())
+        .putString(locationsKey(userId), arr.toString())
         .apply()
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SavedLocationsScreen(navController: NavController) {
+fun SavedLocationsScreen(navController: NavController, authRepository: AuthRepository) {
     val context = LocalContext.current
-    var locations by remember { mutableStateOf(loadSavedLocations(context)) }
+    val user by authRepository.currentUser.collectAsState()
+    val userId = user?.id ?: "local"
+    var locations by remember(userId) { mutableStateOf(loadSavedLocations(context, userId)) }
     var showAddDialog by remember { mutableStateOf(false) }
     var newName by remember { mutableStateOf("") }
     var newAddress by remember { mutableStateOf("") }
@@ -187,7 +205,7 @@ fun SavedLocationsScreen(navController: NavController) {
 
                             IconButton(onClick = {
                                 locations = locations.filterNot { it.id == loc.id }
-                                saveSavedLocations(context, locations)
+                                saveSavedLocations(context, userId, locations)
                             }) {
                                 Icon(Icons.Default.Delete, contentDescription = "Delete", tint = Color(0xFF94A3B8))
                             }
@@ -226,13 +244,13 @@ fun SavedLocationsScreen(navController: NavController) {
                         if (newName.isNotBlank()) {
                             locations = locations + SavedLocation(
                                 id = "loc_" + System.currentTimeMillis(),
-                                userId = "local",
+                                userId = userId,
                                 name = newName.trim(),
                                 latitude = 0.0,
                                 longitude = 0.0,
                                 address = newAddress.trim()
                             )
-                            saveSavedLocations(context, locations)
+                            saveSavedLocations(context, userId, locations)
                             showAddDialog = false
                         }
                     },

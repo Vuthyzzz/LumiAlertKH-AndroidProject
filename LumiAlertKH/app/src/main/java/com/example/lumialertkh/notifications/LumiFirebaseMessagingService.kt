@@ -9,6 +9,7 @@ import com.example.lumialertkh.MainActivity
 import com.example.lumialertkh.R
 import com.example.lumialertkh.data.remote.ApiClient
 import com.example.lumialertkh.data.remote.DeviceTokenRequest
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import kotlinx.coroutines.CoroutineScope
@@ -22,6 +23,9 @@ class LumiFirebaseMessagingService : FirebaseMessagingService() {
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     override fun onNewToken(token: String) {
+        if (FirebaseAuth.getInstance().currentUser == null) {
+            return
+        }
         serviceScope.launch {
             try {
                 ApiClient.notificationApi.registerDeviceToken(DeviceTokenRequest(token))

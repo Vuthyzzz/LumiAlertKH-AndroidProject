@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -20,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -46,16 +48,20 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.example.lumialertkh.R
 import com.example.lumialertkh.core.network.NetworkStatus
 import com.example.lumialertkh.core.network.UiError
+import com.example.lumialertkh.data.mock.MockAuthRepository
 import com.example.lumialertkh.domain.repository.AuthRepository
 import com.example.lumialertkh.presentation.navigation.Screen
 import com.example.lumialertkh.ui.theme.DarkBlue
 import com.example.lumialertkh.ui.theme.PrimaryBlue
+import com.example.lumialertkh.ui.theme.RoadPulseKHTheme
 import com.example.lumialertkh.ui.theme.TextSecondary
 import kotlinx.coroutines.launch
 
@@ -95,192 +101,262 @@ fun RegisterScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(Color(0xFFF8FAFC))
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(24.dp)
                 .imePadding()
                 .verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(modifier = Modifier.height(24.dp))
-
-            Text(
-                text = createAccountText,
-                style = MaterialTheme.typography.titleLarge,
-                color = DarkBlue,
-                fontWeight = FontWeight.Bold
-            )
-
-            Spacer(modifier = Modifier.height(6.dp))
-
-            Text(
-                text = registerSubtitle,
-                style = MaterialTheme.typography.bodyMedium,
-                color = TextSecondary
-            )
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            errorMessage?.let { error ->
-                Text(
-                    text = error,
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.padding(bottom = 12.dp)
-                )
-            }
-
-            // Full Name
-            OutlinedTextField(
-                value = fullName,
-                onValueChange = { fullName = it; errorMessage = null },
-                label = { Text(fullNameText) },
-                leadingIcon = { Icon(Icons.Default.Person, contentDescription = "Name") },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = PrimaryBlue)
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            // Email
-            OutlinedTextField(
-                value = email,
-                onValueChange = { email = it; errorMessage = null },
-                label = { Text(emailText) },
-                leadingIcon = { Icon(Icons.Default.Email, contentDescription = "Email") },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = PrimaryBlue)
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            // Phone
-            OutlinedTextField(
-                value = phone,
-                onValueChange = { phone = it; errorMessage = null },
-                label = { Text(phoneText) },
-                leadingIcon = { Icon(Icons.Default.Phone, contentDescription = "Phone") },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = PrimaryBlue)
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            // Password
-            OutlinedTextField(
-                value = password,
-                onValueChange = { password = it; errorMessage = null },
-                label = { Text(passwordText) },
-                leadingIcon = { Icon(Icons.Default.Lock, contentDescription = "Password") },
-                visualTransformation = PasswordVisualTransformation(),
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = PrimaryBlue)
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            // Confirm Password
-            OutlinedTextField(
-                value = confirmPassword,
-                onValueChange = { confirmPassword = it; errorMessage = null },
-                label = { Text(confirmPasswordText) },
-                leadingIcon = { Icon(Icons.Default.Lock, contentDescription = "Confirm Password") },
-                visualTransformation = PasswordVisualTransformation(),
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = PrimaryBlue)
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            // Terms checkbox
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Checkbox(
-                    checked = agreeTerms,
-                    onCheckedChange = { agreeTerms = it },
-                    colors = CheckboxDefaults.colors(checkedColor = PrimaryBlue)
-                )
-                Text(
-                    text = termsText,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = TextSecondary
-                )
-            }
-
-            Spacer(modifier = Modifier.height(20.dp))
-
-            // Submit Button
-            Button(
-                onClick = {
-                    if (fullName.isBlank() || email.isBlank() || password.isBlank()) {
-                        errorMessage = fillFieldsError
-                    } else if (password.length < 6) {
-                        errorMessage = passwordTooShortError
-                    } else if (password != confirmPassword) {
-                        errorMessage = passwordMismatchError
-                    } else if (!agreeTerms) {
-                        errorMessage = acceptTermsError
-                    } else if (!loading) {
-                        scope.launch {
-                            loading = true
-                            errorMessage = null
-                            authRepository.register(fullName, email, phone, password)
-                                .onSuccess {
-                                    navController.navigate(Screen.Home.route) {
-                                        popUpTo(Screen.Splash.route) { inclusive = true }
-                                    }
-                                }
-                                .onFailure { error ->
-                                    errorDialog = authUiError(error, NetworkStatus.isOnline(context))
-                                }
-                            loading = false
-                        }
+            // Top Hero Header
+            AuthHeader(
+                onBack = {
+                    if (!navController.popBackStack()) {
+                        navController.navigate(Screen.Login.route)
                     }
-                },
-                enabled = !loading,
+                }
+            )
+
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(52.dp),
-                shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = PrimaryBlue)
+                    .padding(horizontal = 20.dp)
+                    .padding(top = 16.dp, bottom = 24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                if (loading) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(20.dp),
-                        strokeWidth = 2.dp,
-                        color = Color.White
-                    )
-                } else {
-                    Text(text = createAccountText, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                }
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Row {
-                Text(text = alreadyAccountText, color = TextSecondary)
-                Text(
-                    text = signInText,
-                    color = PrimaryBlue,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.clickable { navController.navigate(Screen.Login.route) }
+                // Segmented Tabs [Login | Register]
+                AuthSegmentedTabs(
+                    selectedTab = AuthTab.REGISTER,
+                    onTabSelected = { tab ->
+                        if (tab == AuthTab.LOGIN) {
+                            navController.navigate(Screen.Login.route) {
+                                popUpTo(Screen.Register.route) { inclusive = true }
+                            }
+                        }
+                    }
                 )
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                Text(
+                    text = createAccountText,
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = DarkBlue
+                )
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                Text(
+                    text = registerSubtitle,
+                    fontSize = 13.sp,
+                    color = TextSecondary
+                )
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                errorMessage?.let { error ->
+                    Text(
+                        text = error,
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.padding(bottom = 12.dp)
+                    )
+                }
+
+                // Full Name
+                OutlinedTextField(
+                    value = fullName,
+                    onValueChange = { fullName = it; errorMessage = null },
+                    label = { Text(fullNameText) },
+                    leadingIcon = { Icon(Icons.Default.Person, contentDescription = "Name", tint = PrimaryBlue) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = PrimaryBlue,
+                        unfocusedBorderColor = Color(0xFFE2E8F0),
+                        focusedContainerColor = Color.White,
+                        unfocusedContainerColor = Color.White
+                    )
+                )
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                // Email
+                OutlinedTextField(
+                    value = email,
+                    onValueChange = { email = it; errorMessage = null },
+                    label = { Text(emailText) },
+                    leadingIcon = { Icon(Icons.Default.Email, contentDescription = "Email", tint = PrimaryBlue) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = PrimaryBlue,
+                        unfocusedBorderColor = Color(0xFFE2E8F0),
+                        focusedContainerColor = Color.White,
+                        unfocusedContainerColor = Color.White
+                    )
+                )
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                // Phone
+                OutlinedTextField(
+                    value = phone,
+                    onValueChange = { phone = it; errorMessage = null },
+                    label = { Text(phoneText) },
+                    leadingIcon = { Icon(Icons.Default.Phone, contentDescription = "Phone", tint = PrimaryBlue) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = PrimaryBlue,
+                        unfocusedBorderColor = Color(0xFFE2E8F0),
+                        focusedContainerColor = Color.White,
+                        unfocusedContainerColor = Color.White
+                    )
+                )
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                // Password
+                OutlinedTextField(
+                    value = password,
+                    onValueChange = { password = it; errorMessage = null },
+                    label = { Text(passwordText) },
+                    leadingIcon = { Icon(Icons.Default.Lock, contentDescription = "Password", tint = PrimaryBlue) },
+                    visualTransformation = PasswordVisualTransformation(),
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = PrimaryBlue,
+                        unfocusedBorderColor = Color(0xFFE2E8F0),
+                        focusedContainerColor = Color.White,
+                        unfocusedContainerColor = Color.White
+                    )
+                )
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                // Confirm Password
+                OutlinedTextField(
+                    value = confirmPassword,
+                    onValueChange = { confirmPassword = it; errorMessage = null },
+                    label = { Text(confirmPasswordText) },
+                    leadingIcon = { Icon(Icons.Default.Lock, contentDescription = "Confirm Password", tint = PrimaryBlue) },
+                    visualTransformation = PasswordVisualTransformation(),
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = PrimaryBlue,
+                        unfocusedBorderColor = Color(0xFFE2E8F0),
+                        focusedContainerColor = Color.White,
+                        unfocusedContainerColor = Color.White
+                    )
+                )
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                // Terms checkbox
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Checkbox(
+                        checked = agreeTerms,
+                        onCheckedChange = { agreeTerms = it },
+                        colors = CheckboxDefaults.colors(checkedColor = PrimaryBlue)
+                    )
+                    Text(
+                        text = termsText,
+                        fontSize = 12.sp,
+                        color = TextSecondary
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                // Submit Button
+                Button(
+                    onClick = {
+                        if (fullName.isBlank() || email.isBlank() || password.isBlank()) {
+                            errorMessage = fillFieldsError
+                        } else if (password.length < 6) {
+                            errorMessage = passwordTooShortError
+                        } else if (password != confirmPassword) {
+                            errorMessage = passwordMismatchError
+                        } else if (!agreeTerms) {
+                            errorMessage = acceptTermsError
+                        } else if (!loading) {
+                            scope.launch {
+                                loading = true
+                                errorMessage = null
+                                authRepository.register(fullName, email, phone, password)
+                                    .onSuccess {
+                                        navController.navigate(Screen.Home.route) {
+                                            popUpTo(Screen.Welcome.route) { inclusive = true }
+                                        }
+                                    }
+                                    .onFailure { error ->
+                                        errorDialog = authUiError(error, NetworkStatus.isOnline(context))
+                                    }
+                                loading = false
+                            }
+                        }
+                    },
+                    enabled = !loading,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp),
+                    shape = RoundedCornerShape(26.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = PrimaryBlue)
+                ) {
+                    if (loading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            strokeWidth = 2.dp,
+                            color = Color.White
+                        )
+                    } else {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.PersonAdd,
+                                contentDescription = null,
+                                tint = Color.White,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(text = createAccountText, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                Row {
+                    Text(text = alreadyAccountText, fontSize = 14.sp, color = TextSecondary)
+                    Text(
+                        text = signInText,
+                        fontSize = 14.sp,
+                        color = PrimaryBlue,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.clickable { navController.navigate(Screen.Login.route) }
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                // Footer Action Bar
+                AuthFooterActionBar()
             }
         }
 
@@ -301,5 +377,16 @@ fun RegisterScreen(
                 }
             )
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun RegisterScreenPreview() {
+    RoadPulseKHTheme {
+        RegisterScreen(
+            navController = rememberNavController(),
+            authRepository = MockAuthRepository()
+        )
     }
 }

@@ -22,6 +22,9 @@ interface AuthRepository {
     /** Re-reads the profile (and role) from the server. Silent when offline. */
     suspend fun refreshProfile()
 
+    /** Updates user profile details locally and on Firebase. */
+    suspend fun updateProfile(fullName: String, phoneNumber: String): Result<User>
+
     /** True when a remembered session still has a live Firebase account. */
     suspend fun hasValidSession(): Boolean
 

@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -28,14 +29,25 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.HeadsetMic
+import androidx.compose.material.icons.filled.Help
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Login
+import androidx.compose.material.icons.filled.PersonAdd
+import androidx.compose.material.icons.filled.Verified
+import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -46,6 +58,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -56,16 +69,21 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.credentials.CredentialManager
@@ -75,15 +93,17 @@ import androidx.credentials.exceptions.GetCredentialCancellationException
 import androidx.credentials.exceptions.GetCredentialException
 import androidx.credentials.exceptions.NoCredentialException
 import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.example.lumialertkh.R
 import com.example.lumialertkh.core.network.NetworkStatus
 import com.example.lumialertkh.core.network.UiError
-import com.example.lumialertkh.core.network.networkUiError
 import com.example.lumialertkh.data.auth.GoogleAuthConfig
+import com.example.lumialertkh.data.mock.MockAuthRepository
 import com.example.lumialertkh.domain.repository.AuthRepository
 import com.example.lumialertkh.presentation.navigation.Screen
 import com.example.lumialertkh.ui.theme.DarkBlue
 import com.example.lumialertkh.ui.theme.PrimaryBlue
+import com.example.lumialertkh.ui.theme.RoadPulseKHTheme
 import com.example.lumialertkh.ui.theme.TextPrimary
 import com.example.lumialertkh.ui.theme.TextSecondary
 import com.google.android.gms.auth.api.signin.GoogleSignIn
@@ -93,6 +113,8 @@ import com.google.android.gms.common.api.CommonStatusCodes
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import kotlinx.coroutines.launch
+
+enum class AuthTab { LOGIN, REGISTER }
 
 @Composable
 fun LoginScreen(
@@ -127,7 +149,7 @@ fun LoginScreen(
                     authRepository.signInWithGoogle(idToken)
                         .onSuccess {
                             navController.navigate(Screen.Home.route) {
-                                popUpTo(Screen.Login.route) { inclusive = true }
+                                popUpTo(Screen.Welcome.route) { inclusive = true }
                             }
                         }
                         .onFailure { throwable ->
@@ -163,15 +185,13 @@ fun LoginScreen(
         googleSignInLauncher.launch(googleSignInClient.signInIntent)
     }
 
-    val loginTitle = stringResource(R.string.login_title)
-    val loginSubtitle = stringResource(R.string.login_subtitle)
-    val emailHint = stringResource(R.string.email_hint)
+    val welcomeBackText = stringResource(R.string.welcome_back)
+    val signinAccountSubtitle = stringResource(R.string.signin_account_subtitle)
+    val emailOrPhoneHint = stringResource(R.string.email_or_phone_hint)
     val passwordHint = stringResource(R.string.password_hint)
     val rememberMeText = stringResource(R.string.remember_me)
     val forgotPasswordText = stringResource(R.string.forgot_password)
     val signInText = stringResource(R.string.sign_in)
-    val noAccountText = stringResource(R.string.no_account)
-    val registerNowText = stringResource(R.string.register_now)
     val fillFieldsError = stringResource(R.string.error_fill_fields)
     val orText = stringResource(R.string.or_divider)
     val googleText = stringResource(R.string.continue_with_google)
@@ -188,7 +208,7 @@ fun LoginScreen(
                 authRepository.login(email, password, remember = rememberMe)
                     .onSuccess {
                         navController.navigate(Screen.Home.route) {
-                            popUpTo(Screen.Login.route) { inclusive = true }
+                            popUpTo(Screen.Welcome.route) { inclusive = true }
                         }
                     }
                     .onFailure { error ->
@@ -203,310 +223,335 @@ fun LoginScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(Color(0xFFF8FAFC))
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(24.dp)
                 .imePadding()
                 .verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(modifier = Modifier.height(32.dp))
-
-            // Logo & Header
-
-                Image(
-                    painter = painterResource(R.drawable.logo),
-                    contentDescription = null,
-                    modifier = Modifier.size(85.dp)
-                )
-
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Text(
-                text = loginTitle,
-                style = MaterialTheme.typography.titleLarge,
-                color = DarkBlue,
-                fontWeight = FontWeight.Bold
-            )
-
-            Spacer(modifier = Modifier.height(6.dp))
-
-            Text(
-                text = loginSubtitle,
-                style = MaterialTheme.typography.bodyMedium,
-                color = TextSecondary
-            )
-
-            Spacer(modifier = Modifier.height(32.dp))
-
-            // Error banner
-            errorMessage?.let { error ->
-                Text(
-                    text = error,
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.padding(bottom = 12.dp)
-                )
-            }
-
-            // Email input
-            OutlinedTextField(
-                value = email,
-                onValueChange = {
-                    email = it
-                    errorMessage = null
-                },
-                label = { Text(emailHint) },
-                leadingIcon = {
-                    Icon(imageVector = Icons.Default.Email, contentDescription = "Email Icon")
-                },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
-                keyboardActions = KeyboardActions(
-                    onNext = { focusManager.moveFocus(FocusDirection.Down) }
-                ),
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = PrimaryBlue,
-                    unfocusedBorderColor = Color(0xFFE2E8F0)
-                )
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Password input
-            OutlinedTextField(
-                value = password,
-                onValueChange = {
-                    password = it
-                    errorMessage = null
-                },
-                label = { Text(passwordHint) },
-                leadingIcon = {
-                    Icon(imageVector = Icons.Default.Lock, contentDescription = "Password Icon")
-                },
-                trailingIcon = {
-                    IconButton(onClick = { passwordVisible = !passwordVisible }) {
-                        Icon(
-                            imageVector = if (passwordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                            contentDescription = if (passwordVisible) "Hide password" else "Show password"
-                        )
+            // Top Hero Header
+            AuthHeader(
+                onBack = {
+                    if (!navController.popBackStack()) {
+                        navController.navigate(Screen.Welcome.route)
                     }
-                },
-                visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(onDone = { attemptLogin() }),
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = PrimaryBlue,
-                    unfocusedBorderColor = Color(0xFFE2E8F0)
-                )
+                }
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
-
-            // Remember Me & Forgot Password
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.clickable { rememberMe = !rememberMe }
-                ) {
-                    Checkbox(
-                        checked = rememberMe,
-                        onCheckedChange = { rememberMe = it },
-                        colors = CheckboxDefaults.colors(checkedColor = PrimaryBlue)
-                    )
-                    Text(
-                        text = rememberMeText,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TextPrimary
-                    )
-                }
-
-                TextButton(onClick = { navController.navigate(Screen.ForgotPassword.route) }) {
-                    Text(
-                        text = forgotPasswordText,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = PrimaryBlue,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            // Login Button
-            Button(
-                onClick = attemptLogin,
-                enabled = !loading,
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(52.dp),
-                shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = PrimaryBlue)
+                    .padding(horizontal = 20.dp)
+                    .padding(top = 16.dp, bottom = 24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                if (loading) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(20.dp),
-                        strokeWidth = 2.dp,
-                        color = Color.White
-                    )
-                } else {
-                    Text(
-                        text = signInText,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // "or" divider
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                HorizontalDivider(
-                    modifier = Modifier.weight(1f),
-                    color = Color(0xFFE2E8F0)
-                )
-                Text(
-                    text = orText,
-                    modifier = Modifier.padding(horizontal = 12.dp),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = TextSecondary
-                )
-                HorizontalDivider(
-                    modifier = Modifier.weight(1f),
-                    color = Color(0xFFE2E8F0)
-                )
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Continue with Google
-            OutlinedButton(
-                onClick = {
-                    if (googleLoading) return@OutlinedButton
-                    scope.launch {
-                        googleLoading = true
-                        errorMessage = null
-                        try {
-                            val credentialManager = CredentialManager.create(context)
-                            val request = GetCredentialRequest.Builder()
-                                .addCredentialOption(
-                                    GetGoogleIdOption.Builder()
-                                        .setServerClientId(GoogleAuthConfig.WEB_CLIENT_ID)
-                                        .setFilterByAuthorizedAccounts(false)
-                                        .setAutoSelectEnabled(false)
-                                        .build()
-                                )
-                                .build()
-
-                            val response = credentialManager.getCredential(
-                                context = context,
-                                request = request
-                            )
-                            val credential = response.credential
-
-                            if (credential is CustomCredential &&
-                                credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
-                            ) {
-                                val idToken = GoogleIdTokenCredential
-                                    .createFrom(credential.data)
-                                    .idToken
-
-                                authRepository.signInWithGoogle(idToken)
-                                    .onSuccess {
-                                        navController.navigate(Screen.Home.route) {
-                                            popUpTo(Screen.Login.route) { inclusive = true }
-                                        }
-                                    }
-                                    .onFailure { throwable ->
-                                        Log.e("GoogleSignIn", "Firebase sign-in failed", throwable)
-                                        retryAction = null
-                                        errorDialog = authUiError(throwable, NetworkStatus.isOnline(appContext))
-                                    }
-                                googleLoading = false
-                            } else {
-                                Log.w("GoogleSignIn", "Credential is not GoogleIdToken, using fallback")
-                                launchLegacyGoogleSignIn()
-                            }
-                        } catch (_: GetCredentialCancellationException) {
-                            googleLoading = false
-                        } catch (e: NoCredentialException) {
-                            Log.w("GoogleSignIn", "CredentialManager returned NoCredentialException, launching legacy Google Sign-In intent...")
-                            launchLegacyGoogleSignIn()
-                        } catch (exception: GetCredentialException) {
-                            Log.w("GoogleSignIn", "CredentialManager failed: ${exception.type} - ${exception.message}, launching legacy Google Sign-In intent...")
-                            launchLegacyGoogleSignIn()
+                // Segmented Tabs [Login | Register]
+                AuthSegmentedTabs(
+                    selectedTab = AuthTab.LOGIN,
+                    onTabSelected = { tab ->
+                        if (tab == AuthTab.REGISTER) {
+                            navController.navigate(Screen.Register.route)
                         }
                     }
-                },
-                enabled = !googleLoading,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(52.dp),
-                shape = RoundedCornerShape(12.dp),
-                border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
-                colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.White)
-            ) {
-                if (googleLoading) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(20.dp),
-                        strokeWidth = 2.dp,
-                        color = PrimaryBlue
-                    )
-                } else {
-                    Image(
-                        painter = painterResource(R.drawable.ic_google),
-                        contentDescription = null,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Text(
-                        text = googleText,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = TextPrimary
-                    )
-                }
-            }
+                )
 
-            Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(20.dp))
 
-            // Register Link
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+                // Welcome Back Header
                 Text(
-                    text = noAccountText,
-                    style = MaterialTheme.typography.bodyMedium,
+                    text = welcomeBackText,
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = DarkBlue
+                )
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                Text(
+                    text = signinAccountSubtitle,
+                    fontSize = 13.sp,
                     color = TextSecondary
                 )
-                Text(
-                    text = registerNowText,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = PrimaryBlue,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.clickable {
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                // Error banner
+                errorMessage?.let { error ->
+                    Text(
+                        text = error,
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.padding(bottom = 12.dp)
+                    )
+                }
+
+                // Email or Phone input
+                OutlinedTextField(
+                    value = email,
+                    onValueChange = {
+                        email = it
+                        errorMessage = null
+                    },
+                    label = { Text(emailOrPhoneHint) },
+                    leadingIcon = {
+                        Icon(imageVector = Icons.Default.Email, contentDescription = "Email Icon", tint = PrimaryBlue)
+                    },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+                    keyboardActions = KeyboardActions(
+                        onNext = { focusManager.moveFocus(FocusDirection.Down) }
+                    ),
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = PrimaryBlue,
+                        unfocusedBorderColor = Color(0xFFE2E8F0),
+                        focusedContainerColor = Color.White,
+                        unfocusedContainerColor = Color.White
+                    )
+                )
+
+                Spacer(modifier = Modifier.height(14.dp))
+
+                // Password input
+                OutlinedTextField(
+                    value = password,
+                    onValueChange = {
+                        password = it
+                        errorMessage = null
+                    },
+                    label = { Text(passwordHint) },
+                    leadingIcon = {
+                        Icon(imageVector = Icons.Default.Lock, contentDescription = "Password Icon", tint = PrimaryBlue)
+                    },
+                    trailingIcon = {
+                        IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                            Icon(
+                                imageVector = if (passwordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
+                                contentDescription = if (passwordVisible) "Hide password" else "Show password",
+                                tint = TextSecondary
+                            )
+                        }
+                    },
+                    visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = { attemptLogin() }),
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = PrimaryBlue,
+                        unfocusedBorderColor = Color(0xFFE2E8F0),
+                        focusedContainerColor = Color.White,
+                        unfocusedContainerColor = Color.White
+                    )
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                // Remember Me & Forgot Password
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.clickable { rememberMe = !rememberMe }
+                    ) {
+                        Checkbox(
+                            checked = rememberMe,
+                            onCheckedChange = { rememberMe = it },
+                            colors = CheckboxDefaults.colors(checkedColor = PrimaryBlue)
+                        )
+                        Text(
+                            text = rememberMeText,
+                            fontSize = 13.sp,
+                            color = TextPrimary,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+
+                    TextButton(onClick = { navController.navigate(Screen.ForgotPassword.route) }) {
+                        Text(
+                            text = forgotPasswordText,
+                            fontSize = 13.sp,
+                            color = PrimaryBlue,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(18.dp))
+
+                // Login Button
+                Button(
+                    onClick = attemptLogin,
+                    enabled = !loading,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp),
+                    shape = RoundedCornerShape(26.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = PrimaryBlue)
+                ) {
+                    if (loading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            strokeWidth = 2.dp,
+                            color = Color.White
+                        )
+                    } else {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Login,
+                                contentDescription = null,
+                                tint = Color.White,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = signInText,
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White
+                            )
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // "or" divider
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    HorizontalDivider(
+                        modifier = Modifier.weight(1f),
+                        color = Color(0xFFCBD5E1)
+                    )
+                    Text(
+                        text = orText,
+                        modifier = Modifier.padding(horizontal = 12.dp),
+                        fontSize = 12.sp,
+                        color = TextSecondary
+                    )
+                    HorizontalDivider(
+                        modifier = Modifier.weight(1f),
+                        color = Color(0xFFCBD5E1)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Continue with Google
+                OutlinedButton(
+                    onClick = {
+                        if (googleLoading) return@OutlinedButton
+                        scope.launch {
+                            googleLoading = true
+                            errorMessage = null
+                            try {
+                                val credentialManager = CredentialManager.create(context)
+                                val request = GetCredentialRequest.Builder()
+                                    .addCredentialOption(
+                                        GetGoogleIdOption.Builder()
+                                            .setServerClientId(GoogleAuthConfig.WEB_CLIENT_ID)
+                                            .setFilterByAuthorizedAccounts(false)
+                                            .setAutoSelectEnabled(false)
+                                            .build()
+                                    )
+                                    .build()
+
+                                val response = credentialManager.getCredential(
+                                    context = context,
+                                    request = request
+                                )
+                                val credential = response.credential
+
+                                if (credential is CustomCredential &&
+                                    credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
+                                ) {
+                                    val idToken = GoogleIdTokenCredential
+                                        .createFrom(credential.data)
+                                        .idToken
+
+                                    authRepository.signInWithGoogle(idToken)
+                                        .onSuccess {
+                                            navController.navigate(Screen.Home.route) {
+                                                popUpTo(Screen.Welcome.route) { inclusive = true }
+                                            }
+                                        }
+                                        .onFailure { throwable ->
+                                            Log.e("GoogleSignIn", "Firebase sign-in failed", throwable)
+                                            retryAction = null
+                                            errorDialog = authUiError(throwable, NetworkStatus.isOnline(appContext))
+                                        }
+                                    googleLoading = false
+                                } else {
+                                    Log.w("GoogleSignIn", "Credential is not GoogleIdToken, using fallback")
+                                    launchLegacyGoogleSignIn()
+                                }
+                            } catch (_: GetCredentialCancellationException) {
+                                googleLoading = false
+                            } catch (e: NoCredentialException) {
+                                Log.w("GoogleSignIn", "CredentialManager returned NoCredentialException, launching legacy Google Sign-In intent...")
+                                launchLegacyGoogleSignIn()
+                            } catch (exception: GetCredentialException) {
+                                Log.w("GoogleSignIn", "CredentialManager failed: ${exception.type} - ${exception.message}, launching legacy Google Sign-In intent...")
+                                launchLegacyGoogleSignIn()
+                            }
+                        }
+                    },
+                    enabled = !googleLoading,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp),
+                    shape = RoundedCornerShape(26.dp),
+                    border = BorderStroke(1.dp, Color(0xFFCBD5E1)),
+                    colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.White)
+                ) {
+                    if (googleLoading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            strokeWidth = 2.dp,
+                            color = PrimaryBlue
+                        )
+                    } else {
+                        Image(
+                            painter = painterResource(R.drawable.ic_google),
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Spacer(modifier = Modifier.width(10.dp))
+                        Text(
+                            text = googleText,
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = TextPrimary
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                // Register Promo Banner Card
+                AuthRegisterPromoCard(
+                    onRegisterClick = {
                         navController.navigate(Screen.Register.route)
                     }
                 )
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                // Footer Action Bar
+                AuthFooterActionBar()
             }
         }
 
@@ -575,5 +620,412 @@ fun LoginScreen(
                 }
             )
         }
+    }
+}
+
+@Composable
+fun AuthHeader(
+    modifier: Modifier = Modifier,
+    selectedLanguage: String = "KH",
+    onLanguageClick: () -> Unit = {},
+    onBack: (() -> Unit)? = null
+) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(
+                Brush.verticalGradient(
+                    colors = listOf(
+                        Color(0xFF004494), // Deep Navy
+                        Color(0xFF005DC7), // Dark Blue
+                        Color(0xFF0075FF)  // Vibrant Primary Blue
+                    )
+                )
+            )
+            .padding(top = 16.dp, bottom = 24.dp, start = 16.dp, end = 16.dp)
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                if (onBack != null) {
+                    IconButton(
+                        onClick = onBack,
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(CircleShape)
+                            .background(Color.White.copy(alpha = 0.18f))
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.go_back),
+                            tint = Color.White
+                        )
+                    }
+                } else {
+                    Spacer(modifier = Modifier.size(40.dp))
+                }
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(Color.White.copy(alpha = 0.9f))
+                        .clickable { onLanguageClick() }
+                        .padding(horizontal = 10.dp, vertical = 5.dp)
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Text(text = "🇰🇭", fontSize = 14.sp)
+                        Text(
+                            text = selectedLanguage,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = DarkBlue
+                        )
+                        Icon(
+                            imageVector = Icons.Default.KeyboardArrowDown,
+                            contentDescription = "Select Language",
+                            tint = DarkBlue,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            // Shield Logo Badge
+            Box(
+                modifier = Modifier
+                    .size(90.dp)
+                    .clip(CircleShape)
+                    .background(Color.White.copy(alpha = 0.15f))
+                    .padding(4.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.logo),
+                    contentDescription = "LumiAlert KH Logo",
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .clip(CircleShape)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            // LumiAlert KH Title
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = "LumiAlert ",
+                    fontSize = 28.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = Color.White
+                )
+                Text(
+                    text = "KH",
+                    fontSize = 28.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = Color(0xFFEF4444) // Bright Red
+                )
+            }
+
+            Spacer(modifier = Modifier.height(2.dp))
+
+            // Tagline
+            Text(
+                text = stringResource(R.string.tagline_hero),
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Medium,
+                fontStyle = FontStyle.Italic,
+                color = Color.White.copy(alpha = 0.9f)
+            )
+        }
+    }
+}
+
+@Composable
+fun AuthSegmentedTabs(
+    selectedTab: AuthTab,
+    onTabSelected: (AuthTab) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(50.dp),
+        shape = RoundedCornerShape(25.dp),
+        color = Color(0xFFEEF2FF)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            // Login Tab
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .clip(RoundedCornerShape(21.dp))
+                    .background(if (selectedTab == AuthTab.LOGIN) PrimaryBlue else Color.Transparent)
+                    .clickable { onTabSelected(AuthTab.LOGIN) },
+                contentAlignment = Alignment.Center
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Lock,
+                        contentDescription = null,
+                        tint = if (selectedTab == AuthTab.LOGIN) Color.White else PrimaryBlue,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Text(
+                        text = stringResource(R.string.login_tab),
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = if (selectedTab == AuthTab.LOGIN) Color.White else PrimaryBlue
+                    )
+                }
+            }
+
+            // Register Tab
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .clip(RoundedCornerShape(21.dp))
+                    .background(if (selectedTab == AuthTab.REGISTER) PrimaryBlue else Color.Transparent)
+                    .clickable { onTabSelected(AuthTab.REGISTER) },
+                contentAlignment = Alignment.Center
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.PersonAdd,
+                        contentDescription = null,
+                        tint = if (selectedTab == AuthTab.REGISTER) Color.White else PrimaryBlue,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Text(
+                        text = stringResource(R.string.register_tab),
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = if (selectedTab == AuthTab.REGISTER) Color.White else PrimaryBlue
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun AuthRegisterPromoCard(
+    onRegisterClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFFEFF6FF)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .background(Color(0xFF10B981).copy(alpha = 0.15f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.VerifiedUser,
+                            contentDescription = null,
+                            tint = Color(0xFF10B981),
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+
+                    Column {
+                        Text(
+                            text = stringResource(R.string.new_to_lumialert),
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = DarkBlue
+                        )
+                        Text(
+                            text = stringResource(R.string.create_account_started),
+                            fontSize = 12.sp,
+                            color = TextSecondary
+                        )
+                    }
+                }
+
+                Icon(
+                    imageVector = Icons.Default.ChevronRight,
+                    contentDescription = null,
+                    tint = TextSecondary,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            OutlinedButton(
+                onClick = onRegisterClick,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(44.dp),
+                shape = RoundedCornerShape(22.dp),
+                border = BorderStroke(1.5.dp, PrimaryBlue),
+                colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.White)
+            ) {
+                Text(
+                    text = stringResource(R.string.register_now),
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = PrimaryBlue
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun AuthFooterActionBar(
+    onSecurityClick: () -> Unit = {},
+    onFaqClick: () -> Unit = {},
+    onContactClick: () -> Unit = {},
+    onInfoClick: () -> Unit = {},
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFFF8FAFC)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 12.dp, horizontal = 4.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            FooterItem(
+                icon = Icons.Default.Verified,
+                label = stringResource(R.string.security_tips),
+                onClick = onSecurityClick,
+                modifier = Modifier.weight(1f)
+            )
+            HorizontalDivider(
+                modifier = Modifier
+                    .height(24.dp)
+                    .width(1.dp),
+                color = Color(0xFFE2E8F0)
+            )
+            FooterItem(
+                icon = Icons.Default.Help,
+                label = stringResource(R.string.help_faq),
+                onClick = onFaqClick,
+                modifier = Modifier.weight(1f)
+            )
+            HorizontalDivider(
+                modifier = Modifier
+                    .height(24.dp)
+                    .width(1.dp),
+                color = Color(0xFFE2E8F0)
+            )
+            FooterItem(
+                icon = Icons.Default.HeadsetMic,
+                label = stringResource(R.string.contact_us),
+                onClick = onContactClick,
+                modifier = Modifier.weight(1f)
+            )
+            HorizontalDivider(
+                modifier = Modifier
+                    .height(24.dp)
+                    .width(1.dp),
+                color = Color(0xFFE2E8F0)
+            )
+            FooterItem(
+                icon = Icons.Default.Language,
+                label = stringResource(R.string.app_info),
+                onClick = onInfoClick,
+                modifier = Modifier.weight(1f)
+            )
+        }
+    }
+}
+
+@Composable
+private fun FooterItem(
+    icon: ImageVector,
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(8.dp))
+            .clickable { onClick() }
+            .padding(vertical = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Box(
+            modifier = Modifier
+                .size(32.dp)
+                .clip(CircleShape)
+                .background(PrimaryBlue.copy(alpha = 0.1f)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = label,
+                tint = PrimaryBlue,
+                modifier = Modifier.size(16.dp)
+            )
+        }
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = label,
+            fontSize = 10.sp,
+            fontWeight = FontWeight.Medium,
+            color = TextSecondary
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun LoginScreenPreview() {
+    RoadPulseKHTheme {
+        LoginScreen(
+            navController = rememberNavController(),
+            authRepository = MockAuthRepository()
+        )
     }
 }

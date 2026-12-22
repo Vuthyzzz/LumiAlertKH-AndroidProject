@@ -1,6 +1,15 @@
 <resources>
     <string name="app_name">LumiAlert KH</string>
     <string name="app_tagline">Know the Road. Share the Safety.</string>
+    <string name="welcome_heading">Stay informed. Stay safe.</string>
+    <string name="welcome_description">Know what’s happening on the road and help keep your community safe.</string>
+    <string name="welcome_get_started">Get Started</string>
+    <string name="welcome_login">Login</string>
+    <string name="welcome_feature_map">Real-Time\nMap</string>
+    <string name="welcome_feature_alerts">Emergency\nAlerts</string>
+    <string name="welcome_feature_chat">Community\nChat</string>
+    <string name="welcome_feature_safety">Safety\nTips</string>
+    <string name="welcome_footer">A Safer Cambodia</string>
     <string name="traveler">Traveler</string>
     <string name="anonymous_reporter">Anonymous Reporter</string>
     <string name="default_address">Toul Kork, Phnom Penh</string>
@@ -15,7 +24,71 @@
     <string name="nav_map">Map</string>
     <string name="nav_report">Report</string>
     <string name="nav_activity">Activity</string>
+    <string name="nav_chat">Chat</string>
     <string name="nav_profile">Profile</string>
+    <string name="community_chat_title">Community Safety Chat</string>
+    <string name="messenger_title">Chats</string>
+    <string name="add_friend">Add Friend</string>
+    <string name="add_friend_dialog_title">Add New Friend</string>
+    <string name="friend_name_or_phone">Email or phone number</string>
+    <string name="friend_added_success">Friend added successfully!</string>
+    <string name="active_now">Active now</string>
+    <string name="active_friends">Active Friends</string>
+    <string name="chat_placeholder">Type a message...</string>
+    <string name="chat_channels">Road Safety Channels</string>
+    <string name="chat_general_discussion">General Discussion</string>
+    <string name="chat_phnom_penh_alerts">Phnom Penh Traffic &amp; Flood Alerts</string>
+    <string name="chat_send">Send</string>
+    <string name="chat_header_subtitle">Chat &amp; Community</string>
+    <string name="chat_tab_rooms">Chats</string>
+    <string name="chat_tab_groups">Groups</string>
+    <string name="chat_tab_alerts">Alerts</string>
+    <string name="chat_tab_contacts">Contacts</string>
+    <string name="chat_search_placeholder">Search chats or messages...</string>
+    <string name="chat_new_message">New message</string>
+    <string name="chat_recent">Recent conversations</string>
+    <string name="chat_active_now">Active now</string>
+    <string name="chat_attachment">Attach a file</string>
+    <string name="chat_emoji">Add emoji</string>
+    <string name="chat_load_failed">Could not load your friends. Check your connection and retry.</string>
+    <string name="chat_send_failed">Message could not be sent. Please retry.</string>
+    <string name="chat_unread_count_failed">Could not load unread counts. Tap refresh to retry.</string>
+    <string name="no_friends_yet">No friends yet</string>
+    <string name="no_friends_description">Search by registered email or phone. Chat is available after the request is accepted.</string>
+    <string name="friend_requests">Friend requests</string>
+    <string name="accept_friend_request">Accept</string>
+    <string name="decline_friend_request">Decline</string>
+    <string name="friend_search_help">Search by an exact registered email address or phone number.</string>
+    <string name="search_users">Search</string>
+    <string name="no_friend_search_results">No matching account found.</string>
+    <string name="already_friends">Already friends</string>
+    <string name="friend_request_pending">Request sent</string>
+    <string name="friend_request_received">They sent you a request</string>
+    <string name="send_friend_request">Add</string>
+    <string name="friend_request_sent">Friend request sent.</string>
+    <string name="friend_request_failed">Could not complete the friend request. Please retry.</string>
+    <string name="go_back">Go back</string>
+    <string name="activity_friend_request_sent">Requested</string>
+    <string name="activity_already_friends">Friends</string>
+    <string name="activity_relationship_load_failed">Could not check this user’s friend status.</string>
+    <string name="refresh_friends">Refresh friends</string>
+    <string name="tap_to_chat">Open conversation</string>
+    <string name="back_to_chat_list">Back to chats</string>
+    <string name="no_activity_yet">No community activity yet.</string>
+    <string name="clear_my_data">Clear my data</string>
+    <string name="clear_my_data_confirmation">This removes your friend requests, chats, likes, comments, notifications, saved places, and push tokens. Your shared hazard reports stay visible but your name is removed. Your account remains active. This cannot be undone.</string>
+    <string name="activity_like">Like</string>
+    <string name="activity_unlike">Unlike</string>
+    <string name="activity_comments">Comments</string>
+    <string name="activity_write_comment">Write a comment...</string>
+    <string name="activity_post_comment">Post</string>
+    <string name="activity_no_comments">No comments yet.</string>
+    <string name="activity_comment_failed">Could not load or post the comment. Please try again.</string>
+    <string name="activity_like_failed">Could not update the like. Please try again.</string>
+    <string name="activity_engagement_failed">Could not load likes and comments.</string>
+    <string name="activity_share_post">Share post</string>
+    <string name="clear_my_data_success">Your personal app data was cleared.</string>
+    <string name="clear_my_data_failed">Could not clear your data. Please retry.</string>
 
     <!-- Categories -->
     <string name="cat_flood">Flooded Road</string>
@@ -37,6 +110,18 @@
     <string name="notification_alerts_setting_description">Show alerts on Home and this device</string>
 
     <!-- Auth -->
+    <string name="tagline_hero">Be Aware • Stay Safe • Together</string>
+    <string name="welcome_back">Welcome Back!</string>
+    <string name="signin_account_subtitle">Sign in to your LumiAlert KH account</string>
+    <string name="email_or_phone_hint">Email or Phone Number</string>
+    <string name="login_tab">Login</string>
+    <string name="register_tab">Register</string>
+    <string name="new_to_lumialert">New to LumiAlert KH?</string>
+    <string name="create_account_started">Create your account to get started</string>
+    <string name="security_tips">Security Tips</string>
+    <string name="help_faq">Help &amp; FAQ</string>
+    <string name="contact_us">Contact Us</string>
+    <string name="app_info">App Info</string>
     <string name="login_title">Welcome to LumiAlert KH</string>
     <string name="login_subtitle">Sign in to report and track road hazards in Cambodia</string>
     <string name="email_hint">Email Address</string>
@@ -62,6 +147,19 @@
     <!-- Home -->
     <string name="hello_prefix">Hello,\u0020</string>
     <string name="search_hint">Search location, e.g. Toul Kork, Sen Sok...</string>
+    <string name="search_emergency_hint">Search for emergency, location...</string>
+    <string name="emergency_alert">Emergency Alert</string>
+    <string name="emergency_alert_title">ទឹកជំនន់កំពុងកើតមាននៅរាជធានីភ្នំពេញ</string>
+    <string name="emergency_alert_desc">សូមប្រុងប្រយ័ត្ន និងចៀសវាងផ្លូវធ្វើដំណើរទៅកាន់តំបន់ទឹកជំនន់</string>
+    <string name="active_alerts">Active Alerts</string>
+    <string name="community_stat">Community</string>
+    <string name="safe_people">Safe People</string>
+    <string name="rescue_teams">Rescue Teams</string>
+    <string name="report_emergency">Report Emergency</string>
+    <string name="chat_community">Chat Community</string>
+    <string name="emergency_contacts">Emergency Contacts</string>
+    <string name="latest_activities">Latest Activities</string>
+    <string name="see_all">See All &gt;</string>
     <string name="active_hazards">Active Hazards</string>
     <string name="verified_safety">Verified Safety</string>
     <string name="spot_hazard_title">Spot a Road Hazard?</string>
@@ -83,6 +181,31 @@
 
     <!-- Report Screen -->
     <string name="report_hazard_title">Report a Road Hazard</string>
+    <string name="report_brand">LumiAlert KH</string>
+    <string name="report_emergency_subtitle">Report an Emergency</string>
+    <string name="report_emergency_hero_title">រាយការណ៍អាសន្ន</string>
+    <string name="report_emergency_hero_desc">ជួយយើងដើម្បីសុវត្ថិភាពទាំងអស់គ្នា</string>
+    <string name="select_emergency_type">ជ្រើសប្រភេទអាសន្ន</string>
+    <string name="cat_accident_traffic">គ្រោះថ្នាក់ចរាចរណ៍</string>
+    <string name="cat_fire">អគ្គិភ័យ</string>
+    <string name="cat_flood_water">ទឹកជំនន់</string>
+    <string name="cat_other_emergencies">គ្រោះបន្ទាន់ផ្សេងៗ</string>
+    <string name="cat_more">ផ្សេងទៀត</string>
+    <string name="incident_location">ទីតាំងកើតហេតុ</string>
+    <string name="pin_my_location">កំណត់ទីតាំងខ្ញុំ</string>
+    <string name="upload_photos_optional">បញ្ចូលរូបភាព (ជាជម្រើស)</string>
+    <string name="click_to_select_photo">ចុចដើម្បីជ្រើសរូបភាព\nឬ ទាញយករូបភាព</string>
+    <string name="incident_description">សេចក្តីពិពណ៌នា</string>
+    <string name="describe_incident_hint">សូមពិពណ៌នាអំពីហេតុការណ៍...</string>
+    <string name="send_report">ផ្ញើរាយការណ៍</string>
+    <string name="report_intro_title">Help keep the roads safe</string>
+    <string name="report_intro_subtitle">Share a hazard with nearby commuters</string>
+    <string name="report_choose_category">Choose a hazard type</string>
+    <string name="report_location_title">Hazard location</string>
+    <string name="report_current_location">Use current location</string>
+    <string name="report_description_hint">Describe what happened and any helpful details...</string>
+    <string name="report_photo_prompt">Tap to add a photo</string>
+    <string name="report_map_preview">Phnom Penh · Location preview</string>
     <string name="success_report_title">Report Submitted Successfully!</string>
     <string name="success_report_desc">Thank you for helping keep Cambodian commuters safe. Your report is now under review.</string>
     <string name="back_to_home">Back to Home</string>
@@ -100,13 +223,61 @@
     <string name="tap_select_photo">Tap to select photo from gallery / camera</string>
     <string name="submit_report">Submit Report</string>
 
+    <!-- Emergency Hotlines Screen -->
+    <string name="hotlines_title">Emergency Hotlines</string>
+    <string name="hotlines_subtitle">24/7 Cambodian Helpline</string>
+    <string name="hotlines_banner_title">Cambodia 24/7 Emergency Services</string>
+    <string name="hotlines_banner_desc">Tap \"Call Now\" to connect directly to emergency services in Cambodia.</string>
+    <string name="call_now">Call Now</string>
+    <string name="cat_police">Police &amp; Public Safety</string>
+    <string name="cat_ambulance">Medical &amp; Ambulance</string>
+    <string name="cat_fire_rescue">Fire &amp; Disaster Rescue</string>
+    <string name="cat_towing">Road Maintenance &amp; Towing</string>
+
     <!-- Activity Screen -->
     <string name="my_activity_reports">My Activity &amp; Reports</string>
+    <string name="community_activity">Community Activity</string>
+    <string name="tab_activity">Activity</string>
+    <string name="tab_popular">Popular</string>
+    <string name="tab_favorite">Favorite</string>
+    <string name="tab_near_me">Near Me</string>
+    <string name="search_activity_hint">Search activity...</string>
     <string name="all_reports">All Reports</string>
     <string name="no_reports_category">No reports found in this category.</string>
 
     <!-- Profile Screen -->
     <string name="my_profile">My Profile</string>
+    <string name="profile_safety_together">Safety Together</string>
+    <string name="profile_verified">Verified member</string>
+    <string name="profile_reports_stat">Reports</string>
+    <string name="profile_verified_stat">Verified</string>
+    <string name="profile_resolved_stat">Resolved</string>
+    <string name="profile_community_stat">Community</string>
+    <string name="profile_contribution_title">Safety contributor</string>
+    <string name="profile_contribution_subtitle">Your reports help commuters travel safer.</string>
+    <string name="profile_view_activity">View activity</string>
+    <string name="public_profile">Community profile</string>
+    <string name="public_member">LumiAlert community member</string>
+    <string name="public_reports">Public reports</string>
+    <string name="public_friends_following">Friends / following</string>
+    <string name="public_rating">Community rating</string>
+    <string name="public_no_rating">No rating yet</string>
+    <string name="public_rating_explanation">Based on confirmations and rejections on public reports</string>
+    <string name="public_friend_count_failed">Could not load friend count.</string>
+    <string name="public_recent_activity">Recent activity</string>
+    <string name="public_no_reports">This member has no public reports to show.</string>
+    <string name="profile_reports">My reports</string>
+    <string name="profile_notifications">Notifications</string>
+    <string name="profile_help_message">Need help? Use the report button to share a road hazard with the community.</string>
+    <string name="profile_done">Done</string>
+    <string name="profile_choose_language">Choose language</string>
+    <string name="profile_language_dialog_title">App language</string>
+    <string name="profile_language_english">English</string>
+    <string name="profile_language_khmer">Khmer</string>
+    <string name="edit_profile">Edit Profile</string>
+    <string name="edit_profile_dialog_title">Edit Profile Information</string>
+    <string name="profile_updated_success">Profile updated successfully!</string>
+    <string name="profile_update_failed">Failed to update profile. Please try again.</string>
     <string name="role_prefix">Role: </string>
     <string name="demo_role_switcher">Demo Role Switcher</string>
     <string name="switch_role_desc">Switch role to test Moderator or Admin dashboards:</string>
@@ -139,6 +310,19 @@
 
     <!-- Notifications & Saved Locations -->
     <string name="notifications">Notifications</string>
+    <string name="notifications_subtitle">Stay informed and travel safely</string>
+    <string name="notifications_unread_count">%1$d unread notifications</string>
+    <string name="notifications_filter_all">All</string>
+    <string name="notifications_filter_reports">Reports</string>
+    <string name="notifications_filter_verified">Verified</string>
+    <string name="notifications_filter_other">Other</string>
+    <string name="notifications_empty_title">You’re all caught up</string>
+    <string name="notifications_empty_body">New safety updates will appear here.</string>
+    <string name="notifications_retry">Try again</string>
+    <string name="notifications_mark_all_read">Mark all as read</string>
+    <string name="notifications_load_failed">Could not load notifications.</string>
+    <string name="notifications_mark_read_failed">Could not mark notification as read.</string>
+    <string name="notifications_mark_all_failed">Could not mark all notifications as read.</string>
     <string name="add_location">Add Location</string>
 
     <!-- Moderator & Admin -->

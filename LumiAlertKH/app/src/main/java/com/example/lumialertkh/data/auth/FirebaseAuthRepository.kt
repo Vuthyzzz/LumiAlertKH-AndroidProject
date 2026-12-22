@@ -6,6 +6,7 @@ import com.example.lumialertkh.data.model.User
 import com.example.lumialertkh.data.model.UserRole
 import com.example.lumialertkh.data.remote.ApiClient
 import com.example.lumialertkh.data.remote.AuthProfileDto
+import com.example.lumialertkh.data.remote.DeviceTokenRequest
 import com.example.lumialertkh.data.remote.LoginRequest
 import com.example.lumialertkh.domain.repository.AuthRepository
 import com.google.android.gms.tasks.Tasks
@@ -13,6 +14,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.UserProfileChangeRequest
+import com.google.firebase.messaging.FirebaseMessaging
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -91,6 +93,7 @@ class FirebaseAuthRepository(context: Context) : AuthRepository {
                 saveUserToPrefs(user)
             }
             _currentUser.value = user
+            registerCurrentPushToken()
         } catch (_: Exception) {
             // Offline: keep the cached profile and role.
         }
@@ -121,6 +124,7 @@ class FirebaseAuthRepository(context: Context) : AuthRepository {
 
             if (remember) saveUserToPrefs(user) else clearPrefs()
             _currentUser.value = user
+            registerCurrentPushToken()
             Result.success(user)
         } catch (exception: Exception) {
             Result.failure(exception)
@@ -152,6 +156,7 @@ class FirebaseAuthRepository(context: Context) : AuthRepository {
 
             saveUserToPrefs(user)
             _currentUser.value = user
+            registerCurrentPushToken()
             Result.success(user)
         } catch (exception: Exception) {
             runCatching { auth.signOut() }
@@ -175,6 +180,7 @@ class FirebaseAuthRepository(context: Context) : AuthRepository {
 
                 saveUserToPrefs(user)
                 _currentUser.value = user
+                registerCurrentPushToken()
                 Result.success(user)
             } catch (exception: Exception) {
                 // Backend unreachable: keep the Firebase session for a retry.
@@ -192,8 +198,47 @@ class FirebaseAuthRepository(context: Context) : AuthRepository {
             }
         }
 
+    override suspend fun updateProfile(
+        fullName: String,
+        phoneNumber: String
+    ): Result<User> = withContext(Dispatchers.IO) {
+        try {
+            val firebaseUser = auth.currentUser
+                ?: return@withContext Result.failure(IllegalStateException("User not logged in"))
+
+            if (fullName.isNotBlank()) {
+                Tasks.await(
+                    firebaseUser.updateProfile(
+                        UserProfileChangeRequest.Builder()
+                            .setDisplayName(fullName.trim())
+                            .build()
+                    )
+                )
+            }
+
+            val current = _currentUser.value ?: restoreSavedUser() ?: User(
+                id = firebaseUser.uid,
+                fullName = fullName.trim(),
+                email = firebaseUser.email.orEmpty(),
+                phoneNumber = phoneNumber.trim()
+            )
+
+            val updatedUser = current.copy(
+                fullName = fullName.trim().ifEmpty { current.fullName },
+                phoneNumber = phoneNumber.trim()
+            )
+
+            saveUserToPrefs(updatedUser)
+            _currentUser.value = updatedUser
+            Result.success(updatedUser)
+        } catch (exception: Exception) {
+            Result.failure(exception)
+        }
+    }
+
     override suspend fun logout() {
         withContext(Dispatchers.IO) {
+            unregisterCurrentPushToken()
             runCatching { auth.signOut() }
             clearPrefs()
             _currentUser.value = null
@@ -219,6 +264,28 @@ class FirebaseAuthRepository(context: Context) : AuthRepository {
         return profile.toUser(firebaseUser)
     }
 
+    private suspend fun registerCurrentPushToken() {
+        try {
+            val token = Tasks.await(FirebaseMessaging.getInstance().token)
+            if (token.isNotBlank()) {
+                ApiClient.notificationApi.registerDeviceToken(DeviceTokenRequest(token))
+            }
+        } catch (exception: Exception) {
+            Log.w(TAG, "Could not register the FCM token with the backend", exception)
+        }
+    }
+
+    private suspend fun unregisterCurrentPushToken() {
+        try {
+            val token = Tasks.await(FirebaseMessaging.getInstance().token)
+            if (token.isNotBlank()) {
+                ApiClient.notificationApi.unregisterDeviceToken(DeviceTokenRequest(token))
+            }
+        } catch (exception: Exception) {
+            Log.w(TAG, "Could not unregister the FCM token from the backend", exception)
+        }
+    }
+
     private fun AuthProfileDto.toUser(firebaseUser: FirebaseUser): User {
         val fallbackEmail = firebaseUser.email
         val fallbackName = firebaseUser.displayName
@@ -235,5 +302,9 @@ class FirebaseAuthRepository(context: Context) : AuthRepository {
             profileImageUrl = photoUrl?.takeIf { it.isNotBlank() }
                 ?: firebaseUser.photoUrl?.toString()
         )
+    }
+
+    private companion object {
+        const val TAG = "FirebaseAuthRepository"
     }
 }

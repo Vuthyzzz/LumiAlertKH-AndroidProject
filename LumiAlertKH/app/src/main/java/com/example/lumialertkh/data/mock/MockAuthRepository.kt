@@ -55,6 +55,16 @@ class MockAuthRepository(context: Context? = null) : AuthRepository {
 
     override suspend fun refreshProfile() = Unit
 
+    override suspend fun updateProfile(fullName: String, phoneNumber: String): Result<User> {
+        val current = _currentUser.value ?: MockData.sampleUsers.first()
+        val updated = current.copy(
+            fullName = fullName.trim().ifEmpty { current.fullName },
+            phoneNumber = phoneNumber.trim()
+        )
+        _currentUser.value = updated
+        return Result.success(updated)
+    }
+
     override suspend fun hasValidSession(): Boolean = _currentUser.value != null
 
     override suspend fun logout() {

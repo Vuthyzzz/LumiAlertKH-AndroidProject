@@ -64,6 +64,10 @@ object ApiClient {
         retrofit.create(HazardApiService::class.java)
     }
 
+    val hazardEngagementApi: HazardEngagementApiService by lazy {
+        retrofit.create(HazardEngagementApiService::class.java)
+    }
+
     val authApi: AuthApiService by lazy {
         retrofit.create(AuthApiService::class.java)
     }
@@ -74,5 +78,13 @@ object ApiClient {
 
     val notificationApi: NotificationApiService by lazy {
         retrofit.create(NotificationApiService::class.java)
+    }
+
+    val friendApi: FriendApiService by lazy {
+        retrofit.create(FriendApiService::class.java)
+    }
+
+    val chatApi: ChatApiService by lazy {
+        retrofit.create(ChatApiService::class.java)
     }
 }

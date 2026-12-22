@@ -1,6 +1,15 @@
 <resources>
     <string name="app_name">LumiAlert KH</string>
     <string name="app_tagline">ដឹងពីស្ថានភាពផ្លូវ។ ចែករំលែកសុវត្ថិភាព។</string>
+    <string name="welcome_heading">ដឹងព័ត៌មាន។ រក្សាសុវត្ថិភាព។</string>
+    <string name="welcome_description">ដឹងពីស្ថានភាពផ្លូវ និងជួយរក្សាសុវត្ថិភាពសហគមន៍របស់អ្នក។</string>
+    <string name="welcome_get_started">ចាប់ផ្តើម</string>
+    <string name="welcome_login">ចូលគណនី</string>
+    <string name="welcome_feature_map">ផែនទី\nផ្ទាល់</string>
+    <string name="welcome_feature_alerts">ការជូនដំណឹង\nអាសន្ន</string>
+    <string name="welcome_feature_chat">សន្ទនា\nសហគមន៍</string>
+    <string name="welcome_feature_safety">គន្លឹះ\nសុវត្ថិភាព</string>
+    <string name="welcome_footer">កម្ពុជាកាន់តែមានសុវត្ថិភាព</string>
     <string name="traveler">អ្នកធ្វើដំណើរ</string>
     <string name="anonymous_reporter">អ្នករាយការណ៍មិនបានបញ្ជាក់ឈ្មោះ</string>
     <string name="default_address">ទួលគោក, ភ្នំពេញ</string>
@@ -15,7 +24,71 @@
     <string name="nav_map">ផែនទី</string>
     <string name="nav_report">រាយការណ៍</string>
     <string name="nav_activity">សកម្មភាព</string>
+    <string name="nav_chat">សារ</string>
     <string name="nav_profile">គណនី</string>
+    <string name="community_chat_title">ការសន្ទនាសហគមន៍</string>
+    <string name="messenger_title">សារ</string>
+    <string name="add_friend">បន្ថែមមិត្តភក្តិ</string>
+    <string name="add_friend_dialog_title">បន្ថែមមិត្តភក្តិថ្មី</string>
+    <string name="friend_name_or_phone">អ៊ីមែល ឬលេខទូរស័ព្ទ</string>
+    <string name="friend_added_success">បានបន្ថែមមិត្តភក្តិដោយជោគជ័យ!</string>
+    <string name="active_now">កំពុងសកម្ម</string>
+    <string name="active_friends">មិត្តភក្តិកំពុងសកម្ម</string>
+    <string name="chat_placeholder">សរសេរសារ...</string>
+    <string name="chat_channels">ប៉ុស្តិ៍សុវត្ថិភាពផ្លូវ</string>
+    <string name="chat_general_discussion">ការពិភាក្សាទូទៅ</string>
+    <string name="chat_phnom_penh_alerts">ការជូនដំណឹងចរាចរណ៍ &amp; ទឹកជំនន់ ភ្នំពេញ</string>
+    <string name="chat_send">ផ្ញើ</string>
+    <string name="chat_header_subtitle">សារ និងសហគមន៍</string>
+    <string name="chat_tab_rooms">សារ</string>
+    <string name="chat_tab_groups">ក្រុម</string>
+    <string name="chat_tab_alerts">ជូនដំណឹង</string>
+    <string name="chat_tab_contacts">ទំនាក់ទំនង</string>
+    <string name="chat_search_placeholder">ស្វែងរកសារ ឬការសន្ទនា...</string>
+    <string name="chat_new_message">សារថ្មី</string>
+    <string name="chat_recent">ការសន្ទនាថ្មីៗ</string>
+    <string name="chat_active_now">កំពុងសកម្ម</string>
+    <string name="chat_attachment">ភ្ជាប់ឯកសារ</string>
+    <string name="chat_emoji">បន្ថែមរូបអារម្មណ៍</string>
+    <string name="chat_load_failed">មិនអាចផ្ទុកមិត្តភក្តិបានទេ។ សូមពិនិត្យការតភ្ជាប់ ហើយព្យាយាមម្តងទៀត។</string>
+    <string name="chat_send_failed">មិនអាចផ្ញើសារបានទេ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="chat_unread_count_failed">មិនអាចផ្ទុកចំនួនសារមិនទាន់អានបានទេ។ ចុចផ្ទុកឡើងវិញដើម្បីព្យាយាមម្ដងទៀត។</string>
+    <string name="no_friends_yet">មិនទាន់មានមិត្តភក្តិទេ</string>
+    <string name="no_friends_description">ស្វែងរកតាមអ៊ីមែល ឬលេខទូរស័ព្ទដែលបានចុះឈ្មោះ។ អ្នកអាចជជែកបានបន្ទាប់ពីសំណើត្រូវបានទទួលយក។</string>
+    <string name="friend_requests">សំណើមិត្តភក្តិ</string>
+    <string name="accept_friend_request">ទទួលយក</string>
+    <string name="decline_friend_request">បដិសេធ</string>
+    <string name="friend_search_help">ស្វែងរកតាមអាសយដ្ឋានអ៊ីមែល ឬលេខទូរស័ព្ទដែលបានចុះឈ្មោះ។</string>
+    <string name="search_users">ស្វែងរក</string>
+    <string name="no_friend_search_results">រកមិនឃើញគណនីដែលត្រូវគ្នាទេ។</string>
+    <string name="already_friends">ជាមិត្តភក្តិរួចហើយ</string>
+    <string name="friend_request_pending">បានផ្ញើសំណើ</string>
+    <string name="friend_request_received">ពួកគេបានផ្ញើសំណើមកអ្នក</string>
+    <string name="send_friend_request">បន្ថែម</string>
+    <string name="friend_request_sent">បានផ្ញើសំណើមិត្តភក្តិ។</string>
+    <string name="friend_request_failed">មិនអាចដំណើរការសំណើបានទេ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="go_back">ត្រឡប់ក្រោយ</string>
+    <string name="activity_friend_request_sent">បានស្នើ</string>
+    <string name="activity_already_friends">ជាមិត្តភក្តិ</string>
+    <string name="activity_relationship_load_failed">មិនអាចពិនិត្យស្ថានភាពមិត្តភក្តិរបស់អ្នកប្រើនេះបានទេ។</string>
+    <string name="refresh_friends">ផ្ទុកមិត្តភក្តិឡើងវិញ</string>
+    <string name="tap_to_chat">បើកការសន្ទនា</string>
+    <string name="back_to_chat_list">ត្រឡប់ទៅបញ្ជីជជែក</string>
+    <string name="no_activity_yet">មិនទាន់មានសកម្មភាពសហគមន៍ទេ។</string>
+    <string name="clear_my_data">លុបទិន្នន័យរបស់ខ្ញុំ</string>
+    <string name="clear_my_data_confirmation">វានឹងលុបសំណើមិត្តភក្តិ សារ ការចូលចិត្ត មតិយោបល់ ការជូនដំណឹង ទីតាំងដែលបានរក្សាទុក និងសោរជូនដំណឹង។ របាយការណ៍គ្រោះថ្នាក់ដែលបានចែករំលែកនៅតែបង្ហាញ ប៉ុន្តែឈ្មោះរបស់អ្នកនឹងត្រូវបានដកចេញ។ គណនីរបស់អ្នកនៅតែសកម្ម។ មិនអាចត្រឡប់វិញបានទេ។</string>
+    <string name="activity_like">ចូលចិត្ត</string>
+    <string name="activity_unlike">មិនចូលចិត្ត</string>
+    <string name="activity_comments">មតិយោបល់</string>
+    <string name="activity_write_comment">សរសេរមតិយោបល់...</string>
+    <string name="activity_post_comment">បង្ហោះ</string>
+    <string name="activity_no_comments">មិនទាន់មានមតិយោបល់ទេ។</string>
+    <string name="activity_comment_failed">មិនអាចផ្ទុក ឬបង្ហោះមតិយោបល់បានទេ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="activity_like_failed">មិនអាចកែប្រែការចូលចិត្តបានទេ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="activity_engagement_failed">មិនអាចផ្ទុកការចូលចិត្ត និងមតិយោបល់បានទេ។</string>
+    <string name="activity_share_post">ចែករំលែកការបង្ហោះ</string>
+    <string name="clear_my_data_success">បានលុបទិន្នន័យផ្ទាល់ខ្លួនរបស់អ្នក។</string>
+    <string name="clear_my_data_failed">មិនអាចលុបទិន្នន័យបានទេ។ សូមព្យាយាមម្តងទៀត។</string>
 
     <!-- Categories -->
     <string name="cat_flood">ផ្លូវលិចទឹក</string>
@@ -37,6 +110,18 @@
     <string name="notification_alerts_setting_description">បង្ហាញការជូនដំណឹងនៅទំព័រដើម និងលើឧបករណ៍នេះ</string>
 
     <!-- Auth -->
+    <string name="tagline_hero">ដឹងពីព័ត៌មាន • មានសុវត្ថិភាព • រួមគ្នា</string>
+    <string name="welcome_back">សូមស្វាគមន៍មកវិញ!</string>
+    <string name="signin_account_subtitle">ចូលទៅកាន់គណនី LumiAlert KH របស់អ្នក</string>
+    <string name="email_or_phone_hint">អ៊ីមែល ឬលេខទូរស័ព្ទ</string>
+    <string name="login_tab">ចូល</string>
+    <string name="register_tab">ចុះឈ្មោះ</string>
+    <string name="new_to_lumialert">ថ្មីចំពោះ LumiAlert KH?</string>
+    <string name="create_account_started">បង្កើតគណនីរបស់អ្នកដើម្បីចាប់ផ្តើម</string>
+    <string name="security_tips">គន្លឹះសុវត្ថិភាព</string>
+    <string name="help_faq">ជំនួយ &amp; FAQ</string>
+    <string name="contact_us">ទាក់ទងយើង</string>
+    <string name="app_info">ព័ត៌មានកម្មវិធី</string>
     <string name="login_title">សូមស្វាគមន៍មកកាន់ LumiAlert KH</string>
     <string name="login_subtitle">ចូលដើម្បីរាយការណ៍ និងតាមដានគ្រោះថ្នាក់ចរាចរណ៍នៅកម្ពុជា</string>
     <string name="email_hint">អ៊ីមែល</string>
@@ -62,6 +147,19 @@
     <!-- Home -->
     <string name="hello_prefix">សួស្តី,\u0020</string>
     <string name="search_hint">ស្វែងរកទីតាំង ឧ. ទួលគោក, សែនសុខ...</string>
+    <string name="search_emergency_hint">ស្វែងរកអាសន្ន, ទីតាំង...</string>
+    <string name="emergency_alert">ការជូនដំណឹងអាសន្ន</string>
+    <string name="emergency_alert_title">ទឹកជំនន់កំពុងកើតមាននៅរាជធានីភ្នំពេញ</string>
+    <string name="emergency_alert_desc">សូមប្រុងប្រយ័ត្ន និងចៀសវាងផ្លូវធ្វើដំណើរទៅកាន់តំបន់ទឹកជំនន់</string>
+    <string name="active_alerts">ការជូនដំណឹងសកម្ម</string>
+    <string name="community_stat">សហគមន៍</string>
+    <string name="safe_people">មនុស្សមានសុវត្ថិភាព</string>
+    <string name="rescue_teams">ក្រុមសង្គ្រោះ</string>
+    <string name="report_emergency">រាយការណ៍អាសន្ន</string>
+    <string name="chat_community">ការសន្ទនាសហគមន៍</string>
+    <string name="emergency_contacts">លេខទាក់ទងអាសន្ន</string>
+    <string name="latest_activities">សកម្មភាពចុងក្រោយ</string>
+    <string name="see_all">មើលទាំងអស់ &gt;</string>
     <string name="active_hazards">គ្រោះថ្នាក់សកម្ម</string>
     <string name="verified_safety">បានផ្ទៀងផ្ទាត់</string>
     <string name="spot_hazard_title">ឃើញកន្លែងមានគ្រោះថ្នាក់នៅលើផ្លូវ?</string>
@@ -83,6 +181,31 @@
 
     <!-- Report Screen -->
     <string name="report_hazard_title">រាយការណ៍គ្រោះថ្នាក់ផ្លូវថ្នល់</string>
+    <string name="report_brand">LumiAlert KH</string>
+    <string name="report_emergency_subtitle">រាយការណ៍ហេតុការណ៍បន្ទាន់</string>
+    <string name="report_emergency_hero_title">រាយការណ៍អាសន្ន</string>
+    <string name="report_emergency_hero_desc">ជួយយើងដើម្បីសុវត្ថិភាពទាំងអស់គ្នា</string>
+    <string name="select_emergency_type">ជ្រើសប្រភេទអាសន្ន</string>
+    <string name="cat_accident_traffic">គ្រោះថ្នាក់ចរាចរណ៍</string>
+    <string name="cat_fire">អគ្គិភ័យ</string>
+    <string name="cat_flood_water">ទឹកជំនន់</string>
+    <string name="cat_other_emergencies">គ្រោះបន្ទាន់ផ្សេងៗ</string>
+    <string name="cat_more">ផ្សេងទៀត</string>
+    <string name="incident_location">ទីតាំងកើតហេតុ</string>
+    <string name="pin_my_location">កំណត់ទីតាំងខ្ញុំ</string>
+    <string name="upload_photos_optional">បញ្ចូលរូបភាព (ជាជម្រើស)</string>
+    <string name="click_to_select_photo">ចុចដើម្បីជ្រើសរូបភាព\nឬ ទាញយករូបភាព</string>
+    <string name="incident_description">សេចក្តីពិពណ៌នា</string>
+    <string name="describe_incident_hint">សូមពិពណ៌នាអំពីហេតុការណ៍...</string>
+    <string name="send_report">ផ្ញើរាយការណ៍</string>
+    <string name="report_intro_title">ជួយរក្សាសុវត្ថិភាពលើដងផ្លូវ</string>
+    <string name="report_intro_subtitle">ចែករំលែកគ្រោះថ្នាក់ដល់អ្នកធ្វើដំណើរជិតខាង</string>
+    <string name="report_choose_category">ជ្រើសរើសប្រភេទគ្រោះថ្នាក់</string>
+    <string name="report_location_title">ទីតាំងគ្រោះថ្នាក់</string>
+    <string name="report_current_location">ប្រើទីតាំងបច្ចុប្បន្ន</string>
+    <string name="report_description_hint">ពិពណ៌នាអំពីហេតុការណ៍ និងព័ត៌មានដែលមានប្រយោជន៍...</string>
+    <string name="report_photo_prompt">ចុចដើម្បីបន្ថែមរូបភាព</string>
+    <string name="report_map_preview">ភ្នំពេញ · មើលទីតាំង</string>
     <string name="success_report_title">បានបញ្ជូនរបាយការណ៍ជោគជ័យ!</string>
     <string name="success_report_desc">អរគុណសម្រាប់ការជួយរក្សាសុវត្ថិភាពអ្នកធ្វើដំណើរ។ របាយការណ៍របស់អ្នកកំពុងត្រូវបានពិនិត្យ។</string>
     <string name="back_to_home">ត្រឡប់ទៅទំព័រដើម</string>
@@ -100,13 +223,61 @@
     <string name="tap_select_photo">ចុចដើម្បីជ្រើសរើសរូបភាពពីវិចិត្រសាល / កាមេរ៉ា</string>
     <string name="submit_report">បញ្ជូនរបាយការណ៍</string>
 
+    <!-- Emergency Hotlines Screen -->
+    <string name="hotlines_title">លេខទូរស័ព្ទអាសន្ន</string>
+    <string name="hotlines_subtitle">សេវាអាសន្ន ២៤ម៉ោង</string>
+    <string name="hotlines_banner_title">សេវាអាសន្ន ២៤/៧ នៅកម្ពុជា</string>
+    <string name="hotlines_banner_desc">ចុច \"ហៅឥឡូវនេះ\" ដើម្បីទាក់ទងដោយផ្ទាល់ទៅកាន់សេវាអាសន្ននៅកម្ពុជា។</string>
+    <string name="call_now">ហៅឥឡូវនេះ</string>
+    <string name="cat_police">នគរបាល &amp; សន្តិសុខសាធារណៈ</string>
+    <string name="cat_ambulance">សេវាសង្គ្រោះបន្ទាន់ &amp; មន្ទីរពេទ្យ</string>
+    <string name="cat_fire_rescue">ពន្លត់អគ្គិភ័យ &amp; សង្គ្រោះគ្រោះមហន្តរាយ</string>
+    <string name="cat_towing">ថែទាំផ្លូវ &amp; ស្ទូចរថយន្ត</string>
+
     <!-- Activity Screen -->
     <string name="my_activity_reports">សកម្មភាព និងរបាយការណ៍របស់ខ្ញុំ</string>
+    <string name="community_activity">សកម្មភាពសហគមន៍</string>
+    <string name="tab_activity">សកម្មភាព</string>
+    <string name="tab_popular">ពេញនិយម</string>
+    <string name="tab_favorite">ពេញចិត្ត</string>
+    <string name="tab_near_me">ជុំវិញខ្ញុំ</string>
+    <string name="search_activity_hint">ស្វែងរកសកម្មភាព...</string>
     <string name="all_reports">របាយការណ៍ទាំងអស់</string>
     <string name="no_reports_category">មិនមានរបាយការណ៍ក្នុងប្រភេទនេះទេ។</string>
 
     <!-- Profile Screen -->
     <string name="my_profile">គណនីរបស់ខ្ញុំ</string>
+    <string name="profile_safety_together">រួមគ្នាដើម្បីសុវត្ថិភាព</string>
+    <string name="profile_verified">សមាជិកដែលបានផ្ទៀងផ្ទាត់</string>
+    <string name="profile_reports_stat">របាយការណ៍</string>
+    <string name="profile_verified_stat">បានផ្ទៀងផ្ទាត់</string>
+    <string name="profile_resolved_stat">បានដោះស្រាយ</string>
+    <string name="profile_community_stat">សហគមន៍</string>
+    <string name="profile_contribution_title">អ្នកចូលរួមរក្សាសុវត្ថិភាព</string>
+    <string name="profile_contribution_subtitle">របាយការណ៍របស់អ្នកជួយឱ្យការធ្វើដំណើរកាន់តែមានសុវត្ថិភាព។</string>
+    <string name="profile_view_activity">មើលសកម្មភាព</string>
+    <string name="public_profile">ប្រវត្តិរូបសហគមន៍</string>
+    <string name="public_member">សមាជិកសហគមន៍ LumiAlert</string>
+    <string name="public_reports">របាយការណ៍សាធារណៈ</string>
+    <string name="public_friends_following">មិត្តភក្តិ / កំពុងតាមដាន</string>
+    <string name="public_rating">ការវាយតម្លៃសហគមន៍</string>
+    <string name="public_no_rating">មិនទាន់មានការវាយតម្លៃទេ</string>
+    <string name="public_rating_explanation">ផ្អែកលើការបញ្ជាក់ និងការបដិសេធលើរបាយការណ៍សាធារណៈ</string>
+    <string name="public_friend_count_failed">មិនអាចផ្ទុកចំនួនមិត្តភក្តិបានទេ។</string>
+    <string name="public_recent_activity">សកម្មភាពថ្មីៗ</string>
+    <string name="public_no_reports">សមាជិកនេះមិនមានរបាយការណ៍សាធារណៈសម្រាប់បង្ហាញទេ។</string>
+    <string name="profile_reports">របាយការណ៍របស់ខ្ញុំ</string>
+    <string name="profile_notifications">ការជូនដំណឹង</string>
+    <string name="profile_help_message">ត្រូវការជំនួយ? ប្រើប៊ូតុងរាយការណ៍ដើម្បីចែករំលែកគ្រោះថ្នាក់ផ្លូវជាមួយសហគមន៍។</string>
+    <string name="profile_done">រួចរាល់</string>
+    <string name="profile_choose_language">ជ្រើសរើសភាសា</string>
+    <string name="profile_language_dialog_title">ភាសាកម្មវិធី</string>
+    <string name="profile_language_english">អង់គ្លេស</string>
+    <string name="profile_language_khmer">ខ្មែរ</string>
+    <string name="edit_profile">កែប្រែព័ត៌មានគណនី</string>
+    <string name="edit_profile_dialog_title">កែប្រែព័ត៌មានគណនី</string>
+    <string name="profile_updated_success">បានកែប្រែព័ត៌មានដោយជោគជ័យ!</string>
+    <string name="profile_update_failed">បរាជ័យក្នុងការកែប្រែព័ត៌មាន។ សូមព្យាយាមម្តងទៀត។</string>
     <string name="role_prefix">តួនាទី: </string>
     <string name="demo_role_switcher">ប្តូរតួនាទីសាកល្បង</string>
     <string name="switch_role_desc">ប្តូរតួនាទីដើម្បីសាកល្បងផ្ទាំងគ្រប់គ្រង:</string>
@@ -139,6 +310,19 @@
 
     <!-- Notifications & Saved Locations -->
     <string name="notifications">ការជូនដំណឹង</string>
+    <string name="notifications_subtitle">ទទួលបានព័ត៌មាន និងធ្វើដំណើរដោយសុវត្ថិភាព</string>
+    <string name="notifications_unread_count">ការជូនដំណឹងមិនទាន់អាន %1$d</string>
+    <string name="notifications_filter_all">ទាំងអស់</string>
+    <string name="notifications_filter_reports">របាយការណ៍</string>
+    <string name="notifications_filter_verified">បានផ្ទៀងផ្ទាត់</string>
+    <string name="notifications_filter_other">ផ្សេងៗ</string>
+    <string name="notifications_empty_title">អ្នកបានអានទាំងអស់ហើយ</string>
+    <string name="notifications_empty_body">ព័ត៌មានសុវត្ថិភាពថ្មីនឹងបង្ហាញនៅទីនេះ។</string>
+    <string name="notifications_retry">ព្យាយាមម្តងទៀត</string>
+    <string name="notifications_mark_all_read">សម្គាល់ទាំងអស់ថាបានអាន</string>
+    <string name="notifications_load_failed">មិនអាចទាញយកការជូនដំណឹងបានទេ។</string>
+    <string name="notifications_mark_read_failed">មិនអាចសម្គាល់ការជូនដំណឹងថាបានអានទេ។</string>
+    <string name="notifications_mark_all_failed">មិនអាចសម្គាល់ការជូនដំណឹងទាំងអស់ថាបានអានទេ។</string>
     <string name="add_location">បន្ថែមទីតាំង</string>
 
     <!-- Moderator & Admin -->
