@@ -1,6 +1,7 @@
 package com.example.lumialertkh.presentation.screens.moderator
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -14,16 +15,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -31,6 +27,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -47,6 +44,7 @@ import com.example.lumialertkh.core.network.rememberIsOnline
 import com.example.lumialertkh.data.model.ReportStatus
 import com.example.lumialertkh.domain.repository.HazardRepository
 import com.example.lumialertkh.presentation.screens.home.getCategoryDisplayName
+import com.example.lumialertkh.presentation.navigation.Screen
 import com.example.lumialertkh.ui.theme.DangerRed
 import com.example.lumialertkh.ui.theme.DarkBlue
 import com.example.lumialertkh.ui.theme.PrimaryBlue
@@ -54,6 +52,7 @@ import com.example.lumialertkh.ui.theme.SafetyGreen
 import com.example.lumialertkh.ui.theme.TextPrimary
 import com.example.lumialertkh.ui.theme.TextSecondary
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -62,9 +61,15 @@ fun ModeratorDashboardScreen(
     hazardRepository: HazardRepository
 ) {
     val hazards by hazardRepository.getHazards().collectAsState(initial = emptyList())
+    LaunchedEffect(hazardRepository) {
+        while (true) {
+            hazardRepository.refresh()
+            delay(30_000)
+        }
+    }
     val offline by hazardRepository.offline.collectAsState()
     val isOnline = rememberIsOnline()
-    val pendingReports = hazards.filter { it.status == ReportStatus.SUBMITTED || it.status == ReportStatus.UNDER_REVIEW }
+    val pendingReports = hazards.filter { it.status == ReportStatus.SUBMITTED }
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -117,9 +122,11 @@ fun ModeratorDashboardScreen(
                     Text(text = stringResource(R.string.all_reviewed), color = SafetyGreen, fontWeight = FontWeight.Bold)
                 }
             } else {
-                items(pendingReports) { report ->
+                    items(pendingReports, key = { it.id }) { report ->
                     Card(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().clickable {
+                            navController.navigate(Screen.HazardDetails.createRoute(report.id))
+                        },
                         shape = RoundedCornerShape(14.dp),
                         colors = CardDefaults.cardColors(containerColor = Color.White),
                         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
@@ -134,48 +141,12 @@ fun ModeratorDashboardScreen(
 
                             Spacer(modifier = Modifier.height(12.dp))
 
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Button(
-                                    onClick = {
-                                        scope.launch {
-                                            val success = hazardRepository.updateReportStatus(
-                                                report.id,
-                                                ReportStatus.VERIFIED
-                                            )
-                                            if (!success) {
-                                                snackbarHostState.showSnackbar(actionFailedText)
-                                            }
-                                        }
-                                    },
-                                    modifier = Modifier.weight(1f),
-                                    shape = RoundedCornerShape(8.dp),
-                                    colors = ButtonDefaults.buttonColors(containerColor = SafetyGreen)
-                                ) {
-                                    Icon(Icons.Default.Check, contentDescription = null, tint = Color.White)
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Text(stringResource(R.string.verify), color = Color.White)
-                                }
-
-                                OutlinedButton(
-                                    onClick = {
-                                        scope.launch {
-                                            val success = hazardRepository.updateReportStatus(
-                                                report.id,
-                                                ReportStatus.REJECTED
-                                            )
-                                            if (!success) {
-                                                snackbarHostState.showSnackbar(actionFailedText)
-                                            }
-                                        }
-                                    },
-                                    modifier = Modifier.weight(1f),
-                                    shape = RoundedCornerShape(8.dp)
-                                ) {
-                                    Icon(Icons.Default.Close, contentDescription = null, tint = DangerRed)
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Text(stringResource(R.string.reject), color = DangerRed)
-                                }
-                            }
+                            Text(
+                                text = stringResource(R.string.open_report_review),
+                                color = PrimaryBlue,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 13.sp
+                            )
                         }
                     }
                 }

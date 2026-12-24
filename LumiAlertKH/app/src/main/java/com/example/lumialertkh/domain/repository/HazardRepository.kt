@@ -2,8 +2,9 @@ package com.example.lumialertkh.domain.repository
 
 import com.example.lumialertkh.data.model.CommunityVerification
 import com.example.lumialertkh.data.model.HazardCategoryEnum
+import com.example.lumialertkh.data.model.HazardReviewAction
+import com.example.lumialertkh.data.model.HazardReviewEntry
 import com.example.lumialertkh.data.model.HazardReport
-import com.example.lumialertkh.data.model.ReportStatus
 import com.example.lumialertkh.data.model.Severity
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
@@ -37,8 +38,11 @@ interface HazardRepository {
         comment: String?
     ): Boolean
 
-    suspend fun updateReportStatus(
+    suspend fun uploadImage(fileName: String, mimeType: String, bytes: ByteArray): String
+    suspend fun submitReviewAction(
         reportId: String,
-        newStatus: ReportStatus
+        action: HazardReviewAction,
+        message: String
     ): Boolean
+    suspend fun getReviewHistory(reportId: String): List<HazardReviewEntry>
 }

@@ -3,7 +3,9 @@ package com.example.lumiBackendApi.controller;
 import com.example.lumiBackendApi.dto.RoleUpdateRequest;
 import com.example.lumiBackendApi.dto.UserRequest;
 import com.example.lumiBackendApi.dto.UserResponse;
+import com.example.lumiBackendApi.security.AuthUser;
 import com.example.lumiBackendApi.security.Authorization;
+import com.example.lumiBackendApi.service.UserDataService;
 import com.example.lumiBackendApi.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -22,9 +24,11 @@ import java.util.List;
 public class UserController {
 
     private final UserService userService;
+    private final UserDataService userDataService;
 
-    public UserController(UserService userService) {
+    public UserController(UserService userService, UserDataService userDataService) {
         this.userService = userService;
+        this.userDataService = userDataService;
     }
 
     // CREATE USER
@@ -101,6 +105,13 @@ public class UserController {
 
         userService.deleteUser(id);
 
+        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping("/me/data")
+    public ResponseEntity<Void> clearMyData(HttpServletRequest request) {
+        AuthUser user = Authorization.require(request);
+        userDataService.clearUserData(user.id(), user.firebaseUid());
         return ResponseEntity.noContent().build();
     }
 }

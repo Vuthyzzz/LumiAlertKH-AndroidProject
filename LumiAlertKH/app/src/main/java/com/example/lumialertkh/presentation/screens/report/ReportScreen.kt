@@ -96,6 +96,8 @@ import com.example.lumialertkh.ui.theme.RoadPulseKHTheme
 import com.example.lumialertkh.ui.theme.SafetyGreen
 import com.example.lumialertkh.ui.theme.TextSecondary
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Composable
 fun ReportScreen(
@@ -435,6 +437,20 @@ fun ReportScreen(
                     isSubmitting = true
                     scope.launch {
                         try {
+                            val uploadedImageUrls = selectedImageUri?.let { uri ->
+                                val mimeType = context.contentResolver.getType(uri) ?: "image/jpeg"
+                                if (mimeType !in setOf("image/jpeg", "image/png", "image/webp")) {
+                                    throw IllegalArgumentException(context.getString(R.string.photo_upload_unsupported))
+                                }
+                                val imageBytes = withContext(Dispatchers.IO) {
+                                    context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                                        ?: throw IllegalStateException("Could not read the selected photo")
+                                }
+                                if (imageBytes.size > 10 * 1024 * 1024) {
+                                    throw IllegalArgumentException(context.getString(R.string.photo_too_large))
+                                }
+                                listOf(hazardRepository.uploadImage("report-photo", mimeType, imageBytes))
+                            } ?: emptyList()
                             hazardRepository.createHazard(
                                 title = selectedCategoryTitle,
                                 description = description.trim(),
@@ -443,13 +459,14 @@ fun ReportScreen(
                                 latitude = 11.5732,
                                 longitude = 104.8984,
                                 address = address.trim(),
-                                imageUrls = selectedImageUri?.let { listOf(it.toString()) } ?: emptyList(),
+                                imageUrls = uploadedImageUrls,
                                 reporterId = currentUser?.id ?: "anon",
                                 reporterName = currentUser?.fullName ?: anonymousReporter
                             )
                             successSubmitted = true
                         } catch (e: Exception) {
-                            errorMessage = context.getString(networkErrorMessageRes(e, NetworkStatus.isOnline(context)))
+                            errorMessage = e.message?.takeIf { e is IllegalArgumentException }
+                                ?: context.getString(networkErrorMessageRes(e, NetworkStatus.isOnline(context)))
                         } finally {
                             isSubmitting = false
                         }

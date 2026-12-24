@@ -53,6 +53,7 @@ import androidx.navigation.NavController
 import com.example.lumialertkh.R
 import com.example.lumialertkh.core.network.NetworkStatus
 import com.example.lumialertkh.data.model.UserRole
+import com.example.lumialertkh.data.model.ReportStatus
 import com.example.lumialertkh.data.remote.AdminUserDto
 import com.example.lumialertkh.data.remote.ApiClient
 import com.example.lumialertkh.data.remote.RoleUpdateRequest
@@ -60,6 +61,8 @@ import com.example.lumialertkh.domain.repository.AuthRepository
 import com.example.lumialertkh.domain.repository.HazardRepository
 import com.example.lumialertkh.presentation.screens.home.StatCard
 import com.example.lumialertkh.presentation.screens.home.getRoleDisplayName
+import com.example.lumialertkh.presentation.screens.home.getCategoryDisplayName
+import com.example.lumialertkh.presentation.navigation.Screen
 import com.example.lumialertkh.ui.theme.DangerRed
 import com.example.lumialertkh.ui.theme.DarkBlue
 import com.example.lumialertkh.ui.theme.PrimaryBlue
@@ -68,6 +71,7 @@ import com.example.lumialertkh.ui.theme.TextPrimary
 import com.example.lumialertkh.ui.theme.TextSecondary
 import com.example.lumialertkh.ui.theme.WarningOrange
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -80,6 +84,13 @@ fun AdminDashboardScreen(
     val currentUser by authRepository.currentUser.collectAsState()
     val scope = rememberCoroutineScope()
     val context = LocalContext.current.applicationContext
+    val reportsForAdmin = hazards.filter { it.status == ReportStatus.UNDER_REVIEW }
+    LaunchedEffect(hazardRepository) {
+        while (true) {
+            hazardRepository.refresh()
+            delay(30_000)
+        }
+    }
 
     var users by remember { mutableStateOf<List<AdminUserDto>>(emptyList()) }
     var loadingUsers by remember { mutableStateOf(true) }
@@ -163,6 +174,39 @@ fun AdminDashboardScreen(
                         accentColor = SafetyGreen,
                         modifier = Modifier.weight(1f)
                     )
+                }
+            }
+
+            item {
+                Text(
+                    text = "${stringResource(R.string.admin_review_queue)} (${reportsForAdmin.size})",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = TextPrimary
+                )
+            }
+
+            if (reportsForAdmin.isEmpty()) {
+                item {
+                    Text(stringResource(R.string.admin_review_queue_empty), color = TextSecondary, fontSize = 13.sp)
+                }
+            } else {
+                items(reportsForAdmin, key = { "review-${it.id}" }) { report ->
+                    Card(
+                        modifier = Modifier.fillMaxWidth().clickable {
+                            navController.navigate(Screen.HazardDetails.createRoute(report.id))
+                        },
+                        shape = RoundedCornerShape(12.dp),
+                        colors = CardDefaults.cardColors(containerColor = Color.White),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                    ) {
+                        Column(Modifier.padding(14.dp)) {
+                            Text(getCategoryDisplayName(report.category), color = PrimaryBlue, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            Text(report.title, color = TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                            Text(report.description, color = TextSecondary, fontSize = 12.sp, maxLines = 2)
+                            Text(stringResource(R.string.open_report_review), color = PrimaryBlue, fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 8.dp))
+                        }
+                    }
                 }
             }
 

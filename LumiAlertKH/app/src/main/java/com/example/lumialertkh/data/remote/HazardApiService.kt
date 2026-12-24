@@ -2,9 +2,11 @@ package com.example.lumialertkh.data.remote
 
 import retrofit2.http.Body
 import retrofit2.http.GET
-import retrofit2.http.PATCH
 import retrofit2.http.POST
+import retrofit2.http.Multipart
+import retrofit2.http.Part
 import retrofit2.http.Path
+import okhttp3.MultipartBody
 
 interface HazardApiService {
 
@@ -23,9 +25,16 @@ interface HazardApiService {
         @Body body: VerificationRequest
     ): HazardDto
 
-    @PATCH("api/hazards/{id}/status")
-    suspend fun updateStatus(
+    @GET("api/hazards/{id}/reviews")
+    suspend fun getReviewHistory(@Path("id") id: Long): List<HazardReviewDto>
+
+    @POST("api/hazards/{id}/reviews")
+    suspend fun submitReviewAction(
         @Path("id") id: Long,
-        @Body body: StatusUpdateRequest
+        @Body body: HazardReviewRequest
     ): HazardDto
+
+    @Multipart
+    @POST("api/media/images")
+    suspend fun uploadImage(@Part file: MultipartBody.Part): ImageUploadDto
 }

@@ -1,9 +1,12 @@
 package com.example.lumialertkh.data.mock
 
 import com.example.lumialertkh.data.model.HazardCategoryEnum
+import com.example.lumialertkh.data.model.HazardReviewAction
+import com.example.lumialertkh.data.model.HazardReviewEntry
 import com.example.lumialertkh.data.model.HazardReport
 import com.example.lumialertkh.data.model.ReportStatus
 import com.example.lumialertkh.data.model.Severity
+import com.example.lumialertkh.data.model.UserRole
 import com.example.lumialertkh.domain.repository.HazardRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -15,6 +18,7 @@ import java.util.Locale
 class MockHazardRepository : HazardRepository {
     private val _hazardsFlow = MutableStateFlow<List<HazardReport>>(MockData.sampleReports)
     private val _offline = MutableStateFlow(false)
+    private val reviews = mutableMapOf<String, MutableList<HazardReviewEntry>>()
 
     override val offline = _offline.asStateFlow()
 
@@ -77,14 +81,11 @@ class MockHazardRepository : HazardRepository {
             val oldReport = currentList[index]
             val updatedReport = if (stillPresent) {
                 oldReport.copy(
-                    confirmationCount = oldReport.confirmationCount + 1,
-                    status = if (oldReport.status == ReportStatus.SUBMITTED && oldReport.confirmationCount + 1 >= 3)
-                        ReportStatus.VERIFIED else oldReport.status
+                    confirmationCount = oldReport.confirmationCount + 1
                 )
             } else {
                 oldReport.copy(
-                    rejectionCount = oldReport.rejectionCount + 1,
-                    status = if (oldReport.rejectionCount + 1 >= 3) ReportStatus.RESOLVED else oldReport.status
+                    rejectionCount = oldReport.rejectionCount + 1
                 )
             }
             currentList[index] = updatedReport
@@ -94,14 +95,37 @@ class MockHazardRepository : HazardRepository {
         return false
     }
 
-    override suspend fun updateReportStatus(reportId: String, newStatus: ReportStatus): Boolean {
+    override suspend fun uploadImage(fileName: String, mimeType: String, bytes: ByteArray): String = "mock://$fileName"
+
+    override suspend fun submitReviewAction(
+        reportId: String,
+        action: HazardReviewAction,
+        message: String
+    ): Boolean {
         val currentList = _hazardsFlow.value.toMutableList()
         val index = currentList.indexOfFirst { it.id == reportId }
         if (index != -1) {
+            val newStatus = when (action) {
+                HazardReviewAction.SUBMIT_FOR_ADMIN_REVIEW -> ReportStatus.UNDER_REVIEW
+                HazardReviewAction.APPROVE -> ReportStatus.VERIFIED
+                HazardReviewAction.REJECT -> ReportStatus.REJECTED
+                HazardReviewAction.COMPLETE -> ReportStatus.RESOLVED
+            }
             currentList[index] = currentList[index].copy(status = newStatus)
             _hazardsFlow.value = currentList
+            val entry = HazardReviewEntry(
+                id = System.currentTimeMillis().toString(),
+                action = action,
+                message = message,
+                actorName = "Preview staff",
+                actorRole = if (action == HazardReviewAction.SUBMIT_FOR_ADMIN_REVIEW) UserRole.MODERATOR else UserRole.ADMIN,
+                createdAt = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date())
+            )
+            reviews.getOrPut(reportId) { mutableListOf() }.add(entry)
             return true
         }
         return false
     }
+
+    override suspend fun getReviewHistory(reportId: String): List<HazardReviewEntry> = reviews[reportId].orEmpty()
 }

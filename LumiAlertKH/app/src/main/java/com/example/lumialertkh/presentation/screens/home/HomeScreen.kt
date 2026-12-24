@@ -54,6 +54,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -97,6 +98,7 @@ import com.example.lumialertkh.ui.theme.TextPrimary
 import com.example.lumialertkh.ui.theme.TextSecondary
 import com.example.lumialertkh.ui.theme.WarningOrange
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
 
 @Composable
 fun getCategoryDisplayName(category: HazardCategoryEnum): String {
@@ -299,6 +301,12 @@ fun HomeScreen(
 ) {
     val currentUser by authRepository.currentUser.collectAsState()
     val hazards by hazardRepository.getHazards().collectAsState(initial = emptyList())
+    LaunchedEffect(hazardRepository) {
+        while (true) {
+            hazardRepository.refresh()
+            delay(30_000)
+        }
+    }
     val offline by hazardRepository.offline.collectAsState()
     val isOnline = rememberIsOnline()
     val unreadNotifications = rememberUnreadNotificationCount()
@@ -358,22 +366,22 @@ fun HomeScreen(
                                     tint = Color.White
                                 )
                             }
-                            // Green verified checkmark badge
-                            Box(
-                                modifier = Modifier
-                                    .size(16.dp)
-                                    .align(Alignment.BottomEnd)
-                                    .clip(CircleShape)
-                                    .background(Color(0xFF10B981)),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.CheckCircle,
-                                    contentDescription = "Verified",
-                                    tint = Color.White,
-                                    modifier = Modifier.size(12.dp)
-                                )
-                            }
+//                            // Green verified checkmark badge
+//                            Box(
+//                                modifier = Modifier
+//                                    .size(16.dp)
+//                                    .align(Alignment.BottomEnd)
+//                                    .clip(CircleShape)
+//                                    .background(Color(0xFF10B981)),
+//                                contentAlignment = Alignment.Center
+//                            ) {
+//                                Icon(
+//                                    imageVector = Icons.Default.CheckCircle,
+//                                    contentDescription = "Verified",
+//                                    tint = Color.White,
+//                                    modifier = Modifier.size(12.dp)
+//                                )
+//                            }
                         }
 
                         Spacer(modifier = Modifier.width(10.dp))
@@ -388,7 +396,7 @@ fun HomeScreen(
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(
                                     text = "$helloPrefix${currentUser?.fullName ?: travelerText}",
-                                    fontSize = 12.sp,
+                                    fontSize = 16.sp,
                                     color = Color(0xFFE2E8F0)
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))

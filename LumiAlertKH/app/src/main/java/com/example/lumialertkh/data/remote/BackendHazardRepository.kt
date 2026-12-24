@@ -1,8 +1,9 @@
 package com.example.lumialertkh.data.remote
 
 import com.example.lumialertkh.data.model.HazardCategoryEnum
+import com.example.lumialertkh.data.model.HazardReviewAction
 import com.example.lumialertkh.data.model.HazardReport
-import com.example.lumialertkh.data.model.ReportStatus
+import com.example.lumialertkh.data.model.HazardReviewEntry
 import com.example.lumialertkh.data.model.Severity
 import com.example.lumialertkh.domain.repository.HazardRepository
 import kotlinx.coroutines.CoroutineScope
@@ -15,6 +16,9 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import okhttp3.MultipartBody
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.RequestBody.Companion.toRequestBody
 
 /**
  * HazardRepository backed by the Spring Boot REST API.
@@ -132,20 +136,37 @@ class BackendHazardRepository(
         }.isSuccess
     }
 
-    override suspend fun updateReportStatus(
+    override suspend fun uploadImage(fileName: String, mimeType: String, bytes: ByteArray): String = withContext(Dispatchers.IO) {
+        val requestBody = bytes.toRequestBody(mimeType.toMediaType())
+        val part = MultipartBody.Part.createFormData("file", fileName, requestBody)
+        val uploaded = api.uploadImage(part)
+        _offline.value = false
+        uploaded.url
+    }
+
+    override suspend fun submitReviewAction(
         reportId: String,
-        newStatus: ReportStatus
+        action: HazardReviewAction,
+        message: String
     ): Boolean = withContext(Dispatchers.IO) {
         val numericId = reportId.toLongOrNull() ?: return@withContext false
 
         runCatching {
-            api.updateStatus(numericId, StatusUpdateRequest(newStatus.name))
+            api.submitReviewAction(numericId, HazardReviewRequest(action.name, message))
         }.onSuccess { dto ->
             _offline.value = false
             replaceInCache(dto.toModel())
         }.onFailure {
             _offline.value = true
         }.isSuccess
+    }
+
+    override suspend fun getReviewHistory(reportId: String): List<HazardReviewEntry> = withContext(Dispatchers.IO) {
+        val numericId = reportId.toLongOrNull() ?: return@withContext emptyList()
+        runCatching { api.getReviewHistory(numericId).map { it.toModel() } }
+            .onSuccess { _offline.value = false }
+            .onFailure { _offline.value = true }
+            .getOrDefault(emptyList())
     }
 
     private fun replaceInCache(report: HazardReport) {

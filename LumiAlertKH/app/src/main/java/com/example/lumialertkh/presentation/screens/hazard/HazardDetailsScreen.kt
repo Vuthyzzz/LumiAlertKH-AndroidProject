@@ -1,5 +1,6 @@
 package com.example.lumialertkh.presentation.screens.hazard
 
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,14 +13,20 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.ChatBubbleOutline
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -30,6 +37,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -50,17 +58,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import coil.compose.AsyncImage
 import com.example.lumialertkh.R
+import com.example.lumialertkh.BuildConfig
+import com.example.lumialertkh.data.model.HazardReviewAction
+import com.example.lumialertkh.data.model.HazardReviewEntry
 import com.example.lumialertkh.data.model.HazardReport
 import com.example.lumialertkh.data.model.ReportStatus
 import com.example.lumialertkh.data.model.UserRole
 import com.example.lumialertkh.domain.repository.AuthRepository
 import com.example.lumialertkh.domain.repository.HazardRepository
 import com.example.lumialertkh.presentation.navigation.Screen
+import com.example.lumialertkh.presentation.screens.activity.ActivityCommentsDialog
 import com.example.lumialertkh.presentation.screens.home.getCategoryDisplayName
 import com.example.lumialertkh.presentation.screens.home.getStatusDisplayName
 import com.example.lumialertkh.ui.theme.DarkBlue
@@ -82,11 +96,16 @@ fun HazardDetailsScreen(
     val currentUser by authRepository.currentUser.collectAsState()
     val isStaff = currentUser?.role == UserRole.MODERATOR || currentUser?.role == UserRole.ADMIN
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     var report by remember { mutableStateOf<HazardReport?>(null) }
     var loading by remember { mutableStateOf(true) }
     var loadFailed by remember { mutableStateOf(false) }
     var attempt by remember { mutableStateOf(0) }
+    var reviewEntries by remember(reportId) { mutableStateOf<List<HazardReviewEntry>>(emptyList()) }
+    var reviewDraft by remember(reportId) { mutableStateOf("") }
+    var isReviewBusy by remember(reportId) { mutableStateOf(false) }
+    var showComments by remember(reportId) { mutableStateOf(false) }
 
     LaunchedEffect(reportId, attempt) {
         loading = true
@@ -94,6 +113,7 @@ fun HazardDetailsScreen(
         val loaded = hazardRepository.getHazardById(reportId)
         report = loaded
         loadFailed = loaded == null
+        if (loaded != null) reviewEntries = hazardRepository.getReviewHistory(reportId)
         loading = false
     }
 
@@ -108,12 +128,51 @@ fun HazardDetailsScreen(
     val verifyActionText = stringResource(R.string.verify_hazard_action)
     val locationGpsText = stringResource(R.string.location_gps)
     val actionFailedText = stringResource(R.string.action_failed)
+    val staffNoteHint = stringResource(R.string.review_note_hint)
+    val requiredNoteText = stringResource(R.string.review_note_required)
+    val shareTitle = stringResource(R.string.activity_share_post)
+    val shareReportText = stringResource(R.string.share_report)
+    val reviewSubmittedText = stringResource(R.string.review_action_saved)
+
+    val submitReviewAction: (HazardReviewAction) -> Unit = { action ->
+        scope.launch {
+            if (reviewDraft.isBlank()) {
+                snackbarHostState.showSnackbar(requiredNoteText)
+            } else {
+                isReviewBusy = true
+                val success = hazardRepository.submitReviewAction(reportId, action, reviewDraft.trim())
+                isReviewBusy = false
+                if (success) {
+                    reviewDraft = ""
+                    snackbarHostState.showSnackbar(reviewSubmittedText)
+                    attempt++
+                } else {
+                    snackbarHostState.showSnackbar(actionFailedText)
+                }
+            }
+        }
+    }
+    val currentReport = report
 
     Scaffold(
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = { Text(hazardDetailsText, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp) },
+                actions = {
+                    IconButton(onClick = {
+                        val shareableReport = report
+                        if (shareableReport != null) {
+                            val intent = Intent(Intent.ACTION_SEND).apply {
+                                type = "text/plain"
+                                putExtra(Intent.EXTRA_TEXT, "${shareableReport.title}\n${shareableReport.description}\n${shareableReport.address}")
+                            }
+                            context.startActivity(Intent.createChooser(intent, shareTitle))
+                        }
+                    }) {
+                        Icon(Icons.Default.Share, contentDescription = shareReportText, tint = Color.White)
+                    }
+                },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
@@ -121,9 +180,73 @@ fun HazardDetailsScreen(
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = DarkBlue)
             )
+        },
+        bottomBar = {
+            val bottomReport = report
+            val moderatorAction = currentUser?.role == UserRole.MODERATOR && bottomReport?.status == ReportStatus.SUBMITTED
+            val adminReview = currentUser?.role == UserRole.ADMIN && bottomReport?.status == ReportStatus.UNDER_REVIEW
+            val adminComplete = currentUser?.role == UserRole.ADMIN && bottomReport?.status == ReportStatus.VERIFIED
+            if (bottomReport != null && (moderatorAction || adminReview || adminComplete)) {
+                androidx.compose.material3.Surface(
+                    modifier = Modifier.navigationBarsPadding().imePadding(),
+                    color = Color.White,
+                    shadowElevation = 8.dp
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        OutlinedTextField(
+                            value = reviewDraft,
+                            onValueChange = { reviewDraft = it.take(2000) },
+                            modifier = Modifier.fillMaxWidth(),
+                            placeholder = {
+                                Text(when {
+                                    moderatorAction -> staffNoteHint
+                                    adminReview -> stringResource(R.string.admin_decision_note_hint)
+                                    else -> stringResource(R.string.completion_reply_hint)
+                                })
+                            },
+                            enabled = !isReviewBusy,
+                            minLines = 1,
+                            maxLines = 2
+                        )
+                        when {
+                            moderatorAction -> Button(
+                                onClick = { submitReviewAction(HazardReviewAction.SUBMIT_FOR_ADMIN_REVIEW) },
+                                enabled = !isReviewBusy && reviewDraft.isNotBlank(),
+                                modifier = Modifier.fillMaxWidth(),
+                                colors = ButtonDefaults.buttonColors(containerColor = PrimaryBlue)
+                            ) {
+                                Text(stringResource(R.string.submit_for_admin_review), color = Color.White)
+                            }
+                            adminReview -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Button(
+                                    onClick = { submitReviewAction(HazardReviewAction.APPROVE) },
+                                    enabled = !isReviewBusy && reviewDraft.isNotBlank(),
+                                    modifier = Modifier.weight(1f),
+                                    colors = ButtonDefaults.buttonColors(containerColor = SafetyGreen)
+                                ) { Text(stringResource(R.string.verify), color = Color.White) }
+                                androidx.compose.material3.OutlinedButton(
+                                    onClick = { submitReviewAction(HazardReviewAction.REJECT) },
+                                    enabled = !isReviewBusy && reviewDraft.isNotBlank(),
+                                    modifier = Modifier.weight(1f)
+                                ) { Text(stringResource(R.string.reject), color = DangerRed) }
+                            }
+                            adminComplete -> Button(
+                                onClick = { submitReviewAction(HazardReviewAction.COMPLETE) },
+                                enabled = !isReviewBusy && reviewDraft.isNotBlank(),
+                                modifier = Modifier.fillMaxWidth(),
+                                colors = ButtonDefaults.buttonColors(containerColor = DarkBlue)
+                            ) {
+                                Text(stringResource(R.string.mark_resolved), color = Color.White)
+                            }
+                        }
+                    }
+                }
+            }
         }
     ) { innerPadding ->
-        val currentReport = report
         if (loading) {
             Box(
                 modifier = Modifier
@@ -168,6 +291,12 @@ fun HazardDetailsScreen(
         } else {
             val catName = getCategoryDisplayName(currentReport.category)
             val statusName = getStatusDisplayName(currentReport.status)
+            val statusColor = when (currentReport.status) {
+                ReportStatus.VERIFIED, ReportStatus.RESOLVED -> SafetyGreen
+                ReportStatus.REJECTED -> DangerRed
+                ReportStatus.UNDER_REVIEW -> Color(0xFFF59E0B)
+                ReportStatus.SUBMITTED -> PrimaryBlue
+            }
 
             Column(
                 modifier = Modifier
@@ -200,12 +329,12 @@ fun HazardDetailsScreen(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(8.dp))
-                            .background(SafetyGreen.copy(alpha = 0.15f))
+                            .background(statusColor.copy(alpha = 0.15f))
                             .padding(horizontal = 10.dp, vertical = 4.dp)
                     ) {
                         Text(
                             text = statusName,
-                            color = SafetyGreen,
+                            color = statusColor,
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.sp
                         )
@@ -218,6 +347,25 @@ fun HazardDetailsScreen(
                     fontWeight = FontWeight.Bold,
                     color = TextPrimary
                 )
+
+                if (currentReport.imageUrls.isNotEmpty()) {
+                    LazyRow(
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        items(currentReport.imageUrls) { imageUrl ->
+                            val imageModel = when {
+                                imageUrl.startsWith("http://") || imageUrl.startsWith("https://") || imageUrl.startsWith("content://") -> imageUrl
+                                else -> BuildConfig.API_BASE_URL.trimEnd('/') + "/" + imageUrl.trimStart('/')
+                            }
+                            AsyncImage(
+                                model = imageModel,
+                                contentDescription = stringResource(R.string.report_photo),
+                                modifier = Modifier.size(width = 240.dp, height = 170.dp).clip(RoundedCornerShape(14.dp)),
+                                contentScale = androidx.compose.ui.layout.ContentScale.Crop
+                            )
+                        }
+                    }
+                }
 
                 // Location Card
                 Card(
@@ -241,6 +389,11 @@ fun HazardDetailsScreen(
                 // Description
                 Text(text = descriptionText, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = TextPrimary)
                 Text(text = currentReport.description, fontSize = 14.sp, color = TextSecondary)
+
+                TextButton(onClick = { showComments = true }) {
+                    Icon(Icons.Default.ChatBubbleOutline, contentDescription = null, tint = PrimaryBlue)
+                    Text(stringResource(R.string.activity_comments), modifier = Modifier.padding(start = 6.dp))
+                }
 
                 // Reporter & Date Info
                 HorizontalDivider(color = Color(0xFFE2E8F0))
@@ -305,65 +458,38 @@ fun HazardDetailsScreen(
                     }
                 }
 
-                if (isStaff) {
-                    when (currentReport.status) {
-                        ReportStatus.SUBMITTED, ReportStatus.UNDER_REVIEW -> {
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Button(
-                                    onClick = {
-                                        scope.launch {
-                                            if (hazardRepository.updateReportStatus(currentReport.id, ReportStatus.VERIFIED)) {
-                                                attempt++
-                                            } else {
-                                                snackbarHostState.showSnackbar(actionFailedText)
-                                            }
-                                        }
-                                    },
-                                    modifier = Modifier.weight(1f),
-                                    shape = RoundedCornerShape(10.dp),
-                                    colors = ButtonDefaults.buttonColors(containerColor = SafetyGreen)
-                                ) {
-                                    Text(stringResource(R.string.verify), color = Color.White, fontWeight = FontWeight.Bold)
-                                }
-                                androidx.compose.material3.OutlinedButton(
-                                    onClick = {
-                                        scope.launch {
-                                            if (hazardRepository.updateReportStatus(currentReport.id, ReportStatus.REJECTED)) {
-                                                attempt++
-                                            } else {
-                                                snackbarHostState.showSnackbar(actionFailedText)
-                                            }
-                                        }
-                                    },
-                                    modifier = Modifier.weight(1f),
-                                    shape = RoundedCornerShape(10.dp)
-                                ) {
-                                    Text(stringResource(R.string.reject), color = DangerRed, fontWeight = FontWeight.Bold)
-                                }
+                if (reviewEntries.isNotEmpty()) {
+                    Text(stringResource(R.string.review_history), fontWeight = FontWeight.Bold, fontSize = 16.sp, color = TextPrimary)
+                    reviewEntries.forEach { entry ->
+                        val actionLabel = when (entry.action) {
+                            HazardReviewAction.SUBMIT_FOR_ADMIN_REVIEW -> stringResource(R.string.review_action_submitted)
+                            HazardReviewAction.APPROVE -> stringResource(R.string.review_action_approved)
+                            HazardReviewAction.REJECT -> stringResource(R.string.review_action_rejected)
+                            HazardReviewAction.COMPLETE -> stringResource(R.string.review_action_completed)
+                        }
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp),
+                            colors = CardDefaults.cardColors(containerColor = Color.White)
+                        ) {
+                            Column(Modifier.padding(12.dp)) {
+                                Text("${entry.actorName} · $actionLabel", fontWeight = FontWeight.Bold, color = DarkBlue, fontSize = 13.sp)
+                                Text(entry.createdAt, color = TextSecondary, fontSize = 11.sp)
+                                Text(entry.message, color = TextPrimary, fontSize = 14.sp, modifier = Modifier.padding(top = 5.dp))
                             }
                         }
-                        ReportStatus.VERIFIED -> {
-                            Button(
-                                onClick = {
-                                    scope.launch {
-                                        if (hazardRepository.updateReportStatus(currentReport.id, ReportStatus.RESOLVED)) {
-                                            attempt++
-                                        } else {
-                                            snackbarHostState.showSnackbar(actionFailedText)
-                                        }
-                                    }
-                                },
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(10.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = DarkBlue)
-                            ) {
-                                Text(stringResource(R.string.mark_resolved), color = Color.White, fontWeight = FontWeight.Bold)
-                            }
-                        }
-                        else -> Unit
                     }
                 }
             }
+        }
+    }
+    if (showComments && currentReport != null) {
+        currentReport.id.toLongOrNull()?.let { numericId ->
+            ActivityCommentsDialog(
+                reportId = numericId,
+                onDismiss = { showComments = false },
+                onCommentsChanged = { }
+            )
         }
     }
 }

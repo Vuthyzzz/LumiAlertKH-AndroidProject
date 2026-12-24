@@ -65,13 +65,18 @@ public class NotificationService {
     /**
      * A staff member changed the status of a report -> notify the reporter.
      */
-    public void notifyReporterOfStatusChange(HazardReport report, ReportStatus oldStatus, ReportStatus newStatus) {
+    public void notifyReporterOfStatusChange(
+            HazardReport report,
+            ReportStatus oldStatus,
+            ReportStatus newStatus,
+            String staffMessage
+    ) {
         if (oldStatus == newStatus) {
             return;
         }
         notifyRecipientByReporterReference(report, NotificationType.STATUS_CHANGED,
                 "ស្ថានភាពបានផ្លាស់ប្តូរ",
-                "«" + report.getTitle() + "» ឥឡូវស្ថិតក្នុងស្ថានភាព " + khmerStatus(newStatus) + "។");
+                "«" + report.getTitle() + "» ឥឡូវស្ថិតក្នុងស្ថានភាព " + khmerStatus(newStatus) + "។\nសារពីក្រុមការងារ៖ " + staffMessage);
     }
 
     /**

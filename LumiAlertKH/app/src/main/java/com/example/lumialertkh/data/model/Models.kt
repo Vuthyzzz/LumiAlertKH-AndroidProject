@@ -29,6 +29,22 @@ enum class ReportStatus(val displayName: String) {
     REJECTED("Rejected")
 }
 
+enum class HazardReviewAction {
+    SUBMIT_FOR_ADMIN_REVIEW,
+    APPROVE,
+    REJECT,
+    COMPLETE
+}
+
+data class HazardReviewEntry(
+    val id: String,
+    val action: HazardReviewAction,
+    val message: String,
+    val actorName: String,
+    val actorRole: UserRole,
+    val createdAt: String
+)
+
 data class User(
     val id: String,
     val fullName: String,

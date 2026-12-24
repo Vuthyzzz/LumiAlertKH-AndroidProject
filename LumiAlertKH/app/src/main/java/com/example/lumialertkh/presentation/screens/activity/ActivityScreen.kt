@@ -103,6 +103,7 @@ import com.example.lumialertkh.ui.theme.TextPrimary
 import com.example.lumialertkh.ui.theme.TextSecondary
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 
 data class ActivityPost(
     val id: String,
@@ -124,6 +125,12 @@ fun ActivityScreen(
     hazardRepository: HazardRepository
 ) {
     val hazards by hazardRepository.getHazards().collectAsState(initial = emptyList())
+    LaunchedEffect(hazardRepository) {
+        while (true) {
+            hazardRepository.refresh()
+            delay(30_000)
+        }
+    }
     val currentUser by authRepository.currentUser.collectAsState()
     val unreadNotifications = rememberUnreadNotificationCount()
     val notificationAlertsEnabled = NotificationPreferences.rememberAlertsEnabled()
@@ -376,6 +383,7 @@ fun ActivityScreen(
                             ?.let(friendRelationships::get)
                             ?: "LOADING",
                         onAddFriend = { authorUid -> sendFriendRequest(authorUid) },
+                        onViewReport = { navController.navigate(Screen.HazardDetails.createRoute(post.id)) },
                         onViewProfile = { authorUid ->
                             navController.navigate(Screen.PublicProfile.createRoute(Uri.encode(authorUid)))
                         }
@@ -438,6 +446,7 @@ private fun ActivityPostCard(
     currentUserId: String?,
     friendRelationship: String,
     onAddFriend: (String) -> Unit,
+    onViewReport: () -> Unit,
     onViewProfile: (String) -> Unit
 ) {
     val context = LocalContext.current
@@ -578,6 +587,13 @@ private fun ActivityPostCard(
                 color = TextPrimary,
                 lineHeight = 20.sp
             )
+
+            TextButton(
+                onClick = onViewReport,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(stringResource(R.string.view_report_details), color = PrimaryBlue, fontWeight = FontWeight.Bold)
+            }
 
             Spacer(modifier = Modifier.height(12.dp))
 
@@ -739,7 +755,7 @@ private fun ActivityPostCard(
 }
 
 @Composable
-private fun ActivityCommentsDialog(
+fun ActivityCommentsDialog(
     reportId: Long,
     onDismiss: () -> Unit,
     onCommentsChanged: (Long) -> Unit

@@ -9,20 +9,32 @@
   <component name="ChangeListManager">
     <list default="true" id="3a2c5c5e-a31c-4a74-a59f-89b973caedee" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/MainActivity.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/MainActivity.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/mock/MockHazardRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/mock/MockHazardRepository.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/notifications/LumiFirebaseMessagingService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/notifications/LumiFirebaseMessagingService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/components/BottomNavigationBar.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/components/BottomNavigationBar.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/components/RedCountBadge.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/components/RedCountBadge.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/navigation/NavGraph.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/navigation/NavGraph.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/model/Models.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/model/Models.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/remote/BackendHazardRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/remote/BackendHazardRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/remote/HazardApiService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/remote/HazardApiService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/remote/HazardDtos.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/remote/HazardDtos.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/domain/repository/HazardRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/domain/repository/HazardRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/activity/ActivityScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/activity/ActivityScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/admin/AdminDashboardScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/admin/AdminDashboardScreen.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/hazard/HazardDetailsScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/hazard/HazardDetailsScreen.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/home/HomeScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/home/HomeScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/notifications/NotificationsScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/notifications/NotificationsScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/profile/ProfileScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/profile/ProfileScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/verification/CommunityVerificationScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/verification/CommunityVerificationScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/moderator/ModeratorDashboardScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/moderator/ModeratorDashboardScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/report/ReportScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/report/ReportScreen.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/res/values-km/strings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/res/values-km/strings.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/res/values/strings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/res/values/strings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/service/FcmPushService.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/service/FcmPushService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/config/DataSeeder.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/controller/HazardController.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/controller/HazardController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/controller/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/controller/UserController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/repository/DeviceTokenRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/repository/DeviceTokenRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/repository/HazardReportRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/repository/HazardReportRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/repository/NotificationRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/repository/NotificationRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/repository/UserRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/repository/UserRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/service/HazardService.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/service/HazardService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/service/NotificationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/service/NotificationService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/resources/application-example.properties" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/resources/application-example.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -39,23 +51,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="2.2249351043700365" />
-      <entry key="MS500" value="4.832275920545236" />
-      <entry key="S2" value="8.791329962703639" />
-      <entry key="S5" value="11.644401765585545" />
-      <entry key="S10" value="17.078119543242792" />
-      <entry key="S30" value="35.360723253005204" />
-      <entry key="S60" value="59.82401733548483" />
-      <entry key="M2" value="103.16357464921823" />
-      <entry key="M5" value="164.50649191565716" />
-      <entry key="M10" value="196.78313470347192" />
-      <entry key="M15" value="209.46570296782082" />
-      <entry key="M30" value="228.11545747117566" />
-      <entry key="H1" value="286.05715729584125" />
-      <entry key="H2" value="443.44327268046266" />
-      <entry key="H4" value="662.1063237146809" />
-      <entry key="D1" value="1031.3796225767853" />
-      <entry key="W1" value="1123.5578243384155" />
+      <entry key="MS100" value="1.519075509258714" />
+      <entry key="MS500" value="2.47260978992928" />
+      <entry key="S2" value="2.8491999776153905" />
+      <entry key="S5" value="2.9379672965058585" />
+      <entry key="S10" value="2.9686901395089076" />
+      <entry key="S30" value="2.9894973900138524" />
+      <entry key="S60" value="2.994740397938937" />
+      <entry key="M2" value="2.9973682103954733" />
+      <entry key="M5" value="3.0327549648833276" />
+      <entry key="M10" value="5.721378431098462" />
+      <entry key="M15" value="15.025438124777265" />
+      <entry key="M30" value="61.54486366502506" />
+      <entry key="H1" value="166.96564175522482" />
+      <entry key="H2" value="368.5016933188862" />
+      <entry key="H4" value="670.5662924568543" />
+      <entry key="D1" value="1300.3504741224992" />
+      <entry key="W1" value="1480.8596988744755" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -77,23 +89,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.8674165473977904" />
-      <entry key="MS500" value="4.731129679842736" />
-      <entry key="S2" value="8.757697326904484" />
-      <entry key="S5" value="11.628526305461655" />
-      <entry key="S10" value="17.06783951032374" />
-      <entry key="S30" value="35.35460599416153" />
-      <entry key="S60" value="59.81909544046673" />
-      <entry key="M2" value="103.15945919825191" />
-      <entry key="M5" value="164.50391372961417" />
-      <entry key="M10" value="196.78160123733113" />
-      <entry key="M15" value="209.46461678266618" />
-      <entry key="M30" value="228.1148699464499" />
-      <entry key="H1" value="286.05680049353145" />
-      <entry key="H2" value="443.44300285556886" />
-      <entry key="H4" value="662.1061207425623" />
-      <entry key="D1" value="1031.3795684751972" />
-      <entry key="W1" value="1123.557815864954" />
+      <entry key="MS100" value="1.4833576323014073" />
+      <entry key="MS500" value="2.4539699863659408" />
+      <entry key="S2" value="2.843180314912895" />
+      <entry key="S5" value="2.935426847783068" />
+      <entry key="S10" value="2.967396801516158" />
+      <entry key="S30" value="2.989061043457427" />
+      <entry key="S60" value="2.9945215642421834" />
+      <entry key="M2" value="2.9972586279681384" />
+      <entry key="M5" value="3.0327101850482854" />
+      <entry key="M10" value="5.721323894315566" />
+      <entry key="M15" value="15.025331661581736" />
+      <entry key="M30" value="61.54464807501654" />
+      <entry key="H1" value="166.96537198040022" />
+      <entry key="H2" value="368.5014219785765" />
+      <entry key="H4" value="670.5660590619171" />
+      <entry key="D1" value="1300.3504009405199" />
+      <entry key="W1" value="1480.8596869944797" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -104,7 +116,7 @@
   <component name="ProjectSessionTemplates">
     <option name="panelTemplate">
       <template>
-        <option name="modeId" value="Agent" />
+        <option name="modeId" value="Ask" />
         <option name="model">
           <model>
             <option name="modelType" value="builtin_id" />
@@ -137,6 +149,7 @@
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.customizations&quot;,
     &quot;studio.ml.bot.history.legacyLocationsMigrated&quot;: &quot;true&quot;,
     &quot;studio.ml.bot.history.migratedSessionIds&quot;: &quot;20261205-222427-a836ba5d-ce50-46e0-bb5a-fc249a68cd4c,20261205-222427-9653102f-3e69-4012-aa68-7617b0066bd5,20261205-222427-6782ff49-318d-4f63-8166-d1f6824ef642,20261205-222428-9a9bb67c-59ff-46ab-af93-3b1e56cf8a5f,20261205-222433-f6fc8c1b-0d59-4191-9757-73fbd3d172e1&quot;
   }

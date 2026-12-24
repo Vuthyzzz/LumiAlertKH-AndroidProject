@@ -1,10 +1,12 @@
 package com.example.lumiBackendApi.controller;
 
 import com.example.lumiBackendApi.dto.HazardRequest;
+import com.example.lumiBackendApi.dto.HazardReviewRequest;
+import com.example.lumiBackendApi.dto.HazardReviewResponse;
 import com.example.lumiBackendApi.dto.HazardResponse;
-import com.example.lumiBackendApi.dto.StatusUpdateRequest;
 import com.example.lumiBackendApi.dto.VerificationRequest;
 import com.example.lumiBackendApi.security.Authorization;
+import com.example.lumiBackendApi.security.AuthUser;
 import com.example.lumiBackendApi.service.HazardService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -57,17 +59,22 @@ public class HazardController {
         );
     }
 
-    // MODERATOR / ADMIN STATUS UPDATE
-    @PatchMapping("/{id}/status")
-    public ResponseEntity<HazardResponse> updateStatus(
+    @GetMapping("/{id}/reviews")
+    public ResponseEntity<List<HazardReviewResponse>> getReviewHistory(
+            HttpServletRequest request,
+            @PathVariable Long id) {
+        return ResponseEntity.ok(hazardService.getReviewHistory(id, Authorization.require(request)));
+    }
+
+    // Staff action with role-checked transition and immutable audit entry.
+    @PostMapping("/{id}/reviews")
+    public ResponseEntity<HazardResponse> submitReviewAction(
             HttpServletRequest request,
             @PathVariable Long id,
-            @Valid @RequestBody StatusUpdateRequest body) {
-
-        Authorization.requireStaff(request);
+            @Valid @RequestBody HazardReviewRequest body) {
 
         return ResponseEntity.ok(
-                hazardService.updateStatus(id, body)
+                hazardService.submitReviewAction(id, body, Authorization.requireStaff(request))
         );
     }
 }

@@ -106,6 +106,24 @@
     <string name="status_rejected">Rejected</string>
     <string name="mark_resolved">Mark as Resolved</string>
     <string name="view_report_details">View report details</string>
+    <string name="report_photo">Report photo</string>
+    <string name="review_history">Review history</string>
+    <string name="review_action_submitted">Sent to admin for review</string>
+    <string name="review_action_approved">Approved by admin</string>
+    <string name="review_action_rejected">Rejected by admin</string>
+    <string name="review_action_completed">Marked completed</string>
+    <string name="review_note_hint">Moderator review note</string>
+    <string name="admin_decision_note_hint">Admin decision note</string>
+    <string name="completion_reply_hint">Final reply about completion</string>
+    <string name="review_note_required">Please enter a note before submitting.</string>
+    <string name="review_action_saved">Review update saved.</string>
+    <string name="submit_for_admin_review">Submit for admin review</string>
+    <string name="open_report_review">Open report review</string>
+    <string name="admin_review_queue">Reports awaiting admin review</string>
+    <string name="admin_review_queue_empty">No reports are waiting for admin review.</string>
+    <string name="share_report">Share report</string>
+    <string name="photo_upload_unsupported">Choose a JPEG, PNG, or WebP photo.</string>
+    <string name="photo_too_large">Photo must be 10 MB or smaller.</string>
     <string name="notification_alerts_setting">Notification alerts</string>
     <string name="notification_alerts_setting_description">Show alerts on Home and this device</string>
 

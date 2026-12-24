@@ -21,10 +21,11 @@ LumiBackendAPI/              Spring Boot project (build with ./gradlew)
 
 ## Run the backend
 
-1. Create the database: `CREATE DATABASE lumialert_db;`
+1. Start PostgreSQL and create the `lumialert_db` database.
 2. Copy `LumiBackendAPI/src/main/resources/application-example.properties` to
-   `application.properties` in the same folder and set your local PostgreSQL password.
-   That file is git-ignored — never commit it.
+   `application.properties` in the same folder. Set `POSTGRES_PASSWORD` in the shell
+   before starting the backend (and `POSTGRES_DB` / `POSTGRES_USER` if you changed the defaults).
+   `application.properties` is git-ignored — never commit credentials.
 3. Start it:
 
 ```bash
@@ -32,8 +33,8 @@ cd LumiBackendAPI
 ./gradlew bootRun
 ```
 
-The API listens on `http://localhost:8080`. `GET /api/hazards` without a token returns 401 —
-that is the expected health check.
+The API listens on `http://localhost:8080`. `GET /api/hazards` without a Firebase bearer token
+returns 401; this confirms the server is reachable, but is not an authenticated workflow test.
 
 ## Run with Docker Compose
 
@@ -74,9 +75,34 @@ cd LumiAlertKH
 
 APK: `LumiAlertKH/app/build/outputs/apk/debug/app-debug.apk`
 
-- Emulator: `API_BASE_URL` is `http://10.0.2.2:8080/` (already configured in `app/build.gradle.kts`).
-- Real phone: change `API_BASE_URL` to your PC's LAN IP (e.g. `http://192.168.1.10:8080/`),
-  keep the phone on the same Wi-Fi and allow port 8080 through Windows Firewall.
+- Emulator: the default `API_BASE_URL` is `http://10.0.2.2:8080/`.
+- Real phone: build with `-PAPI_BASE_URL=http://<PC-LAN-IP>:8080/` (for example
+  `-PAPI_BASE_URL=http://192.168.1.10:8080/`), keep the phone on the same Wi-Fi, and allow
+  port 8080 through Windows Firewall. The same value can be supplied through the `API_BASE_URL`
+  environment variable. Use HTTPS for a deployed backend.
+
+### End-to-end workflow
+
+1. Start PostgreSQL and the backend (`docker compose up --build` is the simplest local setup).
+2. Build/install Android with the emulator URL or your device's reachable backend URL.
+3. Sign in or register with Firebase. The app exchanges its Firebase ID token at
+   `POST /api/auth/login`; the backend verifies it and returns the database-backed role.
+4. Search for another registered account by exact email or phone in Chat, or send a friend
+   request from that account's Activity post. The recipient must accept before either user can
+   open a persisted one-to-one chat.
+   The backend serves `/api/friends` and `/api/chats`; the app refreshes the active message thread.
+5. Submit a hazard, then refresh/list hazards. The app sends authenticated requests to
+   `/api/hazards`; reporting, community verification, and staff status updates are persisted by
+   the backend. Activity posts support persistent likes and comments, and Share opens Android's
+   chooser for apps such as Facebook and Telegram. Activity shows a badge for new posts from other
+   users and clears it when opened. Chat shows an overall unread badge plus a count beside each
+   friend with unread messages; opening that conversation clears its count. Notification inbox and unread-count requests use `/api/notifications`; the app
+   registers its FCM device token after sign-in and unregisters it at logout.
+6. To clear only the signed-in user’s app data, use Profile → Clear my data and confirm. Friend
+   links, chats, likes, comments, notifications, push tokens, and saved places are removed; the
+   account is kept and shared hazard reports remain but are anonymized.
+7. To test staff workflows, promote a test account from an initial admin account in the app.
+   The backend enforces roles on user management and report status changes.
 
 ## Authentication and roles
 
@@ -93,5 +119,5 @@ The server returns 401 for a missing/invalid token and 403 for an insufficient r
 
 ## Known gaps
 
-- Saved locations still use local sample data (no backend endpoints yet).
+- Saved locations are stored on the device and do not sync across devices.
 - Google sign-in requires the SHA-1 of the signing key registered in the Firebase console.

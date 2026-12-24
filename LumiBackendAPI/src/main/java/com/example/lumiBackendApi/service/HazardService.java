@@ -2,12 +2,21 @@ package com.example.lumiBackendApi.service;
 
 import com.example.lumiBackendApi.dto.HazardRequest;
 import com.example.lumiBackendApi.dto.HazardResponse;
-import com.example.lumiBackendApi.dto.StatusUpdateRequest;
+import com.example.lumiBackendApi.dto.HazardReviewRequest;
+import com.example.lumiBackendApi.dto.HazardReviewResponse;
 import com.example.lumiBackendApi.dto.VerificationRequest;
+import com.example.lumiBackendApi.entity.HazardReview;
+import com.example.lumiBackendApi.entity.HazardReviewAction;
 import com.example.lumiBackendApi.entity.HazardReport;
 import com.example.lumiBackendApi.entity.ReportStatus;
+import com.example.lumiBackendApi.entity.User;
+import com.example.lumiBackendApi.entity.UserRole;
+import com.example.lumiBackendApi.exception.ForbiddenException;
 import com.example.lumiBackendApi.exception.ResourceNotFoundException;
+import com.example.lumiBackendApi.repository.HazardReviewRepository;
 import com.example.lumiBackendApi.repository.HazardReportRepository;
+import com.example.lumiBackendApi.repository.UserRepository;
+import com.example.lumiBackendApi.security.AuthUser;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,11 +34,17 @@ public class HazardService {
             DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm").withZone(ZoneId.systemDefault());
 
     private final HazardReportRepository hazardReportRepository;
+    private final HazardReviewRepository hazardReviewRepository;
+    private final UserRepository userRepository;
     private final NotificationService notificationService;
 
     public HazardService(HazardReportRepository hazardReportRepository,
+                         HazardReviewRepository hazardReviewRepository,
+                         UserRepository userRepository,
                          NotificationService notificationService) {
         this.hazardReportRepository = hazardReportRepository;
+        this.hazardReviewRepository = hazardReviewRepository;
+        this.userRepository = userRepository;
         this.notificationService = notificationService;
     }
 
@@ -81,42 +96,74 @@ public class HazardService {
 
     public HazardResponse submitVerification(Long id, VerificationRequest request) {
         HazardReport report = findReport(id);
-        ReportStatus statusBefore = report.getStatus();
-
-        if (Boolean.TRUE.equals(request.stillPresent())) {
+        if (report.getStatus() == ReportStatus.SUBMITTED || report.getStatus() == ReportStatus.UNDER_REVIEW) {
+            if (Boolean.TRUE.equals(request.stillPresent())) {
             report.setConfirmationCount(report.getConfirmationCount() + 1);
-            if (report.getStatus() == ReportStatus.SUBMITTED
-                    && report.getConfirmationCount() >= 3) {
-                report.setStatus(ReportStatus.VERIFIED);
+            } else {
+                report.setRejectionCount(report.getRejectionCount() + 1);
             }
-        } else {
-            report.setRejectionCount(report.getRejectionCount() + 1);
-            if (report.getStatus() != ReportStatus.RESOLVED
-                    && report.getRejectionCount() >= 3) {
-                report.setStatus(ReportStatus.RESOLVED);
-            }
+            report.setUpdatedAt(Instant.now());
         }
-
-        report.setUpdatedAt(Instant.now());
-
-        // If community votes pushed the report to VERIFIED/RESOLVED, tell the reporter.
-        if (report.getStatus() != statusBefore) {
-            notificationService.notifyVerificationMilestone(report, report.getStatus());
-        }
-
         return convertToResponse(hazardReportRepository.save(report));
     }
 
-    public HazardResponse updateStatus(Long id, StatusUpdateRequest request) {
+    public HazardResponse submitReviewAction(Long id, HazardReviewRequest request, AuthUser actor) {
         HazardReport report = findReport(id);
         ReportStatus statusBefore = report.getStatus();
-        report.setStatus(request.status());
+        HazardReviewAction action = request.action();
+
+        if (actor.role() == UserRole.MODERATOR) {
+            if (action != HazardReviewAction.SUBMIT_FOR_ADMIN_REVIEW
+                    || report.getStatus() != ReportStatus.SUBMITTED) {
+                throw new ForbiddenException("Moderators can only submit a new report for admin review");
+            }
+            report.setStatus(ReportStatus.UNDER_REVIEW);
+        } else if (actor.role() == UserRole.ADMIN) {
+            if (report.getStatus() == ReportStatus.UNDER_REVIEW
+                    && action == HazardReviewAction.APPROVE) {
+                report.setStatus(ReportStatus.VERIFIED);
+            } else if (report.getStatus() == ReportStatus.UNDER_REVIEW
+                    && action == HazardReviewAction.REJECT) {
+                report.setStatus(ReportStatus.REJECTED);
+            } else if (report.getStatus() == ReportStatus.VERIFIED
+                    && action == HazardReviewAction.COMPLETE) {
+                report.setStatus(ReportStatus.RESOLVED);
+            } else {
+                throw new ForbiddenException("This admin action is not valid for the report's current status");
+            }
+        } else {
+            throw new ForbiddenException("Staff role required");
+        }
+
         report.setUpdatedAt(Instant.now());
+        HazardReport savedReport = hazardReportRepository.save(report);
 
-        // Tell the reporter their report moved on (moderator approve/reject etc.).
-        notificationService.notifyReporterOfStatusChange(report, statusBefore, request.status());
+        User actorUser = userRepository.findById(actor.id()).orElse(null);
+        HazardReview review = new HazardReview();
+        review.setReport(savedReport);
+        review.setActorId(actor.id());
+        review.setActorName(actorUser == null ? "Staff member" : actorUser.getName());
+        review.setActorRole(actor.role());
+        review.setAction(action.name());
+        review.setMessage(request.message().trim());
+        review.setCreatedAt(Instant.now());
+        hazardReviewRepository.save(review);
 
-        return convertToResponse(hazardReportRepository.save(report));
+        notificationService.notifyReporterOfStatusChange(
+                savedReport, statusBefore, savedReport.getStatus(), request.message().trim());
+        return convertToResponse(savedReport);
+    }
+
+    @Transactional(readOnly = true)
+    public List<HazardReviewResponse> getReviewHistory(Long id, AuthUser viewer) {
+        findReport(id);
+        return hazardReviewRepository.findByReport_IdOrderByCreatedAtAsc(id).stream()
+                .filter(review -> viewer.role() != UserRole.USER
+                        || !HazardReviewAction.SUBMIT_FOR_ADMIN_REVIEW.name().equals(review.getAction()))
+                .map(review -> new HazardReviewResponse(
+                        review.getId(), review.getAction(), review.getMessage(), review.getActorName(),
+                        review.getActorRole(), TIME_FORMAT.format(review.getCreatedAt())))
+                .toList();
     }
 
     private HazardReport findReport(Long id) {

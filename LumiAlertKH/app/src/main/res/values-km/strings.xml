@@ -106,6 +106,24 @@
     <string name="status_rejected">បានបដិសេធ</string>
     <string name="mark_resolved">សម្គាល់ថាបានដោះស្រាយ</string>
     <string name="view_report_details">មើលព័ត៌មានរបាយការណ៍</string>
+    <string name="report_photo">រូបថតរបាយការណ៍</string>
+    <string name="review_history">ប្រវត្តិការត្រួតពិនិត្យ</string>
+    <string name="review_action_submitted">បានបញ្ជូនទៅអ្នកគ្រប់គ្រងដើម្បីពិនិត្យ</string>
+    <string name="review_action_approved">បានអនុម័តដោយអ្នកគ្រប់គ្រង</string>
+    <string name="review_action_rejected">បានបដិសេធដោយអ្នកគ្រប់គ្រង</string>
+    <string name="review_action_completed">បានសម្គាល់ថាបានបញ្ចប់</string>
+    <string name="review_note_hint">កំណត់ចំណាំត្រួតពិនិត្យរបស់អ្នកសម្របសម្រួល</string>
+    <string name="admin_decision_note_hint">កំណត់ចំណាំសេចក្តីសម្រេចរបស់អ្នកគ្រប់គ្រង</string>
+    <string name="completion_reply_hint">សារឆ្លើយតបចុងក្រោយអំពីការដោះស្រាយ</string>
+    <string name="review_note_required">សូមបញ្ចូលកំណត់ចំណាំមុនពេលដាក់ស្នើ។</string>
+    <string name="review_action_saved">បានរក្សាទុកការធ្វើបច្ចុប្បន្នភាព។</string>
+    <string name="submit_for_admin_review">បញ្ជូនទៅអ្នកគ្រប់គ្រងពិនិត្យ</string>
+    <string name="open_report_review">បើកការត្រួតពិនិត្យរបាយការណ៍</string>
+    <string name="admin_review_queue">របាយការណ៍រង់ចាំអ្នកគ្រប់គ្រងពិនិត្យ</string>
+    <string name="admin_review_queue_empty">គ្មានរបាយការណ៍រង់ចាំការពិនិត្យទេ។</string>
+    <string name="share_report">ចែករំលែករបាយការណ៍</string>
+    <string name="photo_upload_unsupported">សូមជ្រើសរើសរូបភាព JPEG, PNG ឬ WebP។</string>
+    <string name="photo_too_large">រូបភាពត្រូវមានទំហំមិនលើស ១០ MB។</string>
     <string name="notification_alerts_setting">ការជូនដំណឹង</string>
     <string name="notification_alerts_setting_description">បង្ហាញការជូនដំណឹងនៅទំព័រដើម និងលើឧបករណ៍នេះ</string>
 
