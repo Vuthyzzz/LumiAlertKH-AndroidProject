@@ -41,21 +41,23 @@ public class HazardController {
     // SUBMIT A NEW REPORT
     @PostMapping
     public ResponseEntity<HazardResponse> createHazard(
+            HttpServletRequest httpRequest,
             @Valid @RequestBody HazardRequest request) {
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
-                .body(hazardService.createHazard(request));
+                .body(hazardService.createHazard(request, Authorization.require(httpRequest)));
     }
 
     // COMMUNITY CONFIRMATION / REJECTION
     @PostMapping("/{id}/verifications")
     public ResponseEntity<HazardResponse> submitVerification(
+            HttpServletRequest httpRequest,
             @PathVariable Long id,
             @Valid @RequestBody VerificationRequest request) {
 
         return ResponseEntity.ok(
-                hazardService.submitVerification(id, request)
+                hazardService.submitVerification(id, request, Authorization.require(httpRequest))
         );
     }
 

@@ -38,13 +38,10 @@ data class CreateHazardRequest(
     val latitude: Double,
     val longitude: Double,
     val address: String,
-    val imageUrls: List<String>,
-    val reporterId: String,
-    val reporterName: String
+    val imageUrls: List<String>
 )
 
 data class VerificationRequest(
-    val userId: String,
     val stillPresent: Boolean,
     val comment: String?
 )

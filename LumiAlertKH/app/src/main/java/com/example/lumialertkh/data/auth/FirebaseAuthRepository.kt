@@ -7,7 +7,10 @@ import com.example.lumialertkh.data.model.UserRole
 import com.example.lumialertkh.data.remote.ApiClient
 import com.example.lumialertkh.data.remote.AuthProfileDto
 import com.example.lumialertkh.data.remote.DeviceTokenRequest
+import com.example.lumialertkh.data.remote.EmailOtpSendRequest
+import com.example.lumialertkh.data.remote.EmailOtpVerifyRequest
 import com.example.lumialertkh.data.remote.LoginRequest
+import com.example.lumialertkh.data.remote.ProfileUpdateRequest
 import com.example.lumialertkh.domain.repository.AuthRepository
 import com.google.android.gms.tasks.Tasks
 import com.google.firebase.auth.FirebaseAuth
@@ -216,17 +219,12 @@ class FirebaseAuthRepository(context: Context) : AuthRepository {
                 )
             }
 
-            val current = _currentUser.value ?: restoreSavedUser() ?: User(
-                id = firebaseUser.uid,
-                fullName = fullName.trim(),
-                email = firebaseUser.email.orEmpty(),
-                phoneNumber = phoneNumber.trim()
-            )
-
-            val updatedUser = current.copy(
-                fullName = fullName.trim().ifEmpty { current.fullName },
-                phoneNumber = phoneNumber.trim()
-            )
+            val updatedUser = ApiClient.authApi.updateMe(
+                ProfileUpdateRequest(
+                    name = fullName.trim().ifEmpty { firebaseUser.displayName.orEmpty() },
+                    phoneNumber = phoneNumber.trim()
+                )
+            ).toUser(firebaseUser)
 
             saveUserToPrefs(updatedUser)
             _currentUser.value = updatedUser
@@ -302,6 +300,49 @@ class FirebaseAuthRepository(context: Context) : AuthRepository {
             profileImageUrl = photoUrl?.takeIf { it.isNotBlank() }
                 ?: firebaseUser.photoUrl?.toString()
         )
+    }
+
+    override suspend fun sendEmailOtp(email: String): Result<Unit> = withContext(Dispatchers.IO) {
+        try {
+            ApiClient.authApi.sendEmailOtp(EmailOtpSendRequest(email.trim()))
+            Result.success(Unit)
+        } catch (exception: Exception) {
+            Result.failure(exception)
+        }
+    }
+
+    override suspend fun verifyEmailOtp(email: String, code: String): Result<Unit> = withContext(Dispatchers.IO) {
+        try {
+            val response = ApiClient.authApi.verifyEmailOtp(
+                EmailOtpVerifyRequest(email.trim(), code.trim())
+            )
+            if (response.verified == true) Result.success(Unit)
+            else Result.failure(IllegalArgumentException("Invalid or expired code"))
+        } catch (exception: Exception) {
+            Result.failure(exception)
+        }
+    }
+
+    override suspend fun sendEmailVerificationLink(): Result<Unit> = withContext(Dispatchers.IO) {
+        try {
+            val user = auth.currentUser ?: error("User is not signed in")
+            Tasks.await(user.sendEmailVerification())
+            Result.success(Unit)
+        } catch (exception: Exception) {
+            Result.failure(exception)
+        }
+    }
+
+    override suspend fun reloadEmailVerification(): Result<Boolean> = withContext(Dispatchers.IO) {
+        try {
+            val user = auth.currentUser ?: return@withContext Result.failure<Boolean>(
+                IllegalStateException("User is not signed in")
+            )
+            Tasks.await(user.reload())
+            Result.success(user.isEmailVerified)
+        } catch (exception: Exception) {
+            Result.failure(exception)
+        }
     }
 
     private companion object {

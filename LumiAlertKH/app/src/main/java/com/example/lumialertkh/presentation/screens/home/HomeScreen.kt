@@ -76,6 +76,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import coil.compose.AsyncImage
 import com.example.lumialertkh.R
 import com.example.lumialertkh.core.network.rememberIsOnline
 import com.example.lumialertkh.data.mock.MockAuthRepository
@@ -360,11 +361,21 @@ fun HomeScreen(
                                     .background(Color.Transparent),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Icon(
-                                    imageVector = Icons.Default.Person,
-                                    contentDescription = "User Avatar",
-                                    tint = Color.White
-                                )
+                                val profileImage = currentUser?.profileImageUrl
+                                if (!profileImage.isNullOrBlank()) {
+                                    AsyncImage(
+                                        model = profileImage,
+                                        contentDescription = currentUser?.fullName ?: travelerText,
+                                        modifier = Modifier.fillMaxSize().clip(CircleShape),
+                                        contentScale = ContentScale.Crop
+                                    )
+                                } else {
+                                    Icon(
+                                        imageVector = Icons.Default.Person,
+                                        contentDescription = travelerText,
+                                        tint = Color.White
+                                    )
+                                }
                             }
 //                            // Green verified checkmark badge
 //                            Box(

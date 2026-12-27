@@ -70,4 +70,10 @@ class MockAuthRepository(context: Context? = null) : AuthRepository {
     override suspend fun logout() {
         _currentUser.value = null
     }
+
+    override suspend fun sendEmailOtp(email: String): Result<Unit> = Result.success(Unit)
+    override suspend fun verifyEmailOtp(email: String, code: String): Result<Unit> =
+        if (code.length == 6) Result.success(Unit) else Result.failure(IllegalArgumentException("Invalid code"))
+    override suspend fun sendEmailVerificationLink(): Result<Unit> = Result.success(Unit)
+    override suspend fun reloadEmailVerification(): Result<Boolean> = Result.success(true)
 }

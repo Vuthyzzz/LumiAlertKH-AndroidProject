@@ -299,8 +299,8 @@ fun RegisterScreen(
                                 errorMessage = null
                                 authRepository.register(fullName, email, phone, password)
                                     .onSuccess {
-                                        navController.navigate(Screen.Home.route) {
-                                            popUpTo(Screen.Welcome.route) { inclusive = true }
+                                        navController.navigate(Screen.Verification.createRoute(email, phone)) {
+                                            popUpTo(Screen.Register.route) { inclusive = true }
                                         }
                                     }
                                     .onFailure { error ->

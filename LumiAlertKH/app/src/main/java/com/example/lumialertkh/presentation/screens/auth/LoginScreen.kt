@@ -673,28 +673,29 @@ fun AuthHeader(
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(20.dp))
-                        .background(Color.White.copy(alpha = 0.9f))
+                        //.background(Color.White.copy(alpha = 0.9f))
                         .clickable { onLanguageClick() }
                         .padding(horizontal = 10.dp, vertical = 5.dp)
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Text(text = "🇰🇭", fontSize = 14.sp)
-                        Text(
-                            text = selectedLanguage,
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = DarkBlue
-                        )
-                        Icon(
-                            imageVector = Icons.Default.KeyboardArrowDown,
-                            contentDescription = "Select Language",
-                            tint = DarkBlue,
-                            modifier = Modifier.size(16.dp)
-                        )
-                    }
+//                    Row(
+//                        verticalAlignment = Alignment.CenterVertically,
+//                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+//                    )
+//                    {
+//                        Text(text = "🇰🇭", fontSize = 14.sp)
+//                        Text(
+//                            text = selectedLanguage,
+//                            fontSize = 13.sp,
+//                            fontWeight = FontWeight.Bold,
+//                            color = DarkBlue
+//                        )
+//                        Icon(
+//                            imageVector = Icons.Default.KeyboardArrowDown,
+//                            contentDescription = "Select Language",
+//                            tint = DarkBlue,
+//                            modifier = Modifier.size(16.dp)
+//                        )
+//                    }
                 }
             }
 
@@ -705,17 +706,17 @@ fun AuthHeader(
                 modifier = Modifier
                     .size(90.dp)
                     .clip(CircleShape)
-                    .background(Color.White.copy(alpha = 0.15f))
+                    //.background(Color.White.copy(alpha = 0.15f))
                     .padding(4.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Image(
-                    painter = painterResource(id = R.drawable.logo),
-                    contentDescription = "LumiAlert KH Logo",
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .clip(CircleShape)
-                )
+//                Image(
+//                    painter = painterResource(id = R.drawable.logo),
+//                    contentDescription = "LumiAlert KH Logo",
+//                    modifier = Modifier
+//                        .fillMaxSize()
+//                        .clip(CircleShape)
+//                )
             }
 
             Spacer(modifier = Modifier.height(10.dp))

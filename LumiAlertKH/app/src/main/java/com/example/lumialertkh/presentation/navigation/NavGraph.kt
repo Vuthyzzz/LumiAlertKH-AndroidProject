@@ -29,6 +29,7 @@ import com.example.lumialertkh.domain.repository.AuthRepository
 import com.example.lumialertkh.domain.repository.HazardRepository
 import com.example.lumialertkh.presentation.screens.activity.ActivityScreen
 import com.example.lumialertkh.presentation.screens.admin.AdminDashboardScreen
+import com.example.lumialertkh.presentation.screens.auth.AccountVerificationScreen
 import com.example.lumialertkh.presentation.screens.auth.ForgotPasswordScreen
 import com.example.lumialertkh.presentation.screens.auth.LoginScreen
 import com.example.lumialertkh.presentation.screens.auth.RegisterScreen
@@ -184,6 +185,27 @@ fun RoadPulseNavGraph(
             } else {
                 NoAccessScreen(onBack = { navController.popBackStack() })
             }
+        }
+
+        composable(
+            route = Screen.Verification.route,
+            arguments = listOf(
+                navArgument("email") { type = NavType.StringType },
+                navArgument("phone") { type = NavType.StringType }
+            )
+        ) { backStackEntry ->
+            val email = java.net.URLDecoder.decode(
+                backStackEntry.arguments?.getString("email").orEmpty(), "UTF-8"
+            )
+            val phone = java.net.URLDecoder.decode(
+                backStackEntry.arguments?.getString("phone").orEmpty(), "UTF-8"
+            )
+            AccountVerificationScreen(
+                navController = navController,
+                authRepository = authRepository,
+                email = email,
+                phone = phone
+            )
         }
     }
 }

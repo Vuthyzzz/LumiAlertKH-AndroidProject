@@ -96,9 +96,7 @@ class BackendHazardRepository(
                     latitude = latitude,
                     longitude = longitude,
                     address = address,
-                    imageUrls = imageUrls,
-                    reporterId = reporterId,
-                    reporterName = reporterName
+                    imageUrls = imageUrls
                 )
             ).toModel()
         } catch (exception: Exception) {
@@ -123,7 +121,6 @@ class BackendHazardRepository(
             api.submitVerification(
                 numericId,
                 VerificationRequest(
-                    userId = userId,
                     stillPresent = stillPresent,
                     comment = comment
                 )

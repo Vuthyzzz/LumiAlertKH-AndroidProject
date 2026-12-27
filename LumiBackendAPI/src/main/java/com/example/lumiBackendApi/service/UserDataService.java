@@ -7,6 +7,7 @@ import com.example.lumiBackendApi.repository.FriendshipRepository;
 import com.example.lumiBackendApi.repository.HazardCommentRepository;
 import com.example.lumiBackendApi.repository.HazardLikeRepository;
 import com.example.lumiBackendApi.repository.HazardReportRepository;
+import com.example.lumiBackendApi.repository.HazardVerificationRepository;
 import com.example.lumiBackendApi.repository.NotificationRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,6 +23,7 @@ public class UserDataService {
     private final FriendshipRepository friendshipRepository;
     private final HazardCommentRepository hazardCommentRepository;
     private final HazardLikeRepository hazardLikeRepository;
+    private final HazardVerificationRepository hazardVerificationRepository;
     private final HazardReportRepository hazardReportRepository;
     private final NotificationRepository notificationRepository;
     private final EntityManager entityManager;
@@ -32,6 +34,7 @@ public class UserDataService {
             FriendshipRepository friendshipRepository,
             HazardCommentRepository hazardCommentRepository,
             HazardLikeRepository hazardLikeRepository,
+            HazardVerificationRepository hazardVerificationRepository,
             HazardReportRepository hazardReportRepository,
             NotificationRepository notificationRepository,
             EntityManager entityManager
@@ -41,6 +44,7 @@ public class UserDataService {
         this.friendshipRepository = friendshipRepository;
         this.hazardCommentRepository = hazardCommentRepository;
         this.hazardLikeRepository = hazardLikeRepository;
+        this.hazardVerificationRepository = hazardVerificationRepository;
         this.hazardReportRepository = hazardReportRepository;
         this.notificationRepository = notificationRepository;
         this.entityManager = entityManager;
@@ -52,6 +56,7 @@ public class UserDataService {
         friendshipRepository.deleteForUser(userId);
         hazardCommentRepository.deleteForUser(userId);
         hazardLikeRepository.deleteForUser(userId);
+        hazardVerificationRepository.deleteByUser_Id(userId);
         notificationRepository.deleteByRecipientId(databaseId);
         deviceTokenRepository.deleteByUserId(databaseId);
         hazardReportRepository.anonymizeReporter(List.of(databaseId, firebaseUid));

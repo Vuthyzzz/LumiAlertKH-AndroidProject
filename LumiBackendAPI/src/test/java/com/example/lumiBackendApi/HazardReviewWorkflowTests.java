@@ -1,6 +1,8 @@
 package com.example.lumiBackendApi;
 
 import com.example.lumiBackendApi.dto.HazardReviewRequest;
+import com.example.lumiBackendApi.dto.HazardRequest;
+import com.example.lumiBackendApi.dto.VerificationRequest;
 import com.example.lumiBackendApi.entity.HazardCategory;
 import com.example.lumiBackendApi.entity.HazardReport;
 import com.example.lumiBackendApi.entity.HazardReviewAction;
@@ -75,6 +77,25 @@ class HazardReviewWorkflowTests {
                 new HazardReviewRequest(HazardReviewAction.APPROVE, "Must not skip moderator."), actor(admin)));
         assertEquals(0, hazardReviewRepository.count());
         assertEquals(ReportStatus.SUBMITTED, hazardReportRepository.findById(report.getId()).orElseThrow().getStatus());
+    }
+
+    @Test
+    void reportIdentityIsServerDerivedAndCommunityVotesAreOnePerUser() {
+        User reporter = saveStaff("reporter-identity@test.example", UserRole.USER);
+        AuthUser actor = actor(reporter);
+
+        var created = hazardService.createHazard(new HazardRequest(
+                "Flooded road", "Water across the road", HazardCategory.FLOOD, Severity.MEDIUM,
+                11.57, 104.89, "Phnom Penh", java.util.List.of()), actor);
+        assertEquals(reporter.getId().toString(), created.reporterId());
+        assertEquals(reporter.getName(), created.reporterName());
+
+        hazardService.submitVerification(Long.valueOf(created.id()), new VerificationRequest(true, null), actor);
+        hazardService.submitVerification(Long.valueOf(created.id()), new VerificationRequest(false, "Changed vote"), actor);
+
+        var updated = hazardService.getHazardById(Long.valueOf(created.id()));
+        assertEquals(1, updated.confirmationCount());
+        assertEquals(0, updated.rejectionCount());
     }
 
     private User saveStaff(String email, UserRole role) {

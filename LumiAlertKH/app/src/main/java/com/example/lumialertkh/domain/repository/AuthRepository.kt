@@ -29,4 +29,9 @@ interface AuthRepository {
     suspend fun hasValidSession(): Boolean
 
     suspend fun logout()
+
+    suspend fun sendEmailOtp(email: String): Result<Unit>
+    suspend fun verifyEmailOtp(email: String, code: String): Result<Unit>
+    suspend fun sendEmailVerificationLink(): Result<Unit>
+    suspend fun reloadEmailVerification(): Result<Boolean>
 }

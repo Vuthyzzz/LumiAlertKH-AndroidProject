@@ -1,12 +1,14 @@
 package com.example.lumiBackendApi.service;
 
 import com.example.lumiBackendApi.dto.AuthResponse;
+import com.example.lumiBackendApi.dto.ProfileUpdateRequest;
 import com.example.lumiBackendApi.entity.User;
 import com.example.lumiBackendApi.entity.UserRole;
 import com.example.lumiBackendApi.exception.ResourceNotFoundException;
 import com.example.lumiBackendApi.repository.UserRepository;
 import com.example.lumiBackendApi.security.FirebaseTokenVerifier;
 import com.example.lumiBackendApi.security.VerifiedToken;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,20 +18,23 @@ public class AuthService {
 
     private final FirebaseTokenVerifier tokenVerifier;
     private final UserRepository userRepository;
+    private final String bootstrapAdminEmail;
 
     public AuthService(
             FirebaseTokenVerifier tokenVerifier,
-            UserRepository userRepository
+            UserRepository userRepository,
+            @Value("${app.bootstrap-admin-email:}") String bootstrapAdminEmail
     ) {
         this.tokenVerifier = tokenVerifier;
         this.userRepository = userRepository;
+        this.bootstrapAdminEmail = bootstrapAdminEmail;
     }
 
     /**
      * Verifies the Firebase ID token and returns (or creates) the database profile.
      *
-     * Bootstrap rule: if the database has no ADMIN yet, the first account that
-     * signs in becomes ADMIN. After that, only an admin can promote other users.
+     * An explicitly configured, Firebase-verified email may be bootstrapped as
+     * ADMIN. No account receives elevated privileges just by registering first.
      */
     public AuthResponse login(String idToken, String phoneNumber) {
         VerifiedToken token = tokenVerifier.verify(idToken);
@@ -41,8 +46,6 @@ public class AuthService {
         User user = userRepository.findByFirebaseUid(token.uid())
                 .or(() -> userRepository.findByEmailIgnoreCase(token.email()))
                 .orElseGet(User::new);
-
-        boolean newUser = user.getId() == null;
 
         user.setFirebaseUid(token.uid());
         user.setEmail(token.email());
@@ -66,7 +69,8 @@ public class AuthService {
             user.setPhoneNumber(phoneNumber.trim());
         }
 
-        if (newUser && userRepository.countByRole(UserRole.ADMIN) == 0) {
+        if (!bootstrapAdminEmail.isBlank()
+                && token.email().equalsIgnoreCase(bootstrapAdminEmail.trim())) {
             user.setRole(UserRole.ADMIN);
         }
 
@@ -78,6 +82,14 @@ public class AuthService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
         return toAuthResponse(user);
+    }
+
+    public AuthResponse updateProfile(Long userId, ProfileUpdateRequest request) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+        user.setName(request.name().trim());
+        user.setPhoneNumber(request.phoneNumber() == null ? null : request.phoneNumber().trim());
+        return toAuthResponse(userRepository.save(user));
     }
 
     public static AuthResponse toAuthResponse(User user) {

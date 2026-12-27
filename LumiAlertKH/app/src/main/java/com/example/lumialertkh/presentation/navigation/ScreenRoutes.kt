@@ -31,4 +31,11 @@ sealed class Screen(val route: String) {
     object EmergencyHotlines : Screen("emergency_hotlines")
     object ModeratorDashboard : Screen("moderator_dashboard")
     object AdminDashboard : Screen("admin_dashboard")
+    object Verification : Screen("verification_account/{email}/{phone}") {
+        fun createRoute(email: String, phone: String): String {
+            val encodedEmail = java.net.URLEncoder.encode(email, "UTF-8")
+            val encodedPhone = java.net.URLEncoder.encode(phone, "UTF-8")
+            return "verification_account/$encodedEmail/$encodedPhone"
+        }
+    }
 }

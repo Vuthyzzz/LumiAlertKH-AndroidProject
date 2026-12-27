@@ -4,10 +4,19 @@ plugins {
     id("com.google.gms.google-services")
 }
 
-val apiBaseUrl = providers.gradleProperty("API_BASE_URL")
+val configuredApiBaseUrl = providers.gradleProperty("API_BASE_URL")
     .orElse(providers.environmentVariable("API_BASE_URL"))
-    .getOrElse("http://10.0.2.2:8080/")
+val debugApiBaseUrl = configuredApiBaseUrl.getOrElse("http://10.0.2.2:8080/")
     .trimEnd('/') + "/"
+val releaseApiBaseUrl = configuredApiBaseUrl.getOrElse("")
+    .trimEnd('/') + "/"
+
+if (gradle.startParameter.taskNames.any { it.contains("release", ignoreCase = true) }
+    && !releaseApiBaseUrl.startsWith("https://", ignoreCase = true)) {
+    throw GradleException(
+        "Release builds require an HTTPS API_BASE_URL (set -PAPI_BASE_URL or the API_BASE_URL environment variable)."
+    )
+}
 
 android {
     namespace = "com.example.lumialertkh"
@@ -22,12 +31,14 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // Override with -PAPI_BASE_URL or the API_BASE_URL environment variable for a device/server URL.
-        buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
     }
 
     buildTypes {
+        debug {
+            buildConfigField("String", "API_BASE_URL", "\"$debugApiBaseUrl\"")
+        }
         release {
+            buildConfigField("String", "API_BASE_URL", "\"$releaseApiBaseUrl\"")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -44,6 +55,7 @@ android {
         buildConfig = true
     }
 }
+
 
 dependencies {
     implementation(platform(libs.androidx.compose.bom))

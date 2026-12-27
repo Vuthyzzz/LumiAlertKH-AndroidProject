@@ -41,7 +41,8 @@ public class FirebaseAuthFilter extends OncePerRequestFilter {
         if (!path.startsWith("/api/")) {
             return true;
         }
-        return path.equals("/api/auth/login");
+        return path.equals("/api/auth/login")
+                || path.startsWith("/api/otp/email/");
     }
 
     @Override

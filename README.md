@@ -23,8 +23,9 @@ LumiBackendAPI/              Spring Boot project (build with ./gradlew)
 
 1. Start PostgreSQL and create the `lumialert_db` database.
 2. Copy `LumiBackendAPI/src/main/resources/application-example.properties` to
-   `application.properties` in the same folder. Set `POSTGRES_PASSWORD` in the shell
-   before starting the backend (and `POSTGRES_DB` / `POSTGRES_USER` if you changed the defaults).
+   `application.properties` in the same folder. Set `POSTGRES_PASSWORD` and
+   `APP_BOOTSTRAP_ADMIN_EMAIL` in the shell (the latter must be the intended admin's verified
+   Firebase email), plus `POSTGRES_DB` / `POSTGRES_USER` if you changed the defaults.
    `application.properties` is git-ignored — never commit credentials.
 3. Start it:
 
@@ -38,7 +39,8 @@ returns 401; this confirms the server is reachable, but is not an authenticated 
 
 ## Run with Docker Compose
 
-Install Docker Desktop, copy `.env.example` to `.env`, and set a strong `POSTGRES_PASSWORD`.
+Install Docker Desktop, copy `.env.example` to `.env`, set a strong `POSTGRES_PASSWORD`, and set
+`INITIAL_ADMIN_EMAIL` to the email of the Firebase account that should become the initial admin.
 Then start PostgreSQL and the backend from the repository root:
 
 ```bash
@@ -76,10 +78,11 @@ cd LumiAlertKH
 APK: `LumiAlertKH/app/build/outputs/apk/debug/app-debug.apk`
 
 - Emulator: the default `API_BASE_URL` is `http://10.0.2.2:8080/`.
-- Real phone: build with `-PAPI_BASE_URL=http://<PC-LAN-IP>:8080/` (for example
+- Real phone, debug only: build with `-PAPI_BASE_URL=http://<PC-LAN-IP>:8080/` (for example
   `-PAPI_BASE_URL=http://192.168.1.10:8080/`), keep the phone on the same Wi-Fi, and allow
   port 8080 through Windows Firewall. The same value can be supplied through the `API_BASE_URL`
-  environment variable. Use HTTPS for a deployed backend.
+  environment variable. Debug builds allow cleartext for local development; release builds require
+  HTTPS and should be built with `-PAPI_BASE_URL=https://<your-api-host>/`.
 
 ### End-to-end workflow
 
@@ -99,7 +102,7 @@ APK: `LumiAlertKH/app/build/outputs/apk/debug/app-debug.apk`
    friend with unread messages; opening that conversation clears its count. Notification inbox and unread-count requests use `/api/notifications`; the app
    registers its FCM device token after sign-in and unregisters it at logout.
 6. To clear only the signed-in user’s app data, use Profile → Clear my data and confirm. Friend
-   links, chats, likes, comments, notifications, push tokens, and saved places are removed; the
+    links, chats, likes, comments, community votes, notifications, push tokens, and saved places are removed; the
    account is kept and shared hazard reports remain but are anonymized.
 7. To test staff workflows, promote a test account from an initial admin account in the app.
    The backend enforces roles on user management and report status changes.
@@ -108,7 +111,9 @@ APK: `LumiAlertKH/app/build/outputs/apk/debug/app-debug.apk`
 
 Sign-in is done with Firebase (email/password or Google). The app sends the Firebase ID token to
 `POST /api/auth/login`; Spring verifies it and returns the profile. **Roles live only in
-PostgreSQL** (`USER`, `MODERATOR`, `ADMIN`); the first user to log in is bootstrapped as `ADMIN`.
+PostgreSQL** (`USER`, `MODERATOR`, `ADMIN`). Only the email explicitly configured in
+`INITIAL_ADMIN_EMAIL` (Docker) or `APP_BOOTSTRAP_ADMIN_EMAIL` (direct run) is bootstrapped as
+`ADMIN`; unset it after initial setup. No first-registrant promotion occurs.
 The server returns 401 for a missing/invalid token and 403 for an insufficient role.
 
 ## Documentation

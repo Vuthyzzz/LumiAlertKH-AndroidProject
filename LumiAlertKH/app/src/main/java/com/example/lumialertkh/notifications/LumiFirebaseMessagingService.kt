@@ -53,6 +53,7 @@ class LumiFirebaseMessagingService : FirebaseMessagingService() {
             message.data["notificationId"]?.hashCode() ?: 0,
             Intent(this, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                message.data["reportId"]?.let { putExtra("reportId", it) }
             },
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )

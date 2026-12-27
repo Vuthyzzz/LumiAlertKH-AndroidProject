@@ -9,12 +9,14 @@ import com.example.lumiBackendApi.entity.HazardReview;
 import com.example.lumiBackendApi.entity.HazardReviewAction;
 import com.example.lumiBackendApi.entity.HazardReport;
 import com.example.lumiBackendApi.entity.ReportStatus;
+import com.example.lumiBackendApi.entity.HazardVerification;
 import com.example.lumiBackendApi.entity.User;
 import com.example.lumiBackendApi.entity.UserRole;
 import com.example.lumiBackendApi.exception.ForbiddenException;
 import com.example.lumiBackendApi.exception.ResourceNotFoundException;
 import com.example.lumiBackendApi.repository.HazardReviewRepository;
 import com.example.lumiBackendApi.repository.HazardReportRepository;
+import com.example.lumiBackendApi.repository.HazardVerificationRepository;
 import com.example.lumiBackendApi.repository.UserRepository;
 import com.example.lumiBackendApi.security.AuthUser;
 import org.springframework.stereotype.Service;
@@ -35,15 +37,18 @@ public class HazardService {
 
     private final HazardReportRepository hazardReportRepository;
     private final HazardReviewRepository hazardReviewRepository;
+    private final HazardVerificationRepository hazardVerificationRepository;
     private final UserRepository userRepository;
     private final NotificationService notificationService;
 
     public HazardService(HazardReportRepository hazardReportRepository,
                          HazardReviewRepository hazardReviewRepository,
+                         HazardVerificationRepository hazardVerificationRepository,
                          UserRepository userRepository,
                          NotificationService notificationService) {
         this.hazardReportRepository = hazardReportRepository;
         this.hazardReviewRepository = hazardReviewRepository;
+        this.hazardVerificationRepository = hazardVerificationRepository;
         this.userRepository = userRepository;
         this.notificationService = notificationService;
     }
@@ -62,8 +67,10 @@ public class HazardService {
         return convertToResponse(findReport(id));
     }
 
-    public HazardResponse createHazard(HazardRequest request) {
+    public HazardResponse createHazard(HazardRequest request, AuthUser actor) {
         Instant now = Instant.now();
+        User reporter = userRepository.findById(actor.id())
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
         HazardReport report = new HazardReport();
         report.setTitle(request.title());
@@ -74,12 +81,8 @@ public class HazardService {
         report.setLongitude(request.longitude());
         report.setAddress(request.address());
         report.setImageUrls(request.imageUrls());
-        report.setReporterId(request.reporterId());
-        report.setReporterName(
-                request.reporterName() == null || request.reporterName().isBlank()
-                        ? "Anonymous Reporter"
-                        : request.reporterName()
-        );
+        report.setReporterId(String.valueOf(reporter.getId()));
+        report.setReporterName(reporter.getName());
         report.setStatus(ReportStatus.SUBMITTED);
         report.setCreatedAt(now);
         report.setUpdatedAt(now);
@@ -94,15 +97,26 @@ public class HazardService {
         return convertToResponse(saved);
     }
 
-    public HazardResponse submitVerification(Long id, VerificationRequest request) {
+    public HazardResponse submitVerification(Long id, VerificationRequest request, AuthUser actor) {
         HazardReport report = findReport(id);
         if (report.getStatus() == ReportStatus.SUBMITTED || report.getStatus() == ReportStatus.UNDER_REVIEW) {
-            if (Boolean.TRUE.equals(request.stillPresent())) {
-            report.setConfirmationCount(report.getConfirmationCount() + 1);
-            } else {
-                report.setRejectionCount(report.getRejectionCount() + 1);
+            if (!hazardVerificationRepository.existsByReport_IdAndUser_Id(id, actor.id())) {
+                User voter = userRepository.findById(actor.id())
+                        .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+                HazardVerification verification = new HazardVerification();
+                verification.setReport(report);
+                verification.setUser(voter);
+                verification.setStillPresent(request.stillPresent());
+                verification.setComment(request.comment());
+                verification.setCreatedAt(Instant.now());
+                hazardVerificationRepository.save(verification);
+                if (request.stillPresent()) {
+                    report.setConfirmationCount(report.getConfirmationCount() + 1);
+                } else {
+                    report.setRejectionCount(report.getRejectionCount() + 1);
+                }
+                report.setUpdatedAt(Instant.now());
             }
-            report.setUpdatedAt(Instant.now());
         }
         return convertToResponse(hazardReportRepository.save(report));
     }

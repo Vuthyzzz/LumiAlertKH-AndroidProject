@@ -30,11 +30,6 @@ public record HazardRequest(
         @NotBlank(message = "Address is required")
         String address,
 
-        List<String> imageUrls,
-
-        @NotBlank(message = "Reporter id is required")
-        String reporterId,
-
-        String reporterName
+        List<String> imageUrls
 ) {
 }

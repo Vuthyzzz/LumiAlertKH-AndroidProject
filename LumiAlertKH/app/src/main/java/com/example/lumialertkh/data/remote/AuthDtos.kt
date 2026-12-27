@@ -5,6 +5,11 @@ data class LoginRequest(
     val phoneNumber: String? = null
 )
 
+data class ProfileUpdateRequest(
+    val name: String,
+    val phoneNumber: String
+)
+
 data class AuthProfileDto(
     val id: String? = null,
     val name: String? = null,
@@ -26,3 +31,7 @@ data class AdminUserDto(
 data class RoleUpdateRequest(
     val role: String
 )
+
+data class EmailOtpSendRequest(val email: String)
+data class EmailOtpVerifyRequest(val email: String, val code: String)
+data class EmailOtpResponse(val verified: Boolean? = null, val message: String? = null)

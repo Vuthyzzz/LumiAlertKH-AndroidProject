@@ -2,6 +2,7 @@ package com.example.lumiBackendApi.controller;
 
 import com.example.lumiBackendApi.dto.AuthLoginRequest;
 import com.example.lumiBackendApi.dto.AuthResponse;
+import com.example.lumiBackendApi.dto.ProfileUpdateRequest;
 import com.example.lumiBackendApi.security.AuthUser;
 import com.example.lumiBackendApi.security.Authorization;
 import com.example.lumiBackendApi.service.AuthService;
@@ -10,6 +11,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -39,5 +41,13 @@ public class AuthController {
     public ResponseEntity<AuthResponse> me(HttpServletRequest request) {
         AuthUser authUser = Authorization.require(request);
         return ResponseEntity.ok(authService.profile(authUser.id()));
+    }
+
+    @PutMapping("/me")
+    public ResponseEntity<AuthResponse> updateMe(
+            HttpServletRequest request,
+            @Valid @RequestBody ProfileUpdateRequest body) {
+        AuthUser authUser = Authorization.require(request);
+        return ResponseEntity.ok(authService.updateProfile(authUser.id(), body));
     }
 }

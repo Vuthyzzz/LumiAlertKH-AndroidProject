@@ -67,12 +67,12 @@ fun WelcomeScreen(navController: NavController) {
             .padding(horizontal = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Spacer(Modifier.height(20.dp))
-        Image(
-            painter = painterResource(R.drawable.logo),
-            contentDescription = stringResource(R.string.app_name),
-            modifier = Modifier.size(82.dp).clip(CircleShape)
-        )
+        Spacer(Modifier.height(100.dp))
+//        Image(
+//            painter = painterResource(R.drawable.logo),
+//            contentDescription = stringResource(R.string.app_name),
+//            modifier = Modifier.size(82.dp).clip(CircleShape)
+//        )
         Spacer(Modifier.height(4.dp))
         Text(
             text = buildAnnotatedString {

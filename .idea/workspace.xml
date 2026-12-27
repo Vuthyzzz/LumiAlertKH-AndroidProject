@@ -8,31 +8,37 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3a2c5c5e-a31c-4a74-a59f-89b973caedee" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/.env.example" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/mock/MockHazardRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/mock/MockHazardRepository.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/model/Models.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/model/Models.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/AndroidManifest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/AndroidManifest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/auth/FirebaseAuthRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/auth/FirebaseAuthRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/mock/MockAuthRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/mock/MockAuthRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/remote/AuthApiService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/remote/AuthApiService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/remote/AuthDtos.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/remote/AuthDtos.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/remote/BackendHazardRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/remote/BackendHazardRepository.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/remote/HazardApiService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/remote/HazardApiService.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/remote/HazardDtos.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/data/remote/HazardDtos.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/domain/repository/HazardRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/domain/repository/HazardRepository.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/activity/ActivityScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/activity/ActivityScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/admin/AdminDashboardScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/admin/AdminDashboardScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/hazard/HazardDetailsScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/hazard/HazardDetailsScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/domain/repository/AuthRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/domain/repository/AuthRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/notifications/LumiFirebaseMessagingService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/notifications/LumiFirebaseMessagingService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/navigation/NavGraph.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/navigation/NavGraph.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/navigation/ScreenRoutes.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/navigation/ScreenRoutes.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/auth/LoginScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/auth/LoginScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/auth/RegisterScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/auth/RegisterScreen.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/home/HomeScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/home/HomeScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/moderator/ModeratorDashboardScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/moderator/ModeratorDashboardScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/report/ReportScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/report/ReportScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/res/values-km/strings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/res/values-km/strings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/res/values/strings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/res/values/strings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/config/DataSeeder.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/welcome/WelcomeScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/app/src/main/java/com/example/lumialertkh/presentation/screens/welcome/WelcomeScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiAlertKH/gradle/libs.versions.toml" beforeDir="false" afterPath="$PROJECT_DIR$/LumiAlertKH/gradle/libs.versions.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/controller/AuthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/controller/AuthController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/controller/HazardController.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/controller/HazardController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/controller/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/controller/UserController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/repository/DeviceTokenRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/repository/DeviceTokenRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/repository/HazardReportRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/repository/HazardReportRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/repository/NotificationRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/repository/NotificationRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/repository/UserRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/repository/UserRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/dto/HazardRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/dto/HazardRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/dto/VerificationRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/dto/VerificationRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/exception/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/exception/GlobalExceptionHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/security/FirebaseAuthFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/security/FirebaseAuthFilter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/service/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/service/AuthService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/service/HazardService.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/service/HazardService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/service/NotificationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/service/NotificationService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/service/UserDataService.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/java/com/example/lumiBackendApi/service/UserDataService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/main/resources/application-example.properties" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/main/resources/application-example.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LumiBackendAPI/src/test/java/com/example/lumiBackendApi/HazardReviewWorkflowTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/LumiBackendAPI/src/test/java/com/example/lumiBackendApi/HazardReviewWorkflowTests.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
     </list>
@@ -116,14 +122,17 @@
   <component name="ProjectSessionTemplates">
     <option name="panelTemplate">
       <template>
+        <option name="fusionEnabled" value="true" />
+        <option name="fusionTierId" value="balance" />
         <option name="modeId" value="Ask" />
         <option name="model">
           <model>
             <option name="modelType" value="builtin_id" />
-            <option name="modelValue" value="auto" />
+            <option name="modelValue" value="fusion" />
           </model>
         </option>
-        <option name="targetType" value="LOCAL" />
+        <option name="targetType" value="BACKGROUND" />
+        <option name="worktreeMode" value="WORKSPACE" />
       </template>
     </option>
     <option name="version" value="1" />
