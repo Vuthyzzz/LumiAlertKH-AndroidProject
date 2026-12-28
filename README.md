@@ -21,6 +21,17 @@ LumiBackendAPI/              Spring Boot project (build with ./gradlew)
 
 ## Run the backend
 
+For an in-memory local database (no PostgreSQL password required), activate the `local` profile.
+In IntelliJ, set **Active profiles** to `local` in the run configuration. From the command line:
+
+```bash
+cd LumiBackendAPI
+./gradlew bootRun --args='--spring.profiles.active=local'
+```
+
+The local H2 database is temporary and is cleared when the backend stops; use PostgreSQL for
+persistent local data and production.
+
 1. Start PostgreSQL and create the `lumialert_db` database.
 2. Copy `LumiBackendAPI/src/main/resources/application-example.properties` to
    `application.properties` in the same folder. Set `POSTGRES_PASSWORD` and

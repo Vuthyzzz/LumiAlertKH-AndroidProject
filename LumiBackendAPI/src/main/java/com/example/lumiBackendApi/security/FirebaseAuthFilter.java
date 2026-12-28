@@ -60,11 +60,12 @@ public class FirebaseAuthFilter extends OncePerRequestFilter {
 
         String idToken = header.substring("Bearer ".length()).trim();
 
+        AuthUser authUser;
         try {
             VerifiedToken token = tokenVerifier.verify(idToken);
 
             Optional<User> user = userRepository.findByFirebaseUid(token.uid());
-            if (user.isEmpty() && token.hasEmail()) {
+            if (user.isEmpty() && token.emailVerified() && token.hasEmail()) {
                 user = userRepository.findByEmailIgnoreCase(token.email());
             }
 
@@ -74,17 +75,14 @@ public class FirebaseAuthFilter extends OncePerRequestFilter {
             }
 
             User signedIn = user.get();
-            request.setAttribute(
-                    Authorization.AUTH_USER_ATTRIBUTE,
-                    new AuthUser(signedIn.getId(), token.uid(), signedIn.getRole())
-            );
-
-            filterChain.doFilter(request, response);
+            authUser = new AuthUser(signedIn.getId(), token.uid(), signedIn.getRole());
         } catch (UnauthorizedException exception) {
             writeUnauthorized(response, exception.getMessage());
-        } catch (Exception exception) {
-            writeUnauthorized(response, "Invalid or expired token");
+            return;
         }
+
+        request.setAttribute(Authorization.AUTH_USER_ATTRIBUTE, authUser);
+        filterChain.doFilter(request, response);
     }
 
     private void writeUnauthorized(HttpServletResponse response, String message) throws IOException {

@@ -5,12 +5,15 @@ import com.example.lumiBackendApi.dto.ProfileUpdateRequest;
 import com.example.lumiBackendApi.entity.User;
 import com.example.lumiBackendApi.entity.UserRole;
 import com.example.lumiBackendApi.exception.ResourceNotFoundException;
+import com.example.lumiBackendApi.exception.UnauthorizedException;
 import com.example.lumiBackendApi.repository.UserRepository;
 import com.example.lumiBackendApi.security.FirebaseTokenVerifier;
 import com.example.lumiBackendApi.security.VerifiedToken;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Optional;
 
 @Service
 @Transactional
@@ -43,9 +46,17 @@ public class AuthService {
             throw new IllegalArgumentException("This account has no email address");
         }
 
-        User user = userRepository.findByFirebaseUid(token.uid())
-                .or(() -> userRepository.findByEmailIgnoreCase(token.email()))
-                .orElseGet(User::new);
+        Optional<User> userByUid = userRepository.findByFirebaseUid(token.uid());
+        User user;
+        if (userByUid.isPresent()) {
+            user = userByUid.get();
+        } else {
+            Optional<User> userByEmail = userRepository.findByEmailIgnoreCase(token.email());
+            if (userByEmail.isPresent() && !token.emailVerified()) {
+                throw new UnauthorizedException("Verify your email before linking this account");
+            }
+            user = userByEmail.orElseGet(User::new);
+        }
 
         user.setFirebaseUid(token.uid());
         user.setEmail(token.email());
@@ -69,7 +80,8 @@ public class AuthService {
             user.setPhoneNumber(phoneNumber.trim());
         }
 
-        if (!bootstrapAdminEmail.isBlank()
+        if (token.emailVerified()
+                && !bootstrapAdminEmail.isBlank()
                 && token.email().equalsIgnoreCase(bootstrapAdminEmail.trim())) {
             user.setRole(UserRole.ADMIN);
         }

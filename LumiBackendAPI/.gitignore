@@ -8,6 +8,8 @@ build/
 ### Local secrets (DB password) - keep out of git ###
 src/main/resources/application.properties
 src/main/resources/application-local.properties
+# This profile contains only non-secret in-memory H2 settings.
+!src/main/resources/application-local.properties
 *.jks
 *.keystore
 

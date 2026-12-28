@@ -6,6 +6,7 @@ package com.example.lumiBackendApi.security;
 public record VerifiedToken(
         String uid,
         String email,
+        boolean emailVerified,
         String name,
         String picture,
         String phoneNumber

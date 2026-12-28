@@ -76,6 +76,7 @@ public class FirebaseTokenVerifier {
             return new VerifiedToken(
                     claims.getSubject(),
                     stringClaim(claims, "email"),
+                    Boolean.TRUE.equals(claims.getClaim("email_verified")),
                     stringClaim(claims, "name"),
                     stringClaim(claims, "picture"),
                     stringClaim(claims, "phone_number")
@@ -96,7 +97,6 @@ public class FirebaseTokenVerifier {
         if (claims.getAudience() == null || !claims.getAudience().contains(projectId)) {
             throw new UnauthorizedException("Token audience does not match this project");
         }
-
         Date expiration = claims.getExpirationTime();
         if (expiration == null || expiration.toInstant().isBefore(Instant.now())) {
             throw new UnauthorizedException("Token has expired");
