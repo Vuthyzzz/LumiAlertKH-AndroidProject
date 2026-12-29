@@ -297,11 +297,11 @@ fun LoginScreen(
             .background(Color(0xFFF8FAFC))
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .imePadding()
-                .verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally
+//            modifier = Modifier
+//                .fillMaxSize()
+//                .imePadding()
+//                .verticalScroll(rememberScrollState()),
+//            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             // Top Hero Header
             AuthHeader(
@@ -793,27 +793,11 @@ fun AuthHeader(
             modifier = Modifier.fillMaxWidth()
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+//                modifier = Modifier.fillMaxWidth(),
+//                horizontalArrangement = Arrangement.SpaceBetween,
+//                verticalAlignment = Alignment.CenterVertically
             ) {
-//                if (onBack != null) {
-//                    IconButton(
-//                        onClick = onBack,
-//                        modifier = Modifier
-//                            .size(40.dp)
-//                            .clip(CircleShape)
-//                            .background(Color.White.copy(alpha = 0.18f))
-//                    ) {
-//                        Icon(
-//                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-//                            contentDescription = stringResource(R.string.go_back),
-//                            tint = Color.White
-//                        )
-//                    }
-//                } else {
-//                    Spacer(modifier = Modifier.size(40.dp))
-//                }
+
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(20.dp))
@@ -821,25 +805,7 @@ fun AuthHeader(
                         .clickable { onLanguageClick() }
                         .padding(horizontal = 10.dp, vertical = 5.dp)
                 ) {
-//                    Row(
-//                        verticalAlignment = Alignment.CenterVertically,
-//                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-//                    )
-//                    {
-//                        Text(text = "🇰🇭", fontSize = 14.sp)
-//                        Text(
-//                            text = selectedLanguage,
-//                            fontSize = 13.sp,
-//                            fontWeight = FontWeight.Bold,
-//                            color = DarkBlue
-//                        )
-//                        Icon(
-//                            imageVector = Icons.Default.KeyboardArrowDown,
-//                            contentDescription = "Select Language",
-//                            tint = DarkBlue,
-//                            modifier = Modifier.size(16.dp)
-//                        )
-//                    }
+
                 }
             }
 
@@ -848,7 +814,7 @@ fun AuthHeader(
             // Shield Logo Badge
             Box(
                 modifier = Modifier
-                    .size(90.dp)
+                    .size(30.dp)
                     .clip(CircleShape)
                     //.background(Color.White.copy(alpha = 0.15f))
                     .padding(4.dp),
@@ -982,58 +948,13 @@ fun AuthRegisterPromoCard(
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFEFF6FF)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+        //shape = RoundedCornerShape(16.dp),
+        //colors = CardDefaults.cardColors(containerColor = Color(0xFFEFF6FF)),
+        //elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column(
-            modifier = Modifier.padding(16.dp)
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(36.dp)
-                            .clip(CircleShape)
-                            .background(Color(0xFF10B981).copy(alpha = 0.15f)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.VerifiedUser,
-                            contentDescription = null,
-                            tint = Color(0xFF10B981),
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-
-                    Column {
-                        Text(
-                            text = stringResource(R.string.new_to_lumialert),
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = DarkBlue
-                        )
-                        Text(
-                            text = stringResource(R.string.create_account_started),
-                            fontSize = 12.sp,
-                            color = TextSecondary
-                        )
-                    }
-                }
-
-                Icon(
-                    imageVector = Icons.Default.ChevronRight,
-                    contentDescription = null,
-                    tint = TextSecondary,
-                    modifier = Modifier.size(20.dp)
-                )
+            //modifier = Modifier.padding(16.dp)
+        ) {}
             }
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -1055,115 +976,7 @@ fun AuthRegisterPromoCard(
                 )
             }
         }
-    }
-}
 
-//@Composable
-//fun AuthFooterActionBar(
-//    onSecurityClick: () -> Unit = {},
-//    onFaqClick: () -> Unit = {},
-//    onContactClick: () -> Unit = {},
-//    onInfoClick: () -> Unit = {},
-//    modifier: Modifier = Modifier
-//) {
-//    Card(
-//        modifier = modifier.fillMaxWidth(),
-//        shape = RoundedCornerShape(16.dp),
-//        colors = CardDefaults.cardColors(containerColor = Color(0xFFF8FAFC)),
-//        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
-//    ) {
-//        Row(
-//            modifier = Modifier
-//                .fillMaxWidth()
-//                .padding(vertical = 12.dp, horizontal = 4.dp),
-//            horizontalArrangement = Arrangement.SpaceEvenly,
-//            verticalAlignment = Alignment.CenterVertically
-//        )
-////        {
-//            FooterItem(
-//                icon = Icons.Default.Verified,
-//                label = stringResource(R.string.security_tips),
-//                onClick = onSecurityClick,
-//                modifier = Modifier.weight(1f)
-//            )
-//            HorizontalDivider(
-//                modifier = Modifier
-//                    .height(24.dp)
-//                    .width(1.dp),
-//                color = Color(0xFFE2E8F0)
-//            )
-//            FooterItem(
-//                icon = Icons.Default.Help,
-//                label = stringResource(R.string.help_faq),
-//                onClick = onFaqClick,
-//                modifier = Modifier.weight(1f)
-//            )
-//            HorizontalDivider(
-//                modifier = Modifier
-//                    .height(24.dp)
-//                    .width(1.dp),
-//                color = Color(0xFFE2E8F0)
-//            )
-//            FooterItem(
-//                icon = Icons.Default.HeadsetMic,
-//                label = stringResource(R.string.contact_us),
-//                onClick = onContactClick,
-//                modifier = Modifier.weight(1f)
-//            )
-//            HorizontalDivider(
-//                modifier = Modifier
-//                    .height(24.dp)
-//                    .width(1.dp),
-//                color = Color(0xFFE2E8F0)
-//            )
-//            FooterItem(
-//                icon = Icons.Default.Language,
-//                label = stringResource(R.string.app_info),
-//                onClick = onInfoClick,
-//                modifier = Modifier.weight(1f)
-//            )
-//        }
-//    }
-//}
-//
-//@Composable
-//private fun FooterItem(
-//    icon: ImageVector,
-//    label: String,
-//    onClick: () -> Unit,
-//    modifier: Modifier = Modifier
-//) {
-//    Column(
-//        modifier = modifier
-//            .clip(RoundedCornerShape(8.dp))
-//            .clickable { onClick() }
-//            .padding(vertical = 4.dp),
-//        horizontalAlignment = Alignment.CenterHorizontally,
-//        verticalArrangement = Arrangement.Center
-//    ) {
-//        Box(
-//            modifier = Modifier
-//                .size(32.dp)
-//                .clip(CircleShape)
-//                .background(PrimaryBlue.copy(alpha = 0.1f)),
-//            contentAlignment = Alignment.Center
-//        ) {
-//            Icon(
-//                imageVector = icon,
-//                contentDescription = label,
-//                tint = PrimaryBlue,
-//                modifier = Modifier.size(16.dp)
-//            )
-//        }
-//        Spacer(modifier = Modifier.height(4.dp))
-//        Text(
-//            text = label,
-//            fontSize = 10.sp,
-//            fontWeight = FontWeight.Medium,
-//            color = TextSecondary
-//        )
-//    }
-//}
 
 @Preview(showBackground = true)
 @Composable

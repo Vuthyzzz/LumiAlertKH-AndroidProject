@@ -341,21 +341,31 @@ fun HomeScreen(
                     contentDescription = null,
                     modifier = Modifier.matchParentSize(),
                     contentScale = ContentScale.Crop,
-                    alignment = Alignment.TopCenter
+                    alignment = Alignment.TopCenter,
+
+
                 )
+
                 Box(
                     modifier = Modifier
                         .matchParentSize()
                         .background(DarkBlue.copy(alpha = 0.42f))
+
+
                 )
+
             TopAppBar(
                 title = {
                     Row(
                         verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Box(modifier = Modifier.size(44.dp)) {
+                    ) { Box(
+                            modifier = Modifier.size(44.dp)
+
+
+                        ) {
                             Box(
                                 modifier = Modifier
+
                                     .size(44.dp)
                                     .clip(CircleShape)
                                     .background(Color.Transparent),
@@ -366,7 +376,9 @@ fun HomeScreen(
                                     AsyncImage(
                                         model = profileImage,
                                         contentDescription = currentUser?.fullName ?: travelerText,
-                                        modifier = Modifier.fillMaxSize().clip(CircleShape),
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .clip(CircleShape),
                                         contentScale = ContentScale.Crop
                                     )
                                 } else {
@@ -548,7 +560,11 @@ fun HomeScreen(
                             .height(180.dp)
                             .background(
                                 Brush.linearGradient(
-                                    colors = listOf(Color(0xFFE0F2FE), Color(0xFFDCFCE7), Color(0xFFFEE2E2))
+                                    colors = listOf(
+                                        Color(0xFFE0F2FE),
+                                        Color(0xFFDCFCE7),
+                                        Color(0xFFFEE2E2)
+                                    )
                                 )
                             )
                     ) {
@@ -573,22 +589,30 @@ fun HomeScreen(
                         MapPinIcon(
                             icon = Icons.Default.Warning,
                             color = Color(0xFFEF4444),
-                            modifier = Modifier.align(Alignment.TopStart).padding(start = 50.dp, top = 40.dp)
+                            modifier = Modifier
+                                .align(Alignment.TopStart)
+                                .padding(start = 50.dp, top = 40.dp)
                         )
                         MapPinIcon(
                             icon = Icons.Default.Warning,
                             color = WarningOrange,
-                            modifier = Modifier.align(Alignment.TopEnd).padding(end = 60.dp, top = 30.dp)
+                            modifier = Modifier
+                                .align(Alignment.TopEnd)
+                                .padding(end = 60.dp, top = 30.dp)
                         )
                         MapPinIcon(
                             icon = Icons.Default.CheckCircle,
                             color = Color(0xFF10B981),
-                            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 70.dp, bottom = 40.dp)
+                            modifier = Modifier
+                                .align(Alignment.BottomEnd)
+                                .padding(end = 70.dp, bottom = 40.dp)
                         )
                         MapPinIcon(
                             icon = Icons.Default.Warning,
                             color = Color(0xFFEF4444),
-                            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 30.dp)
+                            modifier = Modifier
+                                .align(Alignment.BottomCenter)
+                                .padding(bottom = 30.dp)
                         )
 
                         // Top-Left Dropdown Pill: [Pin] Phnom Penh ∨
