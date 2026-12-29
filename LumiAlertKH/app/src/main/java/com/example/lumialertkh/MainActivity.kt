@@ -1,6 +1,7 @@
 package com.example.lumialertkh
 
 import android.content.Context
+import android.content.Intent
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
@@ -22,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.rememberNavController
 import com.example.lumialertkh.data.auth.FirebaseAuthRepository
+import com.example.lumialertkh.data.auth.FacebookSignInConfig
 import com.example.lumialertkh.data.remote.BackendHazardRepository
 import com.example.lumialertkh.core.settings.AppLanguage
 import com.example.lumialertkh.notifications.LumiNotificationChannels
@@ -108,5 +110,15 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         pendingNotificationReportId.value = intent.getStringExtra("reportId")
+    }
+
+    @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (FacebookSignInConfig.isConfigured()) {
+            runCatching {
+                FacebookSignInConfig.callbackManager.onActivityResult(requestCode, resultCode, data)
+            }
+        }
     }
 }

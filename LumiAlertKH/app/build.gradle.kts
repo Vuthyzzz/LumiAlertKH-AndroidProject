@@ -10,6 +10,9 @@ val debugApiBaseUrl = configuredApiBaseUrl.getOrElse("http://10.0.2.2:8080/")
     .trimEnd('/') + "/"
 val releaseApiBaseUrl = configuredApiBaseUrl.getOrElse("")
     .trimEnd('/') + "/"
+val facebookAppId = providers.gradleProperty("FACEBOOK_APP_ID")
+    .orElse(providers.environmentVariable("FACEBOOK_APP_ID"))
+    .getOrElse("0")
 
 if (gradle.startParameter.taskNames.any { it.contains("release", ignoreCase = true) }
     && !releaseApiBaseUrl.startsWith("https://", ignoreCase = true)) {
@@ -28,6 +31,8 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
+        manifestPlaceholders["facebookAppId"] = facebookAppId
+        buildConfigField("String", "FACEBOOK_APP_ID", "\"$facebookAppId\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -77,6 +82,7 @@ dependencies {
     implementation(libs.firebase.analytics)
     implementation(libs.firebase.auth)
     implementation(libs.firebase.messaging)
+    implementation(libs.facebook.login)
 
     // Google Sign-In (Credential Manager + Legacy Fallback)
     implementation(libs.androidx.credentials)

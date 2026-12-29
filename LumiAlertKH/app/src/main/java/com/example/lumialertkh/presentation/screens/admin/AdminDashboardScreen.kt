@@ -47,11 +47,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
 import com.example.lumialertkh.R
 import com.example.lumialertkh.core.network.NetworkStatus
+import com.example.lumialertkh.data.mock.MockAuthRepository
+import com.example.lumialertkh.data.mock.MockHazardRepository
 import com.example.lumialertkh.data.model.UserRole
 import com.example.lumialertkh.data.model.ReportStatus
 import com.example.lumialertkh.data.remote.AdminUserDto
@@ -66,6 +70,7 @@ import com.example.lumialertkh.presentation.navigation.Screen
 import com.example.lumialertkh.ui.theme.DangerRed
 import com.example.lumialertkh.ui.theme.DarkBlue
 import com.example.lumialertkh.ui.theme.PrimaryBlue
+import com.example.lumialertkh.ui.theme.RoadPulseKHTheme
 import com.example.lumialertkh.ui.theme.SafetyGreen
 import com.example.lumialertkh.ui.theme.TextPrimary
 import com.example.lumialertkh.ui.theme.TextSecondary
@@ -339,3 +344,16 @@ fun AdminDashboardScreen(
         }
     }
 }
+
+@Preview(showBackground = true)
+@Composable
+fun AdminDashboardScreenPreview() {
+    RoadPulseKHTheme {
+        AdminDashboardScreen(
+            navController = rememberNavController(),
+            authRepository = MockAuthRepository(),
+            hazardRepository = MockHazardRepository()
+        )
+    }
+}
+

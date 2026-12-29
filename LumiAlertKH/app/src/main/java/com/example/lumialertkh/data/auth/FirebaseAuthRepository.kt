@@ -15,6 +15,7 @@ import com.example.lumialertkh.domain.repository.AuthRepository
 import com.google.android.gms.tasks.Tasks
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
+import com.google.firebase.auth.FacebookAuthProvider
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.UserProfileChangeRequest
 import com.google.firebase.messaging.FirebaseMessaging
@@ -173,6 +174,30 @@ class FirebaseAuthRepository(context: Context) : AuthRepository {
                 val credential = GoogleAuthProvider.getCredential(idToken, null)
                 Tasks.await(auth.signInWithCredential(credential)).user
                     ?: error("Google sign-in returned no user")
+            } catch (exception: Exception) {
+                runCatching { auth.signOut() }
+                return@withContext Result.failure(exception)
+            }
+
+            try {
+                val user = exchangeForProfile(firebaseUser)
+
+                saveUserToPrefs(user)
+                _currentUser.value = user
+                registerCurrentPushToken()
+                Result.success(user)
+            } catch (exception: Exception) {
+                // Backend unreachable: keep the Firebase session for a retry.
+                Result.failure(exception)
+            }
+        }
+
+    override suspend fun signInWithFacebook(accessToken: String): Result<User> =
+        withContext(Dispatchers.IO) {
+            val firebaseUser = try {
+                val credential = FacebookAuthProvider.getCredential(accessToken)
+                Tasks.await(auth.signInWithCredential(credential)).user
+                    ?: error("Facebook sign-in returned no user")
             } catch (exception: Exception) {
                 runCatching { auth.signOut() }
                 return@withContext Result.failure(exception)

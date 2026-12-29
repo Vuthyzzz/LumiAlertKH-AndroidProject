@@ -356,6 +356,9 @@
     <string name="user_accounts_mgmt">ការគ្រប់គ្រងគណនីអ្នកប្រើប្រាស់</string>
     <string name="or_divider">ឬ</string>
     <string name="continue_with_google">បន្តជាមួយ Google</string>
+    <string name="continue_with_facebook">បន្តជាមួយ Facebook</string>
+    <string name="facebook_sign_in_failed">ការចូលដោយ Facebook បរាជ័យ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="facebook_not_configured">មិនទាន់បានកំណត់ Facebook ទេ។ សូមកំណត់ FACEBOOK_APP_ID និងបើក Facebook នៅក្នុង Firebase Authentication។</string>
     <string name="google_no_account">មិនមានគណនី Google នៅលើឧបករណ៍នេះទេ។ សូមបន្ថែមគណនីក្នុងការកំណត់។</string>
     <string name="google_sign_in_failed">ការចូលដោយ Google បរាជ័យ។ សូមព្យាយាមម្តងទៀត។</string>
     <string name="add_account">បន្ថែមគណនី</string>

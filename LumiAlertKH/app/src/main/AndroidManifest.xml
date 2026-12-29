@@ -16,6 +16,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.RoadPulseKH">
         <meta-data
+            android:name="com.facebook.sdk.ApplicationId"
+            android:value="${facebookAppId}" />
+        <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
             android:value="lumi_alerts" />
         <service

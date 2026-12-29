@@ -51,6 +51,9 @@ class MockAuthRepository(context: Context? = null) : AuthRepository {
     override suspend fun signInWithGoogle(idToken: String): Result<User> =
         Result.success(_currentUser.value ?: MockData.sampleUsers.first())
 
+    override suspend fun signInWithFacebook(accessToken: String): Result<User> =
+        Result.success(_currentUser.value ?: MockData.sampleUsers.first())
+
     override suspend fun resetPassword(email: String): Result<Unit> = Result.success(Unit)
 
     override suspend fun refreshProfile() = Unit

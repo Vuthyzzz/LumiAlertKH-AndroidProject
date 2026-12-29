@@ -356,7 +356,7 @@ fun RegisterScreen(
                 Spacer(modifier = Modifier.height(24.dp))
 
                 // Footer Action Bar
-                AuthFooterActionBar()
+                //AuthFooterActionBar()
             }
         }
 

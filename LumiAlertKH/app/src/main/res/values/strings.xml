@@ -356,6 +356,9 @@
     <string name="user_accounts_mgmt">User Accounts Management</string>
     <string name="or_divider">or</string>
     <string name="continue_with_google">Continue with Google</string>
+    <string name="continue_with_facebook">Continue with Facebook</string>
+    <string name="facebook_sign_in_failed">Facebook sign-in failed. Please try again.</string>
+    <string name="facebook_not_configured">Facebook sign-in is not configured. Set FACEBOOK_APP_ID and enable Facebook in Firebase Authentication.</string>
     <string name="google_no_account">No Google account on this device. Add one in Settings → Accounts.</string>
     <string name="google_sign_in_failed">Google sign-in failed. Please try again.</string>
     <string name="add_account">Add Account</string>

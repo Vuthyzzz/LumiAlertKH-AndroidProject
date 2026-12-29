@@ -17,6 +17,8 @@ interface AuthRepository {
 
     suspend fun signInWithGoogle(idToken: String): Result<User>
 
+    suspend fun signInWithFacebook(accessToken: String): Result<User>
+
     suspend fun resetPassword(email: String): Result<Unit>
 
     /** Re-reads the profile (and role) from the server. Silent when offline. */

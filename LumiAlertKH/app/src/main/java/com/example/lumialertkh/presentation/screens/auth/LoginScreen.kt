@@ -1,5 +1,8 @@
 package com.example.lumialertkh.presentation.screens.auth
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.provider.Settings
 import android.util.Log
@@ -62,6 +65,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -98,6 +102,7 @@ import com.example.lumialertkh.R
 import com.example.lumialertkh.core.network.NetworkStatus
 import com.example.lumialertkh.core.network.UiError
 import com.example.lumialertkh.data.auth.GoogleAuthConfig
+import com.example.lumialertkh.data.auth.FacebookSignInConfig
 import com.example.lumialertkh.data.mock.MockAuthRepository
 import com.example.lumialertkh.domain.repository.AuthRepository
 import com.example.lumialertkh.presentation.navigation.Screen
@@ -112,6 +117,11 @@ import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.common.api.CommonStatusCodes
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import com.facebook.FacebookException
+import com.facebook.FacebookSdk
+import com.facebook.login.LoginManager
+import com.facebook.login.LoginResult
+import com.facebook.FacebookCallback
 import kotlinx.coroutines.launch
 
 enum class AuthTab { LOGIN, REGISTER }
@@ -129,12 +139,72 @@ fun LoginScreen(
     var errorDialog by remember { mutableStateOf<UiError?>(null) }
     var retryAction by remember { mutableStateOf<(() -> Unit)?>(null) }
     var googleLoading by remember { mutableStateOf(false) }
+    var facebookLoading by remember { mutableStateOf(false) }
     var loading by remember { mutableStateOf(false) }
 
     val context = LocalContext.current
     val appContext = context.applicationContext
     val scope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
+
+    DisposableEffect(authRepository) {
+        if (!FacebookSignInConfig.isConfigured()) {
+            return@DisposableEffect onDispose {}
+        }
+
+        val callback = object : FacebookCallback<LoginResult> {
+            override fun onSuccess(result: LoginResult) {
+                facebookLoading = true
+                scope.launch {
+                    authRepository.signInWithFacebook(result.accessToken.token)
+                        .onSuccess {
+                            navController.navigate(Screen.Home.route) {
+                                popUpTo(Screen.Welcome.route) { inclusive = true }
+                            }
+                        }
+                        .onFailure { throwable ->
+                            Log.e("FacebookSignIn", "Firebase sign-in failed", throwable)
+                            retryAction = null
+                            errorDialog = authUiError(throwable, NetworkStatus.isOnline(appContext))
+                        }
+                    facebookLoading = false
+                }
+            }
+
+            override fun onCancel() {
+                facebookLoading = false
+            }
+
+            override fun onError(error: FacebookException) {
+                facebookLoading = false
+                Log.e("FacebookSignIn", "Facebook login failed", error)
+                errorDialog = UiError(
+                    R.string.auth_error_title,
+                    R.string.facebook_sign_in_failed
+                )
+            }
+        }
+
+        runCatching {
+            if (!FacebookSdk.isInitialized()) {
+                FacebookSdk.sdkInitialize(appContext)
+            }
+            LoginManager.getInstance().registerCallback(
+                FacebookSignInConfig.callbackManager,
+                callback
+            )
+        }.onFailure { e ->
+            Log.e("FacebookSignIn", "Failed to register Facebook callback", e)
+        }
+
+        onDispose {
+            runCatching {
+                if (FacebookSignInConfig.isConfigured() && FacebookSdk.isInitialized()) {
+                    LoginManager.getInstance().unregisterCallback(FacebookSignInConfig.callbackManager)
+                }
+            }
+        }
+    }
 
     val googleSignInLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
@@ -195,6 +265,7 @@ fun LoginScreen(
     val fillFieldsError = stringResource(R.string.error_fill_fields)
     val orText = stringResource(R.string.or_divider)
     val googleText = stringResource(R.string.continue_with_google)
+    val facebookText = stringResource(R.string.continue_with_facebook)
 
     var attemptLogin: () -> Unit = {}
     attemptLogin = {
@@ -509,7 +580,7 @@ fun LoginScreen(
                             }
                         }
                     },
-                    enabled = !googleLoading,
+                    enabled = !googleLoading && !facebookLoading && !loading,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(52.dp),
@@ -539,6 +610,73 @@ fun LoginScreen(
                     }
                 }
 
+                Spacer(modifier = Modifier.height(12.dp))
+
+                OutlinedButton(
+                    onClick = {
+                        if (facebookLoading || googleLoading || loading) return@OutlinedButton
+                        errorMessage = null
+                        if (!FacebookSignInConfig.isConfigured()) {
+                            errorDialog = UiError(
+                                R.string.auth_error_title,
+                                R.string.facebook_not_configured
+                            )
+                            return@OutlinedButton
+                        }
+                        val activity = context.findActivity()
+                        if (activity == null) {
+                            errorDialog = UiError(
+                                R.string.auth_error_title,
+                                R.string.facebook_sign_in_failed
+                            )
+                            return@OutlinedButton
+                        }
+                        facebookLoading = true
+                        try {
+                            LoginManager.getInstance().logInWithReadPermissions(
+                                activity,
+                                listOf("email", "public_profile")
+                            )
+                        } catch (exception: Exception) {
+                            facebookLoading = false
+                            Log.e("FacebookSignIn", "Could not start Facebook login", exception)
+                            errorDialog = UiError(
+                                R.string.auth_error_title,
+                                R.string.facebook_sign_in_failed
+                            )
+                        }
+                    },
+                    enabled = !facebookLoading && !googleLoading && !loading,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp),
+                    shape = RoundedCornerShape(26.dp),
+                    border = BorderStroke(1.dp, Color(0xFFCBD5E1)),
+                    colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.White)
+                ) {
+                    if (facebookLoading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            strokeWidth = 2.dp,
+                            color = PrimaryBlue
+                        )
+                    } else {
+                        Text(
+                            text = "f",
+                            fontSize = 23.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF1877F2)
+                        )
+                        Spacer(modifier = Modifier.width(10.dp))
+                        Text(
+                            text = facebookText,
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = TextPrimary
+                        )
+                    }
+                }
+
                 Spacer(modifier = Modifier.height(24.dp))
 
                 // Register Promo Banner Card
@@ -551,7 +689,7 @@ fun LoginScreen(
                 Spacer(modifier = Modifier.height(20.dp))
 
                 // Footer Action Bar
-                AuthFooterActionBar()
+                //AuthFooterActionBar()
             }
         }
 
@@ -623,6 +761,12 @@ fun LoginScreen(
     }
 }
 
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
+
 @Composable
 fun AuthHeader(
     modifier: Modifier = Modifier,
@@ -653,23 +797,23 @@ fun AuthHeader(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                if (onBack != null) {
-                    IconButton(
-                        onClick = onBack,
-                        modifier = Modifier
-                            .size(40.dp)
-                            .clip(CircleShape)
-                            .background(Color.White.copy(alpha = 0.18f))
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.go_back),
-                            tint = Color.White
-                        )
-                    }
-                } else {
-                    Spacer(modifier = Modifier.size(40.dp))
-                }
+//                if (onBack != null) {
+//                    IconButton(
+//                        onClick = onBack,
+//                        modifier = Modifier
+//                            .size(40.dp)
+//                            .clip(CircleShape)
+//                            .background(Color.White.copy(alpha = 0.18f))
+//                    ) {
+//                        Icon(
+//                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+//                            contentDescription = stringResource(R.string.go_back),
+//                            tint = Color.White
+//                        )
+//                    }
+//                } else {
+//                    Spacer(modifier = Modifier.size(40.dp))
+//                }
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(20.dp))
@@ -914,111 +1058,112 @@ fun AuthRegisterPromoCard(
     }
 }
 
-@Composable
-fun AuthFooterActionBar(
-    onSecurityClick: () -> Unit = {},
-    onFaqClick: () -> Unit = {},
-    onContactClick: () -> Unit = {},
-    onInfoClick: () -> Unit = {},
-    modifier: Modifier = Modifier
-) {
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFF8FAFC)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 12.dp, horizontal = 4.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            FooterItem(
-                icon = Icons.Default.Verified,
-                label = stringResource(R.string.security_tips),
-                onClick = onSecurityClick,
-                modifier = Modifier.weight(1f)
-            )
-            HorizontalDivider(
-                modifier = Modifier
-                    .height(24.dp)
-                    .width(1.dp),
-                color = Color(0xFFE2E8F0)
-            )
-            FooterItem(
-                icon = Icons.Default.Help,
-                label = stringResource(R.string.help_faq),
-                onClick = onFaqClick,
-                modifier = Modifier.weight(1f)
-            )
-            HorizontalDivider(
-                modifier = Modifier
-                    .height(24.dp)
-                    .width(1.dp),
-                color = Color(0xFFE2E8F0)
-            )
-            FooterItem(
-                icon = Icons.Default.HeadsetMic,
-                label = stringResource(R.string.contact_us),
-                onClick = onContactClick,
-                modifier = Modifier.weight(1f)
-            )
-            HorizontalDivider(
-                modifier = Modifier
-                    .height(24.dp)
-                    .width(1.dp),
-                color = Color(0xFFE2E8F0)
-            )
-            FooterItem(
-                icon = Icons.Default.Language,
-                label = stringResource(R.string.app_info),
-                onClick = onInfoClick,
-                modifier = Modifier.weight(1f)
-            )
-        }
-    }
-}
-
-@Composable
-private fun FooterItem(
-    icon: ImageVector,
-    label: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Column(
-        modifier = modifier
-            .clip(RoundedCornerShape(8.dp))
-            .clickable { onClick() }
-            .padding(vertical = 4.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Box(
-            modifier = Modifier
-                .size(32.dp)
-                .clip(CircleShape)
-                .background(PrimaryBlue.copy(alpha = 0.1f)),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = label,
-                tint = PrimaryBlue,
-                modifier = Modifier.size(16.dp)
-            )
-        }
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(
-            text = label,
-            fontSize = 10.sp,
-            fontWeight = FontWeight.Medium,
-            color = TextSecondary
-        )
-    }
-}
+//@Composable
+//fun AuthFooterActionBar(
+//    onSecurityClick: () -> Unit = {},
+//    onFaqClick: () -> Unit = {},
+//    onContactClick: () -> Unit = {},
+//    onInfoClick: () -> Unit = {},
+//    modifier: Modifier = Modifier
+//) {
+//    Card(
+//        modifier = modifier.fillMaxWidth(),
+//        shape = RoundedCornerShape(16.dp),
+//        colors = CardDefaults.cardColors(containerColor = Color(0xFFF8FAFC)),
+//        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+//    ) {
+//        Row(
+//            modifier = Modifier
+//                .fillMaxWidth()
+//                .padding(vertical = 12.dp, horizontal = 4.dp),
+//            horizontalArrangement = Arrangement.SpaceEvenly,
+//            verticalAlignment = Alignment.CenterVertically
+//        )
+////        {
+//            FooterItem(
+//                icon = Icons.Default.Verified,
+//                label = stringResource(R.string.security_tips),
+//                onClick = onSecurityClick,
+//                modifier = Modifier.weight(1f)
+//            )
+//            HorizontalDivider(
+//                modifier = Modifier
+//                    .height(24.dp)
+//                    .width(1.dp),
+//                color = Color(0xFFE2E8F0)
+//            )
+//            FooterItem(
+//                icon = Icons.Default.Help,
+//                label = stringResource(R.string.help_faq),
+//                onClick = onFaqClick,
+//                modifier = Modifier.weight(1f)
+//            )
+//            HorizontalDivider(
+//                modifier = Modifier
+//                    .height(24.dp)
+//                    .width(1.dp),
+//                color = Color(0xFFE2E8F0)
+//            )
+//            FooterItem(
+//                icon = Icons.Default.HeadsetMic,
+//                label = stringResource(R.string.contact_us),
+//                onClick = onContactClick,
+//                modifier = Modifier.weight(1f)
+//            )
+//            HorizontalDivider(
+//                modifier = Modifier
+//                    .height(24.dp)
+//                    .width(1.dp),
+//                color = Color(0xFFE2E8F0)
+//            )
+//            FooterItem(
+//                icon = Icons.Default.Language,
+//                label = stringResource(R.string.app_info),
+//                onClick = onInfoClick,
+//                modifier = Modifier.weight(1f)
+//            )
+//        }
+//    }
+//}
+//
+//@Composable
+//private fun FooterItem(
+//    icon: ImageVector,
+//    label: String,
+//    onClick: () -> Unit,
+//    modifier: Modifier = Modifier
+//) {
+//    Column(
+//        modifier = modifier
+//            .clip(RoundedCornerShape(8.dp))
+//            .clickable { onClick() }
+//            .padding(vertical = 4.dp),
+//        horizontalAlignment = Alignment.CenterHorizontally,
+//        verticalArrangement = Arrangement.Center
+//    ) {
+//        Box(
+//            modifier = Modifier
+//                .size(32.dp)
+//                .clip(CircleShape)
+//                .background(PrimaryBlue.copy(alpha = 0.1f)),
+//            contentAlignment = Alignment.Center
+//        ) {
+//            Icon(
+//                imageVector = icon,
+//                contentDescription = label,
+//                tint = PrimaryBlue,
+//                modifier = Modifier.size(16.dp)
+//            )
+//        }
+//        Spacer(modifier = Modifier.height(4.dp))
+//        Text(
+//            text = label,
+//            fontSize = 10.sp,
+//            fontWeight = FontWeight.Medium,
+//            color = TextSecondary
+//        )
+//    }
+//}
 
 @Preview(showBackground = true)
 @Composable
